@@ -8,11 +8,27 @@
 
 my_scripts="$HOME/.config/.scripts"
 tmpFile="/tmp/gamestatus"
+wall_daemon=(awww-daemon -q --no-cache)
+ut_wall=("$my_scripts"/ut-wallpaper --init)
 
 : >>"$tmpFile"
 status="$(cat $tmpFile)"
 
 # echo "DEBUG: cat tmpFile = $status"
+
+start-wall() {
+    if ! pidof "${wall_daemon[0]}"; then
+        "${wall_daemon[@]}" &
+        sleep 2
+        if pidof "${wall_daemon[0]}"; then
+            echo "${wall_daemon[*]} has been started"
+        else
+            echo "!Trouble starting ${wall_daemon[*]}"
+        fi
+    else
+        echo "${wall_daemon[*]} already running"
+    fi
+}
 
 case "$status" in 1 | true | TRUE) turnOn=0 ;; 0 | \
     false | FALSE) turnOn=1 ;; *) turnOn=1 ;; esac
@@ -21,14 +37,14 @@ if [ "$turnOn" -eq 1 ]; then
     hyprctl eval 'hl.config({ animations = { enabled = false } })'
     hyprctl eval 'hl.config({ general = { 
                               border_size = 0, 
-                              gaps_in = 0, 
+                              gaps_in = 1, 
                               gaps_out = 0 } 
                               })'
     hyprctl eval 'hl.config({ decoration = { 
                               active_opacity = 1.0, 
                               inactive_opacity = 1.0, 
                               fullscreen_opacity = 1, 
-                              rounding = 15, 
+                              rounding = false,
                               blur = { enabled = false }, 
                               shadow = { enabled = false } } 
                               })'
@@ -48,8 +64,8 @@ else
                               disabled = false
                               })'
 
-    awww-daemon &
-    "$my_scripts/wb-launch" --init >/dev/null
+    start-wall
+    "${ut_wall[@]}" &
     hyprctl reload
     notify-send -i "nudity-none-symbolic" "GAME MODE" "OFF"
     echo false >$tmpFile

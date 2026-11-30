@@ -180,7 +180,7 @@ padding: 0px 20px;
 
 #pulseaudio {
   background: @color4;
-  border: 2px;
+  border: 1px;
   border-color: #ffffff;
   border-style: solid;
   border-radius: 15px;

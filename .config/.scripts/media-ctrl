@@ -6,7 +6,8 @@
 # -----------------------------------------------------
 # =====================================================
 
-music_icon="/usr/share/icons/Tela-circle-dracula-dark/symbolic/devices/audio-card-symbolic.svg"
+music_icon="/usr/share/icons/Tela-circle-dracula-dark/symbolic/devices"
+music_icon+="/audio-card-symbolic.svg"
 music_dir="/usr/share/icons/Tela-circle-dracula-dark/symbolic/actions"
 
 # Show the current status of the media player
@@ -72,8 +73,8 @@ show_music_notification() {
     if [[ "$status" == "Playing" ]]; then
         song_title=$(playerctl metadata title)
         song_artist=$(playerctl metadata artist)
-        song_pos=$(playerctl metadata \
-            --format "$player"' [{{duration(position)}} / {{duration(mpris:length)}}]')
+        song_pos=$(playerctl metadata --format \
+            "$player"' [{{duration(position)}} / {{duration(mpris:length)}}]')
         music_icon="$music_dir/media-playback-start-symbolic.svg"
         if [[ "$player" == "MPV" ]]; then
             if [[ -f "/tmp/mpv-cover-art.jpg" ]]; then

@@ -115,7 +115,7 @@ rows_output=$(jq -r '
             kind: $kind,
             dispatcher: $dispatcher,
             arg: (if $arg == "" then "-" else $arg end),
-            label: "\($mods) \($key)    \($display)"
+            label: "\($mods) \($key) \($display)"
           }
 
         | select(

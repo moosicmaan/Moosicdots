@@ -38,13 +38,15 @@ echo "psonc=$psong"
 
 # Check for empty URL
 if [[ -z "$psong" ]]; then
-    notify-send -i "$idir/face-surprise-symbolic.svg" "Error:" "Player not found.\nMust be playing in elisa, vlc, or mpd from disk\nCannot add to playlist."
+    notify-send -i "$idir/face-surprise-symbolic.svg" "Error:" \
+        "Player not found.\nMust be playing from disk\nCannot add to playlist."
     exit 1
 fi
 
 # Check that the URL starts with 'file://'
 if [[ "$psong" != file://* ]]; then
-    notify-send -i "$idir/face-sad-symbolic.svg" "Error:" "Not a local file!\nCurrent track is from the internet or an unsupported source."
+    notify-send -i "$idir/face-sad-symbolic.svg" "Error:" \
+        "Not a local file!\nCurrent track is from an unsupported source."
     exit 1
 fi
 
@@ -53,7 +55,8 @@ psong=${psong#file://}
 
 # Check if the local file actually exists
 if [[ ! -f "$psong" ]]; then
-    notify-send -i "$idir/face-embarrassed-symbolic.svg" "Error:" "File not found!\nLocal file could not be accessed:\n$psong"
+    notify-send -i "$idir/face-embarrassed-symbolic.svg" "Error:" \
+        "File not found!\nLocal file could not be accessed:\n$psong"
     exit 1
 fi
 
@@ -69,7 +72,8 @@ schoices="$(
 )"
 
 # Show in rofi
-schoice=$(echo "$schoices" | rofi -dmenu -config "$rofi_c" -mesg "Add Current Song To or Manage Playlists:")
+schoice=$(echo "$schoices" | rofi -dmenu -config "$rofi_c" \
+    -mesg "Add Current Song To or Manage Playlists:" -p ">")
 
 # Handle selection
 case "$schoice" in
@@ -77,20 +81,24 @@ case "$schoice" in
     newname=$(rofi -dmenu -config "$rofi_c" -p "Enter new playlist name:")
     if [[ -n "$newname" ]]; then
         mkdir -p "$playlsts/$newname"
-        notify-send -i "$idir/face-smile-symbolic.svg" "Playlist created:" "$newname"
+        notify-send -i "$idir/face-smile-symbolic.svg" "Playlist created:" \
+            "$newname"
     fi
     ;;
 "🗑️ Delete Playlist")
-    todel=$(find "$playlsts" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | rofi -dmenu -config "$rofi_c" -p "Delete which playlist?")
+    todel=$(find "$playlsts" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' |
+        sort | rofi -dmenu -config "$rofi_c" -p "Delete which playlist?")
     if [[ -n "$todel" ]]; then
         rm -rf "${playlsts:?}/${todel:?}"
-        notify-send -i "$idir/face-devilish-symbolic.svg" "Playlist deleted:" "$todel"
+        notify-send -i "$idir/face-devilish-symbolic.svg" "Playlist deleted:" \
+            "$todel"
     fi
     ;;
 "✖️ Delete Song from Playlist")
     mv "$psong" "$deleteFile/$nsong"
     sleep 1
-    notify-send -i /usr/share/icons/Tela-circle-dracula-dark/symbolic/emotes/face-crying-symbolic.svg "$nsong" "Moved to the trash -->\n$deleteFile"
+    notify-send -i "idir"/face-crying-symbolic.svg "$nsong" \
+        "Moved to the trash -->\n$deleteFile"
     /home/moosicmaan/.config/.scripts/media-ctrl --nxt
     ;;
 "")
@@ -98,10 +106,11 @@ case "$schoice" in
     exit 0
     ;;
 *)
-    # Otherwise, assume they chose to place the song into an existing playlist — add song
+    # Otherwise, assume they chose to place the song into an existing playlist
     # create symlink
     ln -s "$psong" "$playlsts/$schoice/"
     # ln -s "$psong" "$playlsts/favorites/"
-    notify-send -i "$idir/emote-love-symbolic.svg" "Song added:" "\"$nsong\" added to\n $schoice"
+    notify-send -i "$idir/emote-love-symbolic.svg" "Song added:" \
+        "\"$nsong\" added to\n $schoice"
     ;;
 esac

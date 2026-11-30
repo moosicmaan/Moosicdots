@@ -14,21 +14,6 @@
 mdir="$HOME/Music/Offline/"
 pdir="$HOME/Music/Playlists/"
 
-# Directory for icons
-idir="/usr/share/icons/Tela-circle-dracula-dark/symbolic/actions"
-
-# Prefix to run commands in wayland using uwsm.
-prefix=$("$HOME/.config/.scripts/wayland-prefix")
-
-if [[ "$XDG_SESSION_TYPE" == "wayland" ]] || [[ -n "$WAYLAND_DISPLAY" ]]; then
-    echo "Wayland session rofi config"
-    rofi_c="$HOME/.config/rofi/config-wide.rasi"
-else
-    echo "X11 session"
-    rofi_c="$HOME/.config/rofi/launchers/type-1/style-4.rasi"
-fi
-
-advise
 # Online Stations. Edit as required
 # https://streamurl.link is a good resource for online music
 declare -A online_music=(
@@ -49,6 +34,22 @@ declare -A online_music=(
     ["Radio - Cleansing 50s 🎧🎶"]="http://hemnos.cdnstream.com/1464_128"
 )
 
+# Directory for icons
+idir="/usr/share/icons/Tela-circle-dracula-dark/symbolic/actions"
+
+# Prefix to run commands in wayland using uwsm.
+prefix=$("$HOME/.config/.scripts/wayland-prefix")
+
+if [[ "$XDG_SESSION_TYPE" == "wayland" ]] || [[ -n "$WAYLAND_DISPLAY" ]]; then
+    echo "Wayland session rofi config"
+    rofi_a="$HOME/.config/rofi/config-wide.rasi"
+    rofi_c="$HOME/.config/rofi/config-split.rasi"
+else
+    echo "X11 session"
+    rofi_a="$HOME/.config/rofi/launchers/type-1/style-4.rasi"
+    rofi_c="$HOME/.config/rofi/launchers/type-1/style-4.rasi"
+fi
+
 # Populate local_music array with files from music directory and subdirectories
 populate_local_music() {
     local_music=()
@@ -56,7 +57,8 @@ populate_local_music() {
     while IFS= read -r file; do
         local_music+=("$file")
         filenames+=("$(basename "$file")")
-    done < <(find "$mdir" -type f \( -iname "*.mp3" -o -iname "*.m4a" -o -iname "*.flac" -o -iname "*.wav" -o -iname "*.ogg" -o -iname "*.mp4" \))
+    done < <(find "$mdir" -type f \( -iname "*.mp3" -o -iname "*.m4a" -o \
+        -iname "*.flac" -o -iname "*.wav" -o -iname "*.ogg" -o -iname "*.mp4" \))
 }
 
 # Function for displaying notifications
@@ -71,20 +73,20 @@ play_local_music() {
     populate_local_music
 
     # Prompt the user to select a song
-    choice=$(printf "%s\n" "${filenames[@]}" | rofi -i -dmenu -config "$rofi_c" -p "Select Song:")
+    choice=$(printf "%s\n" "${filenames[@]}" |
+        rofi -i -dmenu -config "$rofi_c" -p "Select Song:")
     if [ -z "$choice" ]; then
         exit 1
     fi
 
-    # Find the corresponding file path based on user's choice and set that to play the song then continue on the list
+    # Find the corresponding file path based on user's choice
+    # and set that to play the song then continue on the list
     for ((i = 0; i < "${#filenames[@]}"; ++i)); do
         if [ "${filenames[$i]}" = "$choice" ]; then
 
             notification "$choice"
-            # Play the selected local music file using mpv
-            # echo "$prefix"mpv --playlist-start="$i" --loop-playlist --vid=no "${local_music[@]}"
-            # "$prefix"mpv --playlist-start="$i" --loop-playlist --vid=no "${local_music[@]}"
-            mpv --playlist-start="$i" --loop-playlist --vid=no "${local_music[@]}" &
+            mpv --playlist-start="$i" --loop-playlist --vid=no \
+                "${local_music[@]}" &
             sleep 1
             media-ctrl --show
             break
@@ -113,7 +115,8 @@ shuffle_playlist() {
     done
 
     # Let the user pick a name
-    pname=$(printf "%s\n" "${names[@]}" | rofi -i -dmenu -config "$rofi_c" -p "Playlists:")
+    pname=$(printf "%s\n" "${names[@]}" | rofi -i -dmenu -config "$rofi_a" \
+        -p "Playlists:")
 
     # Convert selected name back to full path
     for i in "${!names[@]}"; do
@@ -146,7 +149,8 @@ play_artist() {
     done
 
     # Let the user pick a name
-    aname=$(printf "%s\n" "${names[@]}" | rofi -i -dmenu -config "$rofi_c" -p "Artists:")
+    aname=$(printf "%s\n" "${names[@]}" | rofi -i -dmenu -config "$rofi_c" \
+        -p "Artists:")
 
     # Convert selected name back to full path
     for i in "${!names[@]}"; do
@@ -173,7 +177,8 @@ play_artist() {
 
 # Main function for playing online music
 play_online_music() {
-    choice=$(printf "%s\n" "${!online_music[@]}" | rofi -i -dmenu -config "$rofi_c" -p "Online Music:")
+    choice=$(printf "%s\n" "${!online_music[@]}" | rofi -i -dmenu \
+        -config "$rofi_c" -p "Online Music:")
 
     if [ -z "$choice" ]; then
         exit 1
@@ -190,28 +195,35 @@ play_online_music() {
 }
 
 # ------MAIN------
+choice=(
+    "Play from Online Stations"
+    "Choose a Song From the Music Folder"
+    "Shuffle Play the Music Folder"
+    "Shuffle-play a Playlist"
+    "Play an Artist-Ablum"
+)
 if pkill mpv; then
-    notify-send -u low -i "$idir/media-playback-stop-symbolic.svg" "Music stopped"
+    notify-send -u low -i "$idir/media-playback-stop-symbolic.svg" \
+        "Music stopped"
 else
-    # code to run if mpv was not already running
-    # echo "mpv was not running"
     # Prompt the user to choose between local and online music
-    user_choice=$(printf "Play from Online Stations\nChoose a Song From the Music Folder\nShuffle Play the Music Folder\nShuffle-play a Playlist\nPlay an Artist-Ablum" | rofi -dmenu -config "$rofi_c" -p "Select source:")
+    user_choice=$(printf '%s\n' "${choice[@]}" |
+        rofi -dmenu -config "$rofi_a" -p "Select source:")
 
     case "$user_choice" in
-    "Play from Online Stations")
+    "${choice[0]}")
         play_online_music
         ;;
-    "Choose a Song From the Music Folder")
+    "${choice[1]}")
         play_local_music "$@"
         ;;
-    "Shuffle Play the Music Folder")
+    "${choice[2]}")
         shuffle_local_music
         ;;
-    "Shuffle-play a Playlist")
+    "${choice[3]}")
         shuffle_playlist
         ;;
-    "Play an Artist-Ablum")
+    "${choice[4]}")
         play_artist
         ;;
     *)

@@ -10,9 +10,15 @@
 
 mapfile -t sessions < <(
     loginctl list-sessions --json=short |
-        jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @tsv'
+        # jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @tsv'
+        jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @sh'
+    # jq -r '.[] | [.session, .uid, .user, .seat, .tty]'
+    # jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @csv'
+    # jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @json'
 )
-for session in "${sessions[@]}"; do
-    IFS=$'\t' read -r id uid user seat tty <<<"$session"
-    printf '%-5s %5s %-15s %-10s %-10s\n' "$id" "$uid" "$user" "$seat" "$tty"
-done
+# for session in "${sessions[@]}"; do
+#     IFS=$'\t' read -r id uid user seat tty <<<"$session"
+#     printf '%-5s %5s %-15s %-10s %-10s\n' "$id" "$uid" "$user" "$seat" "$tty"
+# done
+
+echo "${sessions[@]}"

@@ -14,8 +14,8 @@ color_file="$HOME/.cache/wal/colors.sh"
 pic_folder="$HOME/Pictures/Backgrounds"
 notify_icon="/usr/share/icons/Tela-circle-dracula-dark/symbolic/apps/"
 notify_icon+="preferences-desktop-wallpaper-symbolic.svg"
-get_session="$HOME/.config/.scripts/ut-session"
-wall_extra="$HOME/.config/.scripts/ut-wall-extra"
+get_session=("$HOME/.config/.scripts/ut-session")
+wall_extra=("$HOME/.config/.scripts/ut-wall-extra")
 script_name=$(basename "$0")
 SESSION_ENV="$HOME/.cache/cron-session.env"
 
@@ -55,13 +55,13 @@ fi
 
 date
 
-if cdesk=$("$get_session"); then
+if cdesk=$("${get_session[@]}"); then
     if [[ -n $from_cron && "$cdesk" != "$from_cron" ]]; then
         printf 'The current session found = \"%s\": This run is for %s.\n' \
-            "$cdesk" "$from_cron"
-        printf 'If this is in error:\n\tIs this session in settings?\n'
+            "$cdesk" "$from_cron" >&2
+        printf 'If this is in error:\n\tIs this session in settings?\n' >&2
         printf '\tRunning ut-save-env may fix some things.\nExiting %s...\n\n' \
-            "$script_name"
+            "$script_name" >&2
         exit 1
     fi
 else
@@ -73,7 +73,7 @@ else
     exit 1
 fi
 
-if ! $wall_extra "$cdesk"; then
+if ! "${wall_extra[@]}" "$cdesk"; then
     printf '!Error finding special processing for \"%n\" - Continuing...\n' \
         "$cdesk"
 fi
@@ -104,7 +104,7 @@ case $mthd in
             done |
             rofi -dmenu -replace \
                 -config ~/.config/rofi/config-wall.rasi \
-                -p " > "
+                -p ">"
     )
     if [ ! "$selected" ]; then
         echo "No wallpaper selected"
@@ -143,7 +143,7 @@ echo "$wallpaper" >"$cache_file"
 echo "* { current-image: url(\"$wallpaper\", height); }" >"$rasi_file"
 
 # Reload status bar with new colors
-"$HOME"/.config/.scripts/wb-launch "$cdesk"
+"$HOME/.config/.scripts/wb-launch" "$cdesk"
 
 # -----------------------------------------------------
 # Apply wallpaper

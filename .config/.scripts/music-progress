@@ -28,7 +28,8 @@ if [[ "$status" != "Playing" ]]; then
 fi
 
 pos=$(playerctl -p "$player" position 2>/dev/null | cut -d '.' -f1)
-length=$(playerctl -p "$player" metadata mpris:length 2>/dev/null | cut -d '.' -f1)
+length=$(playerctl -p "$player" metadata mpris:length 2>/dev/null |
+    cut -d '.' -f1)
 length=$((length / 1000000)) # convert microseconds to seconds
 
 if [[ -z "$pos" || -z "$length" || "$length" -eq 0 ]]; then

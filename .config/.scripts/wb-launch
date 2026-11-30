@@ -19,7 +19,7 @@ script_name=$(basename "$0")
 # Discover the current Wayland Compositor and if this is from cronie
 # -----------------------------------------------------
 printf 'WB-LAUNCH______________________________________\n'
-if [[ ! -n "$cdesk" ]]; then
+if [[ -z "$cdesk" ]]; then
     if ! cdesk=$("$get_session"); then
         printf 'Error getting session name. Extitng %s\n\n' "$script_name"
     fi
@@ -83,7 +83,8 @@ else
     fi
 
     "${cmd[@]}" waybar -c "$cfile" -s "$sfile" \
-        >/dev/null 2>&1 </dev/null &
+        >/dev/null 2>&1 &
+    # >/dev/null 2>&1 </dev/null &
 
     printf 'DONE - %s\n' "$script_name"
 fi

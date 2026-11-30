@@ -53,20 +53,6 @@ hl.window_rule({
 	size = { 800, 450 },
 	opacity = "1.0 override 1.0 override 1.0 override",
 })
--- hl.window_rule({
--- 	name = "waypaper rules",
--- 	match = {
--- 		class = "waypaper",
--- 	},
--- 	border_size = 1,
--- 	float = true,
--- 	dim_around = true,
--- 	center = true,
--- 	stay_focused = true,
--- 	suppress_event = "fullscreen",
--- 	size = { 1530, 726 },
--- 	opacity = "1.0 override 1.0 override 1.0 override",
--- })
 hl.window_rule({
 	name = "galculator rules",
 	match = {
@@ -84,9 +70,10 @@ hl.window_rule({
 		class = "cava",
 	},
 	-- opacity = "0.9",
-	opacity = "1.0",
+	-- opacity = "1.0",
+	opacity = "0.8",
 	float = true,
-	size = { 800, 800 },
+	size = { 1920, 300 },
 	fullscreen = false,
 	xray = false,
 	suppress_event = "activatefocus",
@@ -173,6 +160,13 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+-- hl.layer_rule({
+-- 	name = "awww rules",
+-- 	match = {
+-- 		namespace = "awww-daemon",
+-- 	},
+-- 	ignore_alpha = 0.0,
+-- })
 hl.layer_rule({
 	name = "rofi rules",
 	match = {

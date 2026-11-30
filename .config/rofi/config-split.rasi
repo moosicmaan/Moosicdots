@@ -1,0 +1,157 @@
+/*****----- Configuration -----*****/
+configuration {
+  // modes:                  "drun,run,filebrowser,window";
+  markup-rows:            true;
+  show-icons:             true;
+  icon-theme:             "Tela-circle-dracula-dark";
+  run,drun {
+    fallback-icon:        "terminal";
+  }
+  display-drun:           "";
+  display-run:            "";
+  display-filebrowser:    "";
+  display-window:         "";
+  drun-display-format:    "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+  window-format:          "{w}   {c}   {t}";
+  layer:                  "overlay";
+}
+
+/*****----- Global Properties -----*****/
+@import "~/.cache/wal/colors-rofi-pywal.rasi"
+@import "~/.cache/current_wallpaper.rasi"
+@import "shared/fonts.rasi"
+* {
+    /* properties for all widgets */
+  enabled:                true;
+  background-color:       transparent;
+  text-color:             @foreground;
+  margin:                 0px;
+  padding:                0px;
+  border-color:           transparent;
+  border:                 0px solid;
+  border-radius:          0px;
+}
+
+/*****----- Main Window -----*****/
+window {
+  location:               center;
+  anchor:                 center;
+  fullscreen:             false;
+  width:                  900px;
+  x-offset:               0px;
+  y-offset:               0px;
+  padding:                0px;
+  background-color:       @color0;
+  border-color:           @foreground;
+  border:                 1px solid;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    spacing:              25px;
+    padding:              40px;
+    // children:             [ "inputbar", "message", "listview", "mode-switcher" ];
+    children:             [ "inputbar", "message", "listview" ];
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+  margin:                 0px 200px;
+  children:               [ "prompt", "entry" ];
+}
+prompt {
+  border:                 2px solid;
+  margin:                 0px 2px 0px 0px;
+  padding:                0px 2px 0px 2px;
+  border-color:           gray/75%;
+}
+entry {
+  padding:                0px 0px 0px 10px;
+  expand:                 false;
+  width:                  360px;
+  background-color:       @color9;
+  text-color:             white;
+  placeholder:            "...";
+}
+
+/*****----- Listview -----*****/
+listview {
+  columns:                2;
+  lines:                  10;
+  cycle:                  true;
+  dynamic:                true;
+  scrollbar:              false;
+  layout:                 vertical;
+  reverse:                false;
+  fixed-height:           true;
+  fixed-columns:          true;
+  border:                 0px solid 0px 0px ;
+  spacing:                10px;
+  background-color:       transparent;
+}
+
+/*****----- Elements -----*****/
+element {
+    enabled:              true;
+    spacing:              10px;
+    margin:               0px;
+    padding:              0px;
+    border:               0px;
+    border-radius:        0px;
+    border-color:         gray/25%;
+    background-color:     transparent;
+    text-color:           @foreground;
+}
+element {
+  padding:                0px 0px 0px 4px;
+  children:               [  "element-icon", "element-text" ];
+}
+element alternate.normal,
+element normal.normal {
+    background-image:     linear-gradient(to right, #000000, #0B0402);
+    text-color:           @color5;
+  }
+element selected.normal {
+  background-color:       @color15;
+  text-color:             @color0;
+}
+element-icon {
+    background-color:     transparent;
+    size:                 28px;
+}
+element-text {
+  vertical-align:         0.5;
+}
+
+/*****----- Mode Switcher -----*****/
+// mode-switcher{
+//     expand:               false;
+//     margin:               0px 300px;
+//     padding:              6px;
+//     border:               1px solid;
+//     border-color:         gray/25%;
+//     background-color:     @color9;
+// }
+// button {
+//     text-color:           @color12;
+// }
+// button selected {
+//     background-color:     inherit;
+//     text-color:           white;
+// }
+
+/*****----- Message -----*****/
+message {
+   border:                1px solid 0px 0px 0px ;
+    padding:              0px;
+    background-color:     inherit;
+    text-color:           #FF9030;
+}
+error-message {
+    background-color:     #22272C;
+    text-color:           white;
+}
+textbox {
+    background-color:     @color1;
+    text-color:           white;
+}
