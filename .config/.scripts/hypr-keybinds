@@ -30,7 +30,7 @@ mkdir -p "$(dirname "$binds_file")"
 # Get current bindings and convert modifier masks
 # -----------------------------------------------------
 
-if ! hyprctl binds -j | jq '
+if hyprctl binds -j | jq '
     map(
         .modmask |= (
             tostring as $m |
@@ -51,11 +51,11 @@ if ! hyprctl binds -j | jq '
         )
     )
 ' >"$binds_file"; then
+    echo "Updated: $binds_file"
+else
     echo "ERROR: Unable to retrieve Hyprland bindings." >&2
     exit 1
 fi
-
-echo "Updated: $binds_file"
 
 # -----------------------------------------------------
 # Format bindings for Rofi

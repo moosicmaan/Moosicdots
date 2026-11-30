@@ -1,6 +1,6 @@
 {
    "label" : "lock",
-   "action" : "sleep 1; pkill hyprlock; hyprlock -c /home/moosicmaan/.config/hypr/C/options/hyprlock.conf",
+   "action" : "sleep 1; pkill swaylock; swaylock -f",
    "text" : "Lock",
    "keybind" : "l"
 }

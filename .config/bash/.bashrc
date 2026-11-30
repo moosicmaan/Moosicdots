@@ -33,7 +33,7 @@ export HISTCONTROL=ignoredups:erasedups
 #     __main
 #     unset -f __main
 # fi
-#
+
 # My prompt - not using starship in bash - bash_prompt and ~/.initrc.
 # Setting VIM mode for the commandline
 if [ -f "$HOME/.bash_prompt" ]; then
@@ -122,7 +122,7 @@ alias mv='mv -i'
 alias rm='rm -i'
 alias hl='rg --passthru'
 alias grubup="sudo update-grub"
-alias tarnow='tar -acf '
+alias tarnow='tar -azcf '
 alias untar='tar -zxvf '
 alias wget='wget -c '
 alias psmem='ps auxf | sort -nr -k 4'
@@ -185,12 +185,11 @@ alias rmpkg="sudo pacman -Rsv"
 # -----------------------------------------------------
 # bind '"<key>": <command>'
 bind -x '"\C-n":nf'
-bind -x '"\C-\A-n":nf'
+# bind -x '"\C-\A-n":nf'
 bind -x '"\C-l":clear'
-bind -x '"\C-A-l":clear'
-# bind \co yasi cd
+# bind -x '"\C-A-l":clear'
 bind -x '"\C-y":yy'
-bind -x '"\C-\A-y":yy'
+# bind -x '"\C-\A-y":yy'
 
 # -----------------------------------------------------
 # Aliases
@@ -244,26 +243,6 @@ extract() {
     done
 }
 
-# Copy file with a progress bar
-cpp() {
-    set -e
-    strace -q -ewrite cp -- "${1}" "${2}" 2>&1 |
-        awk '{
-        count += $NF
-        if (count % 10 == 0) {
-            percent = count / total_size * 100
-            printf "%3d%% [", percent
-            for (i=0;i<=percent;i++)
-                printf "="
-            printf ">"
-            for (i=percent;i<100;i++)
-                printf " "
-            printf "]\r"
-        }
-    }
-    END { print "" }' total_size="$(stat -c '%s' "${1}")" count=0
-}
-
 # Changing the font if in TTY session
 # my_font=ter-u22b.psf.gz
 my_font=LatGrkCyr-12x22.psfu.gz
@@ -281,28 +260,20 @@ fi
 # Zoxide, a better cd
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init bash)"
-    # alias cd='__zoxide_z;pwd;ls'
-    # alias cdi='__zoxide_zi;pwd;ls'
-    alias cd='__zoxide_z'
-    alias cdi='__zoxide_zi'
+    alias cd='__zoxide_z;pwd;ls'
+    alias cdi='__zoxide_zi;pwd;ls'
+    # alias cd='__zoxide_z'
+    # alias cdi='__zoxide_zi'
 fi
 
 if command -v yazi >/dev/null 2>&1; then
     function yy() {
-        local tmp
-        local cwd
-
-        tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return
-
+        local tmp cwd
+        tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
         command yazi "$@" --cwd-file="$tmp"
-
         IFS= read -r -d '' cwd <"$tmp"
-
-        if [ "$cwd" != "$PWD" ] && [ -d "$cwd" ]; then
-            builtin cd -- "$cwd"
-        fi
-
-        rm -f -- "$tmp"
+        [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+        command rm -f -- "$tmp"
     }
 fi
 

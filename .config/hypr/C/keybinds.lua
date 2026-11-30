@@ -51,7 +51,6 @@ hl.bind(MOD .. " + p", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu-li
 hl.bind(MOD .. " + SHIFT + p", hl.dsp.exec_cmd(vars.menu_drun), { description = "Rofi app selector" })
 hl.bind(MOD .. " + CTRL + p", hl.dsp.exec_cmd(vars.menu_files), { description = "Rofi file selector" })
 hl.bind(MOD .. " + ALT + p", hl.dsp.exec_cmd(vars.menu_win), { description = "Rofi current window selector" })
--- hl.bind(MOD .. " + SHIFT + o", hl.dsp.exec_cmd(vars.bbooks), { description = "Bookmark selector" })
 hl.bind(MOD .. " + CTRL + c", hl.dsp.exec_cmd(vars.clips), { description = "Rofi clipboard copy selector" })
 hl.bind(MOD .. " + CTRL + v", hl.dsp.exec_cmd(vars.clips), { description = "Rofi clipboard paste selector" })
 hl.bind(MOD .. " + CTRL + q", hl.dsp.exec_cmd(vars.logot), { description = "System menu" })

@@ -44,10 +44,7 @@ fi
 # -----------------------------------------------------
 # Return simplified session name if found
 # -----------------------------------------------------
-if [[ "$wm_found" ]]; then
-    echo "$session"
-else
-    printf '! Error: Session not found: \"%s\"\nExiting %s...\n' \
-        "$session" "$script_name"
+echo "$session"
+if [[ ! "$wm_found" ]]; then
     exit 1
 fi

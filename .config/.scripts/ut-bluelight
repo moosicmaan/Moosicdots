@@ -8,7 +8,12 @@
 
 prefix=$("$HOME/.config/.scripts/wayland-prefix")
 
+pre=()
+if [[ -n "$prefix" ]]; then
+    read -r -a pre <<<"$prefix"
+fi
+
 content=$(curl -s http://ip-api.com/json/)
 longitude=$(echo "$content" | jq .lon)
 latitude=$(echo "$content" | jq .lat)
-"${prefix}"wlsunset -l "$latitude" -l "$longitude"
+"${pre[@]}" wlsunset -t 2500 -T 6500 -l "$latitude" -L "$longitude"

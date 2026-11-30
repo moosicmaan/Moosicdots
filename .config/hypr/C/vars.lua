@@ -1,3 +1,13 @@
+local pipe = io.popen("bash /home/moosicmaan/.config/.scripts/wayland-prefix", "r")
+if not pipe then
+	error("Could not start the wayland-prefix script")
+end
+
+local prefix = pipe:read("*a")
+local ok, reason, code = pipe:close()
+
+print("UWSM prefix = ", prefix, ok, reason, code)
+
 ---- VARIABLES TABLE ----
 local M = {}
 
@@ -5,7 +15,8 @@ local M = {}
 M.MOD = "SUPER"
 M.HYPER = M.MOD .. " + CTRL + ALT + SHIFT"
 M.MEH = "CTRL + ALT + SHIFT"
-M.prefix = "uwsm app -- "
+
+M.prefix = prefix
 
 -- FILES
 M.my_dots = "/mnt/data/moosicmaan/CONFIG"
@@ -26,7 +37,7 @@ M.edit_config = "cd " .. M.my_dots .. " && " .. M.my_editc
 M.my_filesg = M.prefix .. "dolphin"
 M.my_filesc = M.my_term .. " -e yazi"
 M.my_music = M.prefix .. "spotube"
-M.my_media = "mpv --player-operation-mode=pseudo-gui"
+M.my_media = M.prefix .. "mpv --player-operation-mode=pseudo-gui"
 M.my_office = M.prefix .. "onlyoffice-desktopeditors"
 M.my_image = M.prefix .. "gimp"
 M.emojis = "pkill rofi || " .. M.my_scripts .. "/rofi-emoji"
@@ -43,7 +54,6 @@ M.menu_full = "nwg-drawer -c 7 -is 70 -spacing 20 -ovl"
 M.bsearch = "pkill rofi || " .. M.my_scripts .. "/rofi-search"
 M.clips = "pkill rofi || " .. M.my_scripts .. "/rofi-cliphist"
 M.keybs = "pkill rofi || " .. M.my_scripts .. "/hypr-keybinds"
--- M.bbooks = "pkill rofi || " .. M.my_scripts .. "/rofi-bookmarks"
 M.my_beats = "pkill rofi || " .. M.my_scripts .. "/rofi-beats"
 M.my_favs = "pkill rofi || " .. M.my_scripts .. "/rofi-beat-favs"
 M.menu_run = "pkill rofi || rofi -config " .. M.my_config .. "/rofi/dmenu.rasi -show run -run-command '{cmd}'"

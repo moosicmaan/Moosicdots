@@ -213,7 +213,7 @@ alias lt '~/.config/.scripts/ut-filetypes'
 
 # Replace some more things with better alternatives
 if command -q bat
-    abbr cat 'bat --style header,snip,changes'
+    alias cat 'bat --style header,snip,changes'
 end
 
 if not test -x /usr/bin/yay; and test -x /usr/bin/paru
@@ -223,7 +223,7 @@ end
 # Common use
 alias cp 'cp -i'
 alias mv 'mv -i'
-# alias rv 'rv -i'
+# alias rm 'rm -i'
 alias mkdir 'mkdir -p'
 alias less 'less -R -C'
 alias .. 'cd ..'
@@ -333,9 +333,6 @@ bind --mode insert ctrl-l clear
 # IP address lookup
 alias whatsmyip "~/.config/.scripts/ut-whatsmyip"
 
-# check the current interfaces
-alias whatsmyip="~/.config/.scripts/ut-whatsmyip"
-
 # set vi mode
 fish_vi_key_bindings
 
@@ -346,7 +343,7 @@ function yy
     if read -z cwd <"$tmp"; and [ "$cwd" != "$PWD" ]; and test -d "$cwd"
         builtin cd -- "$cwd"
     end
-    rm -f -- "$tmp"
+    command rm -f -- "$tmp"
 end
 
 # replace cd with zoxide, a better cd with an interactive feature

@@ -611,7 +611,7 @@
     "modmask": "M-A",
     "submap": "",
     "submap_universal": "false",
-    "key": "i",
+    "key": "n",
     "keycode": 0,
     "catch_all": false,
     "description": "Select WiFi",
@@ -2716,7 +2716,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x5640f2707300",
+    "dispatcher": "function: 0x564c1f2f09a0",
     "arg": "410"
   },
   {
@@ -2736,7 +2736,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x5640f3526880",
+    "dispatcher": "function: 0x564c202a87f0",
     "arg": "411"
   },
   {
@@ -2756,7 +2756,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x5640f172cbd0",
+    "dispatcher": "function: 0x564c20f4ece0",
     "arg": "412"
   },
   {
@@ -2776,7 +2776,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x5640f348b7e0",
+    "dispatcher": "function: 0x564c20f1b1d0",
     "arg": "413"
   },
   {

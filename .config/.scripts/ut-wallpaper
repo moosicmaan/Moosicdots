@@ -12,10 +12,11 @@ cache_file="$HOME/.cache/current_wallpaper"
 rasi_file="$HOME/.cache/current_wallpaper.rasi"
 color_file="$HOME/.cache/wal/colors.sh"
 pic_folder="$HOME/Pictures/Backgrounds"
-notify_icon="/usr/share/icons/Tela-circle-dracula-dark/symbolic/apps/"
-notify_icon+="preferences-desktop-wallpaper-symbolic.svg"
 get_session=("$HOME/.config/.scripts/ut-session")
 wall_extra=("$HOME/.config/.scripts/ut-wall-extra")
+bar_launch=("$HOME/.config/.scripts/wb-launch")
+notify_icon="/usr/share/icons/Tela-circle-dracula-dark/symbolic/apps/"
+notify_icon+="preferences-desktop-wallpaper-symbolic.svg"
 script_name=$(basename "$0")
 SESSION_ENV="$HOME/.cache/cron-session.env"
 
@@ -33,7 +34,6 @@ fi
 # -----------------------------------------------------
 # Discover the current Wayland Compositor and if this is from cronie
 # -----------------------------------------------------
-#
 if [[ "$mthd" == "--file" ]]; then
     pic_file="$from_cron"
     from_cron=""
@@ -42,7 +42,7 @@ fi
 if [[ -n $from_cron ]]; then
     printf 'UT-WALLPAPER_______________________________cron\n'
     if [[ -f "$SESSION_ENV" ]]; then
-        # shellcheck source=/home/moosicmaan/.cache/cron-session.env
+        # shellcheck source=/dev/null
         source "$SESSION_ENV"
     else
         printf 'ENV file needed by cron not found.\nRun ut-save-env.\n'
@@ -66,7 +66,6 @@ if cdesk=$("${get_session[@]}"); then
     fi
 else
     printf 'The session \"%s\" was not found.\n' "$cdesk"
-    "$cdesk" "$script_name"
     printf 'If this is in error:\n\tIs this session in settings?\n'
     printf '\tRunning ut-save-env may fix some things.\nExiting %s...\n\n' \
         "$script_name"
@@ -143,7 +142,7 @@ echo "$wallpaper" >"$cache_file"
 echo "* { current-image: url(\"$wallpaper\", height); }" >"$rasi_file"
 
 # Reload status bar with new colors
-"$HOME/.config/.scripts/wb-launch" "$cdesk"
+"${bar_launch[@]}" "$cdesk"
 
 # -----------------------------------------------------
 # Apply wallpaper
@@ -160,7 +159,7 @@ awww clear-cache
 # Send notification
 # -----------------------------------------------------
 if [ "$mthd" == "--init" ]; then
-    echo ":: Init"
+    printf '%s' "--init->"
 else
     newwall=$(basename "$wallpaper")
     sleep 1
