@@ -71,7 +71,6 @@ rows_output=$(jq -r '
     [
         .[]
         | select((.submap // "") == "")
-        | select((.dispatcher // "") != "submap")
 
         | (.dispatcher // "" | tostring) as $dispatcher
         | (.arg // "" | tostring) as $arg
@@ -100,14 +99,15 @@ rows_output=$(jq -r '
         | (
             if ($dispatcher | startswith("HL.Dispatcher("))
             then "lua"
-            else "dispatch"
+            # else "dispatch"
+            else "lua"
             end
           ) as $kind
 
         | (
             if $description == ""
             then $dispatch_name
-            else "(\($dispatch_name))-\($description)"
+            else " - \($description) (\($dispatch_name))"
             end
           ) as $display
 

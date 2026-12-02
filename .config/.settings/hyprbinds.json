@@ -2716,7 +2716,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x564c1f2f09a0",
+    "dispatcher": "function: 0x5648823fd140",
     "arg": "410"
   },
   {
@@ -2736,7 +2736,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x564c202a87f0",
+    "dispatcher": "function: 0x5648806e9b50",
     "arg": "411"
   },
   {
@@ -2756,7 +2756,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x564c20f4ece0",
+    "dispatcher": "function: 0x56488074abf0",
     "arg": "412"
   },
   {
@@ -2776,7 +2776,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x564c20f1b1d0",
+    "dispatcher": "function: 0x564882883e00",
     "arg": "413"
   },
   {
@@ -3254,7 +3254,7 @@
     "key": "s",
     "keycode": 0,
     "catch_all": false,
-    "description": "System monitor scratchpad",
+    "description": "Monitor scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
     "arg": "486"
@@ -3394,7 +3394,7 @@
     "key": "j",
     "keycode": 0,
     "catch_all": false,
-    "description": "Move window to magic scratchpad",
+    "description": "Move to magic",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(move)",
     "arg": "507"

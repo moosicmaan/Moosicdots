@@ -122,19 +122,11 @@ hl.window_rule({
 ---- SCRATCH BINDS ----
 hl.bind(MOD .. " + ALT + d", hl.dsp.workspace.toggle_special("S-term"), { description = "Terminal scratchpad" })
 hl.bind(MOD .. " + ALT + h", hl.dsp.workspace.toggle_special("S-files"), { description = "File browser scratchpad" })
-hl.bind(
-	MOD .. " + ALT + s",
-	hl.dsp.workspace.toggle_special("S-monitor"),
-	{ description = "System monitor scratchpad" }
-)
+hl.bind(MOD .. " + ALT + s", hl.dsp.workspace.toggle_special("S-monitor"), { description = "Monitor scratchpad" })
 hl.bind(MOD .. " + ALT + m", hl.dsp.workspace.toggle_special("S-moosic"), { description = "Music scratchpad" })
 hl.bind(MOD .. " + ALT + x", hl.dsp.workspace.toggle_special("S-audio"), { description = "Audio scratchpad" })
 hl.bind(MOD .. " + ALT + b", hl.dsp.workspace.toggle_special("S-bluet"), { description = "Bluetooth scratchped" })
 hl.bind(MOD .. " + ALT + v", hl.dsp.workspace.toggle_special("S-kbd"), { description = "Keyboard config scratchpad" })
 hl.bind(MOD .. " + ALT + o", hl.dsp.workspace.toggle_special("S-notes"), { description = "Notetaking scratchpad" })
 hl.bind(MOD .. " + ALT + j", hl.dsp.workspace.toggle_special("magic"), { description = "Toggle magic scratchped" })
-hl.bind(
-	MOD .. " + SHIFT + j",
-	hl.dsp.window.move({ workspace = "special:magic" }),
-	{ description = "Move window to magic scratchpad" }
-)
+hl.bind(MOD .. " + SHIFT + j", hl.dsp.window.move({ workspace = "special:magic" }), { description = "Move to magic" })

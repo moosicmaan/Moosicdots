@@ -39,6 +39,10 @@ idir="/usr/share/icons/Tela-circle-dracula-dark/symbolic/actions"
 
 # Prefix to run commands in wayland using uwsm.
 prefix=$("$HOME/.config/.scripts/wayland-prefix")
+pre=()
+if [[ -n "$prefix" ]]; then
+    read -r -a pre <<<"$prefix"
+fi
 
 if [[ "$XDG_SESSION_TYPE" == "wayland" ]] || [[ -n "$WAYLAND_DISPLAY" ]]; then
     echo "Wayland session rofi config"
@@ -61,13 +65,6 @@ populate_local_music() {
         -iname "*.flac" -o -iname "*.wav" -o -iname "*.ogg" -o -iname "*.mp4" \))
 }
 
-# Function for displaying notifications
-notification() {
-    # notify-send -u normal -i "$idir/media-playback-playing.svg" "Playing: $@"
-    # echo "$idir/media-playback-playing.svg" "Playing: $@"
-    echo "$idir/media-playback-start-symbolic.svg" "Playing..."
-}
-
 # Main function for playing local music
 play_local_music() {
     populate_local_music
@@ -84,8 +81,7 @@ play_local_music() {
     for ((i = 0; i < "${#filenames[@]}"; ++i)); do
         if [ "${filenames[$i]}" = "$choice" ]; then
 
-            notification "$choice"
-            mpv --playlist-start="$i" --loop-playlist --vid=no \
+            "${pre[@]}" mpv --playlist-start="$i" --loop-playlist --vid=no \
                 "${local_music[@]}" &
             sleep 1
             media-ctrl --show
@@ -96,10 +92,8 @@ play_local_music() {
 
 # Main function for shuffling local music
 shuffle_local_music() {
-    notification "Shuffle local music"
-
     # Play music in $mdir on shuffle
-    eval "${prefix}mpv --shuffle --loop-playlist --vid=no $mdir" &
+    "${pre[@]}" mpv --shuffle --loop-playlist --vid=no "$mdir" &
     sleep 1
     media-ctrl --show
 }
@@ -126,11 +120,9 @@ shuffle_playlist() {
         fi
     done
 
-    notification "Shuffle Play a Playlist"
-
     # Run the player
     if [[ -n "$pLIST" && -d "$pLIST" ]]; then
-        eval "${prefix}mpv --shuffle --loop-playlist --vid=no \"$pLIST\"" &
+        "${pre[@]}" mpv --shuffle --loop-playlist --vid=no "$pLIST" &
         sleep 1
         media-ctrl --show
     else
@@ -162,11 +154,10 @@ play_artist() {
     done
 
     echo [Debug] "alist: $alist"
-    notification "Play an Artist"
 
     # Run the player
     if [[ -n "$alist" && -d "$alist" ]]; then
-        eval "${prefix}mpv --loop-playlist --vid=no \"$alist\"" &
+        "${pre[@]}" mpv --loop-playlist --vid=no "$alist" &
         sleep 1
         media-ctrl --show
     else
@@ -186,10 +177,8 @@ play_online_music() {
 
     link="${online_music[$choice]}"
 
-    notification "$choice"
-
     # Play the selected online music using mpv
-    eval "${prefix}mpv --shuffle --vid=no $link" &
+    "${pre[@]}" mpv --shuffle --vid=no "$link" &
     sleep 1
     media-ctrl --show
 }

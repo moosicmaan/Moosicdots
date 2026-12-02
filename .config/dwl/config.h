@@ -350,25 +350,26 @@ static const Key keys[] = {
   TAGKEYS(     XKB_KEY_8, XKB_KEY_asterisk,                        7),
   TAGKEYS(     XKB_KEY_9, XKB_KEY_parenleft,                       8),
 
-  /* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
-  { WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_Terminate_Server, quit, {0} },
-  /* Ctrl-Alt-Fx is used to switch to another VT, if you don't know what a VT is
-   * do not removethem.
-   */
-#define CHVT(n) { WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_XF86Switch_VT_##n, chvt, {.ui = (n)} }
-  CHVT(1), CHVT(2), CHVT(3), CHVT(4), CHVT(5), CHVT(6),
-  CHVT(7), CHVT(8), CHVT(9), CHVT(10), CHVT(11), CHVT(12),
+	/* Ctrl-Alt-Backspace and Ctrl-Alt-Fx used to be handled by X server */
+	{ WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_BackSpace, quit, {0} },
+	/* Ctrl-Alt-Fx is used to switch to another VT, if you don't know what a VT is
+	 * do not remove them.
+	 */
+#define CHVT(n) { CTRL|ALT,XKB_KEY_F##n, chvt, {.ui = (n)} }
+	CHVT(1), CHVT(2), CHVT(3), CHVT(4), CHVT(5), CHVT(6),
+	CHVT(7), CHVT(8), CHVT(9), CHVT(10), CHVT(11), CHVT(12),
 };
 
 static const Button buttons[] = {
-  { MOD, BTN_LEFT,   moveresize,     {.ui = CurMove} },
-  { MOD, BTN_MIDDLE, togglefloating, {0} },
-  { MOD, BTN_RIGHT,  moveresize,     {.ui = CurResize} },
+	{ MOD, BTN_LEFT,   moveresize,     {.ui = CurMove} },
+	{ MOD, BTN_MIDDLE, togglefloating, {0} },
+	{ MOD, BTN_RIGHT,  moveresize,     {.ui = CurResize} },
 };
 
 static const Axis axes[] = {
-    /* example of volume control:
-    { MOD, AxisUp, spawn, SHCMD("volume-up") },
-    { MOD, AxisDown, spawn, SHCMD("volume-down") }, */
-    { 0, 0, NULL, {0} },
+	/* example of volume control:
+	{ MODKEY, AxisUp,   spawn, SHCMD("volume-up_EXAMPLE") },
+	{ MODKEY, AxisDown, spawn, SHCMD("volume-down_EXAMPLE") }, */
+	{ 0, 0, NULL, {0} },
+	/* does nothing, but the array cannot be empty */
 };

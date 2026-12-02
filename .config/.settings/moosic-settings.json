@@ -1,5 +1,5 @@
 {
-    "WM": [
+    "Sessions": [
         {
             "name": "sway",
             "alias": [
@@ -35,11 +35,12 @@
             "cron-walls": false
         },
         {
-            "name": "awesome",
+            "name": "awsm",
             "alias": [
-                "dwl",
-                "/usr/share/xsessions/awesome.desktop",
-                "DWL"
+                "awesome",
+                "awesomewm",
+                "Awesome",
+                "/usr/share/xsessions/awesome.desktop"
             ],
             "wayland": false,
             "cron-walls": false
@@ -71,11 +72,20 @@
             "cron-walls": false
         }
     ],
-    "Keybinds": [
-        {
-            "name": "my_term",
-            "modmask": "M",
-            "key": "Return"
-        }
-    ]
+    "Globals": {
+        "Keybinds": [
+            {
+                "name": "my_term",
+                "modmask": "M",
+                "key": "Return"
+            }
+        ],
+        "Default_Programs": [
+            {
+                "function": "notification",
+                "name": "dunst",
+                "command": "dunst"
+            }
+        ]
+    }
 }

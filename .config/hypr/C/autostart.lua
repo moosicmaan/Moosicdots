@@ -12,15 +12,14 @@ hypridle is a systemd unit "systemctl --user status hypridle.service
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("uwsm app -- /usr/lib/polkit-kde-authentication-agent-1")
-	-- hl.exec_cmd("uwsm app -- /usr/lib/hyprpolkitagent/hyprpolkitagent")
 	hl.exec_cmd("uwsm app -- dunst")
 	hl.exec_cmd("uwsm app -- wl-paste --watch cliphist store")
 	hl.exec_cmd("uwsm app -- garuda-system-maintenance")
-	hl.exec_cmd("/home/moosicmaan/.config/.scripts/ut-bluelight")
-	hl.exec_cmd("uwsm app -- awww query || uwsm app -- awww-daemon -q --no-cache")
-	hl.exec_cmd("sleep 1 && $HOME/.config/.scripts/ut-wallpaper --init")
+	hl.exec_cmd("uwsm app -- /home/moosicmaan/.config/.scripts/ut-bluelight")
+	hl.exec_cmd("awww query || uwsm app -- awww-daemon -q --no-cache")
+	hl.exec_cmd("$HOME/.config/.scripts/ut-wallpaper --init")
 	hl.exec_cmd("~/.config/.scripts/ut-save-env")
-	hl.exec_cmd([[swayidle -w \
+	hl.exec_cmd([[ uswm app -- swayidle -w \
                    timeout 600 'swaylock -f' \
                    timeout 1200 \
                    'hyprctl dispatch "hl.dsp.dpms({ action = \"disable\" })"' \

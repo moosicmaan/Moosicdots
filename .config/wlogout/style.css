@@ -31,7 +31,7 @@ window {
 
 button {
   color: @color5;
-  font-size: 15px;
+  font-size: 25px;
 
   background-repeat: no-repeat;
   background-position: center;
@@ -44,6 +44,9 @@ button {
   box-shadow:
     0 4px 8px 0 rgba(0, 0, 0, 0.4),
     0 6px 20px 0 rgba(0, 0, 0, 0.89);
+
+  margin: 5px;
+  border-radius: 60px;
 }
 
 button:focus,
@@ -61,37 +64,25 @@ Buttons
 */
 
 #lock {
-  margin: 5px;
-  border-radius: 2px;
   background-image: image(url("icons/lock.png"));
 }
 
 #logout {
-  margin: 5px;
-  border-radius: 2px;
   background-image: image(url("icons/logout.png"));
 }
 
 #suspend {
-  margin: 5px;
-  border-radius: 2px;
   background-image: image(url("icons/suspend.png"));
 }
 
 #hibernate {
-  margin: 5px;
-  border-radius: 2px;
   background-image: image(url("icons/hibernate.png"));
 }
 
 #shutdown {
-  margin: 5px;
-  border-radius: 2px;
   background-image: image(url("icons/shutdown.png"));
 }
 
 #reboot {
-  margin: 5px;
-  border-radius: 2px;
   background-image: image(url("icons/reboot.png"));
 }

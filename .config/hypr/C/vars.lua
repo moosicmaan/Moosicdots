@@ -1,12 +1,12 @@
-local pipe = io.popen("bash /home/moosicmaan/.config/.scripts/wayland-prefix", "r")
-if not pipe then
-	error("Could not start the wayland-prefix script")
-end
-
-local prefix = pipe:read("*a")
-local ok, reason, code = pipe:close()
-
-print("UWSM prefix = ", prefix, ok, reason, code)
+-- local pipe = io.popen("bash /home/moosicmaan/.config/.scripts/wayland-prefix", "r")
+-- if not pipe then
+-- 	error("Could not start the wayland-prefix script")
+-- end
+--
+-- local prefix = pipe:read("*a")
+-- local ok, reason, code = pipe:close()
+--
+-- print("UWSM prefix = ", prefix, ok, reason, code)
 
 ---- VARIABLES TABLE ----
 local M = {}
@@ -16,7 +16,7 @@ M.MOD = "SUPER"
 M.HYPER = M.MOD .. " + CTRL + ALT + SHIFT"
 M.MEH = "CTRL + ALT + SHIFT"
 
-M.prefix = prefix
+M.prefix = "uwsm app -- "
 
 -- FILES
 M.my_dots = "/mnt/data/moosicmaan/CONFIG"
@@ -49,7 +49,7 @@ M.videdit = M.prefix .. "org.kde.kdenlive"
 M.zoomclient = M.prefix .. "zoom"
 
 -- APPLICATION LAUNCHERS AND MENUS
-M.logot = "wlogout"
+M.logot = "pkill wlogout || wlogout"
 M.menu_full = "nwg-drawer -c 7 -is 70 -spacing 20 -ovl"
 M.bsearch = "pkill rofi || " .. M.my_scripts .. "/rofi-search"
 M.clips = "pkill rofi || " .. M.my_scripts .. "/rofi-cliphist"

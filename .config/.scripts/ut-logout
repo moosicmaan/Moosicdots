@@ -10,15 +10,22 @@
 
 mapfile -t sessions < <(
     loginctl list-sessions --json=short |
-        # jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @tsv'
-        jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @sh'
-    # jq -r '.[] | [.session, .uid, .user, .seat, .tty]'
-    # jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @csv'
-    # jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @json'
+        jq -r '.[] | [.session, .uid, .user, .seat, .tty] | @tsv'
 )
-# for session in "${sessions[@]}"; do
-#     IFS=$'\t' read -r id uid user seat tty <<<"$session"
-#     printf '%-5s %5s %-15s %-10s %-10s\n' "$id" "$uid" "$user" "$seat" "$tty"
-# done
 
-echo "${sessions[@]}"
+for session in "${sessions[@]}"; do
+    IFS=$'\t' read -r id uid user seat tty <<<"$session"
+    printf '%-5s %5s %-15s %-10s %-10s\n' "$id" "$uid" "$user" "$seat" "$tty"
+done
+
+# echo "${sessions[@]}"
+choice=$(
+    printf '%s\n' "${sessions[@]}" \
+        'Terminate all user sessions' \
+        'Terminate all user 1' \
+        'Terminate all user 2' |
+        rofi -dmenu -i -replace \
+            -config ~/.config/rofi/config-wide.rasi \
+            -width 30 -p "Sessions" -format i
+)
+echo "$choice"

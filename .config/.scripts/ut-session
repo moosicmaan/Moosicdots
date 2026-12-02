@@ -7,7 +7,6 @@
 # =====================================================
 
 sfile="$HOME/.config/.settings/moosic-settings.json"
-script_name=$(basename "$0")
 
 # -----------------------------------------------------
 # Load session information from system variables
@@ -23,13 +22,13 @@ fi
 # session="BadTest"
 
 if [[ -n "$session" ]]; then
-    for i in $(jq -r '.WM | keys[]' "$sfile"); do
+    for i in $(jq -r '.Sessions | keys[]' "$sfile"); do
         key=$((i))
 
-        wm=$(jq -r --argjson key "$key" '.WM[$key].name' "$sfile")
+        wm=$(jq -r --argjson key "$key" '.Sessions[$key].name' "$sfile")
 
         for names in $(jq -r --argjson key "$key" \
-            '.WM[$key].alias[]' "$sfile"); do
+            '.Sessions[$key].alias[]' "$sfile"); do
             if [[ "$names" == "$session" ]]; then
                 session="$wm"
                 wm_found=true
