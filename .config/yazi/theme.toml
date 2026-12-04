@@ -49,7 +49,8 @@ count_cut = { fg = "white", bg = "red" }
 count_selected = { fg = "black", bg = "yellow" }
 
 # Border
-border_symbol = "│"
+border_symbol = "┋"
+# border_symbol = "◊"
 border_style = { fg = "lightred" }
 
 # Highlighting
@@ -68,11 +69,12 @@ inactive = { fg = "blue", bg = "gray" }
 # section_separator = { open = "", close = "" },
 # part_separator = { open = "", close = "" },
 # inverse_separator = { open = "", close = "" },
-# sep_inner = { open = "", close = "" }
-# sep_outer = { open = "", close = "" }
-sep_inner = { open = "", close = "" }
-sep_outer = { open = "", close = "" }
-
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+# sep_inner = { close = "", open = "" }
+# sep_outer = { close = "", open = "" }
+# sep_inner = { open = "", close = "" }
+# sep_outer = { open = "", close = "" }
 # : }}}
 
 
@@ -109,10 +111,10 @@ padding = { open = "", close = "" }
 
 [status]
 overall = {}
-# sep_left  = { open = "", close = "" }
-# sep_right = { open = "", close = "" }
-sep_left = { open = "", close = "" }
-sep_right = { open = "", close = "" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+# sep_left = { open = "", close = "" }
+# sep_right = { open = "", close = "" }
 
 # Permissions
 perm_sep = { fg = "darkgray" }
@@ -969,7 +971,7 @@ exts = [
 ]
 conds = [
     # Special files
-    { if = "orphan", text = "" },
+    { if = "orphan", text = " " },
     { if = "link", text = "" },
     { if = "block", text = "" },
     { if = "char", text = "" },

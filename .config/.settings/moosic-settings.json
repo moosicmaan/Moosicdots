@@ -77,14 +77,15 @@
             {
                 "name": "my_term",
                 "modmask": "M",
-                "key": "Return"
+                "key": "Return",
+                "command": "(kitty)"
             }
         ],
         "Default_Programs": [
             {
                 "function": "notification",
                 "name": "dunst",
-                "command": "dunst"
+                "command": "(dunst)"
             }
         ]
     }

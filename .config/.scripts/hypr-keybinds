@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# =====================================================
 # -----------------------------------------------------
 # Gather the current keybinds from hyprctl,
 # and open a rofi menu to search/execute them.
@@ -97,10 +96,9 @@ rows_output=$(jq -r '
           ) as $dispatch_name
 
         | (
-            if ($dispatcher | startswith("HL.Dispatcher("))
+            if ($dispatcher | startswith("HL.Dispatcher(") or ("function"))
             then "lua"
-            # else "dispatch"
-            else "lua"
+            else "dispatch"
             end
           ) as $kind
 

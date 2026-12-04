@@ -79,7 +79,7 @@ hl.bind(" + F11", hl.dsp.window.fullscreen({ action = "toggle" }), { description
 
 ---- ENVIRONMENT/THEME ACTIONS ----
 hl.bind(MOD .. " + CTRL + r", hl.dsp.exec_cmd(vars.rload), { description = "Reload config" })
-hl.bind(MOD .. " + SHIFT + r", hl.dsp.exec_cmd(vars.rload), { description = "Reload config" })
+hl.bind(MOD .. " + SHIFT + r", hl.dsp.exec_cmd("hyprctl reload"), { description = "Reload config" })
 -- hl.bind(MOD .. " + CTRL + u", hl.dsp.exec_cmd(vars.keytog), { release = true, description = "Toggle USB keyboard" })
 hl.bind(MOD .. " + CTRL + t", hl.dsp.exec_cmd(vars.barsel), { description = "Select statusbar" })
 hl.bind(MOD .. " + CTRL + b", hl.dsp.exec_cmd(vars.bartog), { description = "Toggle statusbar" })

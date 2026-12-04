@@ -15,10 +15,13 @@
   text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.9);
   font-family: "Fira Sans Semibold", FontAwesome, Roboto, Helvetica, Arial,
     sans-serif;
-  */
   font-family: Iosevka Nerd font Propo;
+  */
+  font-family: OpenDyslexicAlt Nerd Font Propo;
   border-radius: 0px;
   font-size: 11px;
+  padding: 0px;
+  margin: 0px;
 }
 
 window#waybar {

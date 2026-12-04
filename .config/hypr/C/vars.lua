@@ -1,13 +1,3 @@
--- local pipe = io.popen("bash /home/moosicmaan/.config/.scripts/wayland-prefix", "r")
--- if not pipe then
--- 	error("Could not start the wayland-prefix script")
--- end
---
--- local prefix = pipe:read("*a")
--- local ok, reason, code = pipe:close()
---
--- print("UWSM prefix = ", prefix, ok, reason, code)
-
 ---- VARIABLES TABLE ----
 local M = {}
 
