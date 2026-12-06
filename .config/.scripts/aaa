@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# =====================================================
+# -----------------------------------------------------
+# -----------------------------------------------------
+# =====================================================
+
+# -----------------------------------------------------
+# Gather current session information and filter out the
+# non-user sessions
+# -----------------------------------------------------
+if ! json_in=$(
+    loginctl list-sessions --json=short |
+        jq '
+            . as $sessions |
+            [$sessions[] | select(.class == "user")] |
+            map(.cmd = "term_session") |
+            map(.label = "Terminate session:\(.session)\t\(.user) on \(.tty)")
+           '
+); then
+    echo "Unable to retrieve session information" >&2
+    exit 1
+fi
+
+# -----------------------------------------------------
+# Add options to close all user sessions or all sessions total
+# -----------------------------------------------------
+json_in="$(
+    jq '
+        . as $sessions |
+        (
+            [$sessions[].user] | unique |
+             map({
+                cmd: "term_user",
+                label: "Terminate user:\t\t\(.)",
+                user: .
+            })
+        ) as $users |
+        $sessions + 
+        $users + 
+        [{
+            cmd: "term_all",
+            label: "Terminate everything",
+            user: "*"
+        }]
+    ' <<<"$json_in"
+)"
+
+jq -r '.[]' <<<"$json_in"
+jq -r '.[].label' <<<"$json_in"

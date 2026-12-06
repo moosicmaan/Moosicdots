@@ -190,7 +190,7 @@ static const char *rofi_power[] = { "wlogout", NULL };
 
 /* APPLICATIONS */
 static const char *termcmd[]  = { "kitty", NULL };
-static const char *my_term2[] = { "alcritty", NULL };
+static const char *my_term2[] = { "alacritty", NULL };
 static const char *browscmd[]  = { "zen-browser", NULL };
 static const char *my_browsv[] = { "qutebrowser", NULL };
 static const char *my_email[] = { "thunderbird", NULL };

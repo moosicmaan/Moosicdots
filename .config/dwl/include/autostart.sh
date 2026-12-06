@@ -5,7 +5,7 @@
 # an external status consumer.
 # exec <&-
 
-# Launch applications under UWSM management.
+/usr/lib/polkit-kde-authentication-agent-1 &
 dunst &
 wl-paste --watch cliphist store &
 garuda-system-maintenance &
@@ -18,6 +18,11 @@ garuda-system-maintenance &
 # sleep 1
 # "$HOME/.config/.scripts/ut-wallpaper" --init &
 # "$HOME/.config/.scripts/wb-launch" &
+swayidle -w \
+    timeout 600 'swaylock -f' \
+    timeout 1200 'wlopm --off \*' \
+    resume 'wlopm --on \*' \
+    before-sleep 'swaylock -f' &
 bluetoothctl connect 00:12:6F:DB:0A:DD &
 pactl set-card-profile bluez_card.00_12_6F_DB_0A_DD a2dp-sink-sbc_xq
 
@@ -28,41 +33,44 @@ if [[ ! "$UWSM_SESSION" ]]; then
     # ENVIRONMENT VARIABLES
     # -----------------------------------------------------
     # =====================================================
-    # echo "$(date) - START in uwsm/env setting environment" >>"$HOME/.config/hypr/start.log"
     export GTK2_RC_FILES=$HOME/.gtkrc-2.0
 
     # SESSION
     export XDG_SESSION_DESKTOP=dwl
     export XDG_CURRENT_DESKTOP=DWL
-
     export UWSM_SESSION_TYPE=
 
+    # USER PREFERENCES
+    export UWSM_SESSION=false
+
     # GTK
-    export MOZ_ENABLE_WAYLAND=1 # only start firefox in wayland mode and no other GTK apps
-    export MOZ_DBUS_REMOTE=1    # fixes firefox is already running, but is not responding
+    # only start firefox in wayland mode and no other GTK apps
+    export MOZ_ENABLE_WAYLAND=1
+    # fixes firefox is already running, but is not responding
+    export MOZ_DBUS_REMOTE=1
     export MOZ_WAYLAND_USE_VAAPI=1
-    export GDK_BACKEND=wayland,x11 # GTK: Use wayland if available. If not: try x11, then any other GDK backend.
+    # GTK: Use wayland if available. If not: try x11, then any other GDK backend.
+    export GDK_BACKEND=wayland,x11
     # export GDK_SCALE,2
 
-    # elementary
+    # ELEMENTARY
     export ECORE_EVAS_ENGINE=wayland-egl
     export ELM_ENGINE=wayland_egl
 
-    # java
-    # export _JAVA_AWT_WM_NONREPARENTING=1
+    # JAVA
     export NO_AT_BRIDGE=1
     export BEMENU_BACKEND=wayland
 
-    # sdl
-    export SDL_VIDEODRIVER=wayland # this can prevent programs from starting old sdl games. therefore, this should be set per app instead of globally.
+    # SDL
+    # This can prevent programs from starting old sdl games.
+    # Therefore, this should be set per app instead of globally.
+    export SDL_VIDEODRIVER=wayland
 
     # QT
     export QT_QPA_PLATFORMTHEME=qt6ct
     export QT_QPA_PLATFORM=wayland
-    export QT_WAYLAND_DISABLE_WINDOWDECORATION=1 # Disables window decorations on Qt applications
+    # Disables window decorations on Qt applications
+    export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
     # export QT_STYLE_OVERRIDE,kvantum
-
-    # User preferences
-    export UWSM_SESSION=false
 
 fi

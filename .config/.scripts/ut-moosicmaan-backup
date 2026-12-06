@@ -14,6 +14,7 @@ logfile="$HOME/.config/.logs/ut-moosicmaan-backup.log"
 lockfile="/tmp/ut-moosicmaan-backup.lock"
 excludefile="$HOME/.config/.settings/backup-exclude.txt"
 
+# "$HOME/.config/.scripts/ut-hourglass" start &
 exec 9>"$lockfile" || exit 1
 flock -n 9 || exit 0 # silently exit if already running
 
@@ -56,3 +57,4 @@ else
     log "ERROR: rsync failed"
     # exit 1
 fi
+# "$HOME/.config/.scripts/ut-hourglass" stop

@@ -18,10 +18,26 @@ rofi_config="$HOME/.config/rofi/config-logout.rasi"
 get_sessions() {
     if ! json_in=$(
         loginctl list-sessions --json=short |
-            jq '[.[] | select(.class == "user")]'
+            jq '
+                 . as $sessions |
+                 [$sessions[] | select(.class == "user")] |
+                 map(.cmd = "term_session") |
+                 map(.label = "Terminate session \(.session):\t\(.user) on \(.tty)")
+            '
     ); then
         echo "Unable to retrieve session information" >&2
         exit 1
+    fi
+    # If the current session is the only one logged in,
+    # then log off as normal
+    session_count=$(jq 'length' <<<"$json_in")
+    if ((session_count <= 1)); then
+        if loginctl terminate-user "$USER"; then
+            exit 0
+        else
+            echo "Problem logging out user $user" >&2
+            exit 1
+        fi
     fi
 }
 
@@ -29,48 +45,61 @@ get_sessions() {
 # Add options to close all user sessions or all sessions total
 # -----------------------------------------------------
 build_menu() {
-    json_in="$(
+    if ! json_in=$(
         jq '
         . as $sessions |
         (
             [$sessions[].user] | unique |
-            map({
-                session: "Terminate all sessions for - ",
+             map({
+                cmd: "term_user",
+                label: "Terminate user:\t\t\(.)",
                 user: .
             })
         ) as $users |
-        $sessions + $users + [{
-            session: "Fresh start - Terminate ALL users"
+        $sessions + 
+        $users + 
+        [{
+            cmd: "term_all",
+            label: "Terminate everything",
+            user: "*"
         }]
     ' <<<"$json_in"
-    )"
+    ); then
+        echo "Unable to set menu options" >&2
+        exit 1
+    fi
 }
 
 # -----------------------------------------------------
 # Interact via Rofi menu and perform the action selected
 # -----------------------------------------------------
-perform_action() {
-    selected_row=$(
-        jq -r '.[] | [.session, .user, .uid, .tty, .seat] | @tsv' <<<"$json_in" |
+get_choice() {
+    selected_index=$(
+        jq -r '.[] | .label' <<<"$json_in" |
             rofi -dmenu \
                 -i \
                 -no-custom \
-                -format s \
+                -format i \
                 -config "$rofi_config" \
                 -p "> " \
-                -mesg "There are multiple sessions active...Choose a session to close it."
+                -mesg "There are $session_count sessions open. Choose an action."
     )
+    # Leave if the user closed rofi without making a choice
+    [[ "$selected_index" =~ ^[0-9]+$ ]] || exit 0
 
-    # Rofi returns an empty selection when cancelled
-    if [[ -z "$selected_row" ]]; then
-        exit 0
-    fi
+    selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$json_in")
+}
 
-    IFS=$'\t' read -r result t_user _ <<<"$selected_row"
+# -----------------------------------------------------
+# Perform the action indicated by $result
+# -----------------------------------------------------
+perform_action() {
+    t_cmd=$(jq -r '.cmd' <<<"$selected_row")
+    t_session=$(jq -r '.session // empty' <<<"$selected_row")
+    t_user=$(jq -r '.user // empty' <<<"$selected_row")
 
-    # Perform the action indicated by $result
-    case "$result" in
-    "Fresh start - Terminate ALL users")
+    case "$t_cmd" in
+    "term_all")
         users=$(loginctl list-users --no-legend) || {
             echo "Unable to retrieve logged-in users" >&2
             exit 2
@@ -80,7 +109,7 @@ perform_action() {
             [[ -z "$uid" || "$user" == "$USER" ]] && continue
 
             if ! loginctl terminate-user "$uid"; then
-                echo "Problem logging out user $user" >&2
+                echo "Problem logging out user $t_user" >&2
                 exit 2
             fi
         done <<<"$users"
@@ -91,20 +120,24 @@ perform_action() {
             exit 2
         fi
         ;;
-    "Terminate all sessions for "*)
+    "term_user")
         if ! loginctl terminate-user "$t_user"; then
             echo "Problem logging out user $t_user" >&2
             exit 3
         fi
         ;;
-    *)
+    "term_session")
         # Log off the selected session
-        if loginctl terminate-session "$result"; then
+        if loginctl terminate-session "$t_session"; then
             echo "logout successful"
         else
-            echo "Problem logging out of session $result" >&2
+            echo "Problem logging out of session $t_session" >&2
             exit 4
         fi
+        ;;
+    *)
+        echo "Invalid selection"
+        exit 0
         ;;
     esac
 }
@@ -113,16 +146,6 @@ perform_action() {
 # MAIN
 # -----------------------------------------------------
 get_sessions
-# If the current session is the only one logged in,
-# then log off as normal
-session_count=$(jq 'length' <<<"$json_in")
-if ((session_count <= 1)); then
-    if loginctl terminate-user "$USER"; then
-        exit 0
-    else
-        echo "Problem logging out user $user" >&2
-        exit 1
-    fi
-fi
 build_menu
+get_choice
 perform_action

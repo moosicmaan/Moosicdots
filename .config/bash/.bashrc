@@ -245,11 +245,12 @@ extract() {
 
 # Changing the font if in TTY session
 # my_font=ter-u22b.psf.gz
-my_font=LatGrkCyr-12x22.psfu.gz
-font_directory=/usr/share/kbd/consolefonts
+# my_font=LatGrkCyr-12x22.psfu.gz
+# font_directory=/usr/share/kbd/consolefonts
 if [[ $DISPLAY == "" ]]; then
-    setfont $font_directory/$my_font
-    echo " > Font set to: $font_directory/$my_font"
+    setfont "HackNerdFontMonoBold16"
+    # setfont $font_directory/$my_font
+    # echo " > Font set to: $font_directory/$my_font"
     clear
     fastfetch
 fi
@@ -260,10 +261,10 @@ fi
 # Zoxide, a better cd
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init bash)"
-    alias cd='__zoxide_z;pwd;ls'
-    alias cdi='__zoxide_zi;pwd;ls'
-    # alias cd='__zoxide_z'
-    # alias cdi='__zoxide_zi'
+    # alias cd='__zoxide_z;pwd;ls'
+    # alias cdi='__zoxide_zi;pwd;ls'
+    alias cd='__zoxide_z'
+    alias cdi='__zoxide_zi'
 fi
 
 if command -v yazi >/dev/null 2>&1; then

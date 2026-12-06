@@ -140,6 +140,7 @@ textbox {
     font: "Hack Nerd Font Propo 19";
     orientation:            vertical;
   vertical-align:           0.5;
+  horizontal-align:           0.5;
   padding:                15px;
   background-color:       @color5;
   text-color:             white;
