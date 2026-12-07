@@ -53,6 +53,7 @@ disabled = false
 
 [shell]
 fish_indicator = ' 󰈺'
+zsh_indicator = ' '
 powershell_indicator = ' '
 bash_indicator = ' '
 unknown_indicator = ' '
@@ -63,7 +64,7 @@ disabled = false
 format = "[$symbol]($style)"
 # style = "bold white"
 style = "bold blue"
-disabled = true
+disabled = false
 
 [hostname]
 ssh_only = true
@@ -159,13 +160,8 @@ min_time = 1
 ## SECOND LINE/ROW: Prompt
 # Prompt: param 2
 [character]
-# error_symbol = " [× ](bold red)"
-# error_symbol = "[═](white)[⮚](bold red)"
 error_symbol = "[╺─](white)[](red)"
-# success_symbol = " [╰─λ](bold red)"
-# success_symbol = "[ ╚═](white)[⮚](green)"
 success_symbol = "[ ╰──](white)[](blue)"
-# vimcmd_symbol = "[ ╚═❮](white)"
 vimcmd_symbol = "[ ╰──](white)[](red)"
 vimcmd_replace_symbol = "[ ╰──](white)[](red)[ RA](bold red)"
 vimcmd_replace_one_symbol = "[ ╰──](white)[](red)[ R](bold red)"
@@ -203,7 +199,7 @@ style = 'green'
 [time]
 disabled = false
 # format = " 🕙 $time($style)"
-format = " $time($style) "
+format = " $time($style)"
 style = "white"
 time_format = "%T"
 

@@ -15,53 +15,55 @@ HISTSIZE=5000
 export HISTIGNORE="ls:la:pwd:exit:clear"
 export HISTCONTROL=ignoredups:erasedups
 
+export PATH="$HOME/.local/bin:$PATH"
+
 # -----------------------------------------------------
 # PROMPT
 # -----------------------------------------------------
 # Load starship prompt if starship is installed
-if [ -x /usr/bin/starship ]; then
-    __main() {
-        local major="${BASH_VERSINFO[0]}"
-        local minor="${BASH_VERSINFO[1]}"
-
-        if ((major > 4)) || { ((major == 4)) && ((minor >= 1)); }; then
-            # shellcheck source=/dev/null
-            source <("/usr/bin/starship" init bash --print-full-init)
-        else
-            # shellcheck source=/dev/null
-            source /dev/stdin <<<"$("/usr/bin/starship" init bash --print-full-init)"
-        fi
-    }
-    __main
-    unset -f __main
-fi
+# if [ -x /usr/bin/starship ]; then
+#     __main() {
+#         local major="${BASH_VERSINFO[0]}"
+#         local minor="${BASH_VERSINFO[1]}"
+#
+#         if ((major > 4)) || { ((major == 4)) && ((minor >= 1)); }; then
+#             # shellcheck source=/dev/null
+#             source <("/usr/bin/starship" init bash --print-full-init)
+#         else
+#             # shellcheck source=/dev/null
+#             source /dev/stdin <<<"$("/usr/bin/starship" init bash --print-full-init)"
+#         fi
+#     }
+#     __main
+#     unset -f __main
+# fi
 
 # Oh My POSH prompt
 # eval "$(oh-my-posh init bash --config /home/moosicmaan/.config/omp/omp_7.json)"
 
 # My prompt - not using starship in bash - bash_prompt and ~/.initrc.
 # Source the git-prompt script
-# if [ -f /usr/share/git/git-prompt.sh ]; then
-#     source /usr/share/git/git-prompt.sh
-#     # Show unstaged (*) and staged (+) changes
-#     export GIT_PS1_SHOWDIRTYSTATE=1
-#     # Show if there are stashed changes ($)
-#     export GIT_PS1_SHOWSTASHSTATE=1
-#     # Show if there are untracked files (%)
-#     export GIT_PS1_SHOWUNTRACKEDFILES=1
-#     # Show difference between HEAD and upstream
-#     # Options: auto, verbose, name, legacy, git, svn
-#     export GIT_PS1_SHOWUPSTREAM="auto"
-#     # Enable colored hints (requires bash 4.0+)
-#     export GIT_PS1_SHOWCOLORHINTS=1
-#     # Show repository state during operations
-#     # (MERGING, REBASING, BISECTING, etc.)
-#     # export GIT_PS1_DESCRIBE_STYLE="default"
-# fi
-#
-# if [ -f "$HOME/.bash_prompt" ]; then
-#     source "$HOME/.bash_prompt"
-# fi
+if [ -f /usr/share/git/git-prompt.sh ]; then
+    source /usr/share/git/git-prompt.sh
+    # Show unstaged (*) and staged (+) changes
+    export GIT_PS1_SHOWDIRTYSTATE=1
+    # Show if there are stashed changes ($)
+    export GIT_PS1_SHOWSTASHSTATE=1
+    # Show if there are untracked files (%)
+    export GIT_PS1_SHOWUNTRACKEDFILES=1
+    # Show difference between HEAD and upstream
+    # Options: auto, verbose, name, legacy, git, svn
+    export GIT_PS1_SHOWUPSTREAM="auto"
+    # Enable colored hints (requires bash 4.0+)
+    export GIT_PS1_SHOWCOLORHINTS=1
+    # Show repository state during operations
+    # (MERGING, REBASING, BISECTING, etc.)
+    # export GIT_PS1_DESCRIBE_STYLE="default"
+fi
+
+if [ -f "$HOME/.bash_prompt" ]; then
+    source "$HOME/.bash_prompt"
+fi
 # set vim editing - set in .inputrc
 
 # -----------------------------------------------------
@@ -154,7 +156,7 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 alias .....='cd ../../../..'
 alias ......='cd ../../../../..'
-# cd into the old directory
+# cd into the old directory like "cd -"
 alias bd='cd "$OLDPWD"'
 alias hw='hwinfo --short' # Hardware Info
 alias ip='ip -color'
@@ -238,6 +240,7 @@ alias lt='~/.config/.scripts/ut-filetypes'
 alias pipes='echo "${PIPESTATUS[*]}"'
 # open the network manager with the correct colortheme
 alias nmtui='NEWT_COLORS_FILE="$HOME/.config/nmtui/palette" nmtui'
+
 # -----------------------------------------------------
 # Functions
 # -----------------------------------------------------
@@ -313,6 +316,9 @@ if command -v fzf >/dev/null 2>&1; then
     alias nf='nvim $(ff)'
 fi
 
+# source /usr/share/doc/mcfly/mcfly.bash
+eval "$(mcfly init bash)"
+eval "$(mcfly-fzf init bash)"
 # -----------------------------------------------------
 # <--- JDB
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
