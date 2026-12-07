@@ -90,16 +90,12 @@ window#waybar.empty #window {
   background: alpha(@backgrounddark, 0.1);
 }
 #workspaces button.visible {
-  color: yellow;
+  color: @color5;
 }
 #tags button.focused,
 #workspaces button.active {
-  /* color: black; */
   color: @textcolord;
   background: alpha(@backgroundlight, 0.9);
-  /* border-top: 1px solid @bordercolor; */
-  /* border-right: 1px solid @bordercolor; */
-  /* border-left: 1px solid @bordercolor; */
   border-left: 3px solid @bordercolor;
 }
 #workspaces button.urgent {

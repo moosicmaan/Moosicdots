@@ -6,7 +6,7 @@
 # =====================================================
 
 cd "$HOME/.config/dwm" || exit 1
-rm config.h
+# rm config.h
 make clean
 make
 sudo make install

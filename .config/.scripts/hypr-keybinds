@@ -169,7 +169,7 @@ if [[ ! "$selected_index" =~ ^[0-9]+$ ]]; then
 fi
 
 if ((selected_index >= ${#labels[@]})); then
-    echo "Invalid selection."
+    echo "Invalid selection." >&2
     exit 1
 fi
 

@@ -172,7 +172,7 @@ while true; do
     esac
 done
 
-if [ "$showsymbols" = "false" -a "$showtext" = "false" ]; then
+if [[ "$showsymbols" = "false" && "$showtext" = "false" ]]; then
     echo "Invalid options: cannot have --no-symbols and --no-text enabled at the same time." >&2
     exit 1
 fi

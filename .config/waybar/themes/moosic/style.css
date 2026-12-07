@@ -25,16 +25,16 @@ background-color: @backgroundlight;
 background-color: #ffffff;
  */
 * {
-
-    border: none;
-    /*border-radius: 15px;*/
-    border-radius: 5px;
-    margin: 0px 0px 0px 0px;
-    padding: 0px 0px 0px 0px;
+  font-family: Roboto Condensed;
     font-size: 13px;
     color: @textcolor1;
     /* text-shadow: 1px 1px 1px rgba(254, 0, 0, 0.9); */
     text-shadow: 1px 0px @color13;
+    border: none;
+    /*border-radius: 15px;*/
+    border-radius: 3px;
+    margin: 0px 0px 0px 0px;
+    padding: 0px 0px 0px 0px;
 }
 
 /* -----------------------------------------------------
@@ -68,29 +68,10 @@ window#waybar.empty #window {
 /* -----------------------------------------------------
  * Workspaces and Tags
  * -----------------------------------------------------
-#workspaces
-#workspaces button
-#workspaces button.active
-#workspaces button.empty
-#workspaces button.persistent
-#workspaces button.special
-#workspaces button.visible
-#workspaces button.urgent
-#workspaces button.hosting-monitor (gets applied if workspace-monitor == waybar-monitor)
  */
 #tags,
 #workspaces {
-    /*
-   active 	Will be shown when workspace is active 
-   default 	Will be shown when no string matches is found.
-   empty 	Will be shown on active empty workspaces 
-   persistent 	Will be shown on non-active persistent workspaces
-   special 	Will be shown on non-active special workspaces 
-   urgent 	Will be shown on non-active urgent workspaces 
-   visible 	Will be shown when workspace is visible on any monitor 
-*/
     /* 
-  background-color: @workspacesbackground2;
   text-shadow: 2px 2px 5px rgba(100, 100, 100, 0);
   */
     font-weight: bold;
@@ -104,10 +85,19 @@ window#waybar.empty #window {
     color: @textcolor1;
 }
 
-#tags button,
+#workspeces button.special,
 #workspaces button {
     color: @textcolor1;
     background-color: @workspacesbackground2;
+    transition: all 0.3s ease-in-out;
+    opacity: 0.8;
+    margin: 0px 2px;
+}
+
+#tags button.special,
+#tags button {
+    color: @textcolor1;
+    background-color: @workspacesbackground1;
     transition: all 0.3s ease-in-out;
     opacity: 0.8;
     margin: 0px 2px;
@@ -130,11 +120,6 @@ window#waybar.empty #window {
 #tags button.focused,
 #workspaces button.active {
     color: @textcolor1;
-    /* 
-  color: @color5;
-  background: @workspacesbackground1;
-  background-color: @workspacesbackground2;
-  */
     transition: all 0.3s ease-in-out;
     opacity: 1;
 }
@@ -145,11 +130,6 @@ window#waybar.empty #window {
 
 #tags button:hover,
 #workspaces button:hover {
-    /* 
-  background: @workspacesbackground1;
-  background-color: @workspacesbackground2;
-  text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.9);
-  */
     color: @tooltiptext;
     background-color: @tooltipbackground;
     opacity: 1;

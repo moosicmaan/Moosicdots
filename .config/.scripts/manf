@@ -14,15 +14,15 @@ query="$*"
 
 # Run apropos
 man -k "${query:-.}" 2>/dev/null |
-  sed -E 's/^([^ ]+) \(([^)]+)\).*/\1\t\2/' |
-  fzf \
-    --prompt="man> " \
-    --with-nth=1,2 \
-    --preview='man {2} {1} | col -bx' |
-  {
-    read -r name section || exit 0
-    exec man "$section" "$name"
-  }
+    sed -E 's/^([^ ]+) \(([^)]+)\).*/\1\t\2/' |
+    fzf \
+        --prompt="man> " \
+        --with-nth=1,2 \
+        --preview='man {2} {1} | col -bx' |
+    {
+        read -r name section || exit 0
+        exec man "$section" "$name"
+    }
 
 # Adding the description column
 # #!/usr/bin/env bash

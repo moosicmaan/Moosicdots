@@ -57,19 +57,21 @@ main() {
     case "$cdesk" in
     hypr)
         echo "---special hypr processing---"
-        start-notify
-        start-wall
+        # start-notify
+        # start-wall
         echo "---        none           ---"
         ;;
     dwl)
         echo "---special dwl processing---"
         # DWL starts without a wallpaper server, so start one if needed
+        start-notify
         start-wall
         echo "---        done          ---"
         ;;
     sway)
         echo "---special sway processing---"
         # Sway starts without a wallpaper server, so start one if needed
+        start-notify
         start-wall
         echo "---        done          ---"
         ;;

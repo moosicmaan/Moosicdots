@@ -1,7 +1,7 @@
 format = '$username$hostname$shell$jobs$os$directory$sudo$git_status$git_state$git_metrics$fill$cmd_duration$all'
 # format = '$username$hostname$jobs$directory$sudo$git_status$all'
 right_format = "$battery$time"
-add_newline = true
+add_newline = false
 command_timeout = 2000
 scan_timeout = 60
 
