@@ -129,9 +129,9 @@ renamed = "[»](yellow)"
 staged = "[+](cyan)"
 untracked = "[?](green)"
 typechanged = "[](yellow)"
-# up_to_date = "[](green)"
+up_to_date = "[](green)"
 ignore_submodules = false
-# style = "red bold"
+style = "red bold"
 
 [git_state]
 format = '[\($state( $progress_current of $progress_total)\)]($style) '
@@ -170,7 +170,6 @@ vimcmd_visual_symbol = "[ ╰──](white)[](red)[ V](bold red)"
 # Somethere at the beginning
 [battery]
 full_symbol = "󰁹 "
-# charging_symbol = "󰂄 "
 charging_symbol = '⚡️ '
 discharging_symbol = "󰂃 "
 unknown_symbol = "󰁽 "
@@ -198,7 +197,6 @@ style = 'green'
 # Time
 [time]
 disabled = false
-# format = " 🕙 $time($style)"
 format = " $time($style)"
 style = "white"
 time_format = "%T"
@@ -207,24 +205,16 @@ time_format = "%T"
 # Return Status
 [status]
 disabled = false
-# format = '[\[$symbol$status_common_meaning$status_signal_name$status_maybe_int\]]($style)'
 format = '[$symbol$status_common_meaning$status_signal_name$status_maybe_int]($style)'
 map_symbol = true
 pipestatus = true
 pipestatus_separator = "󰟥"
 pipestatus_format = ' $pipestatus-[$common_meaning$signal_name$maybe_int]($style)'
-# symbol = "🔴"
-# symbol = "‼️"
-# symbol = "❌"
 symbol = " [󱈸]($style)"
 success_symbol = ""
-# not_executable_symbol = "🚫"
 not_executable_symbol = " []($style)"
-# not_found_symbol = "🔍"
 not_found_symbol = " []($style)"
-# sigint_symbol = "🧱"
 sigint_symbol = " [󱨑]($style)"
-# signal_symbol = "⚡"
 signal_symbol = " [󱐋]($style)"
 style = "red"
 recognize_signal_code = true
@@ -337,7 +327,7 @@ Emscripten = " "
 EndeavourOS = " "
 Fedora = " "
 FreeBSD = " "
-Garuda = " "
+Garuda = ""
 # Garuda = '󰛓'
 Gentoo = " "
 HardenedBSD = "󰞌 "

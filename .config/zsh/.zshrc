@@ -1,25 +1,29 @@
-## Path section
+# -----------------------------------------------------
+# PATH
+# -----------------------------------------------------
 # Set $PATH if ~/.local/bin exist
-if [ -d "$HOME/.local/bin" ]; then
-    export PATH=$HOME/.local/bin:$PATH
+if [[ -d "$HOME/.local/bin" ]]; then
+    path=("$HOME/.local/bin" $path)
 fi
 
+
+# -----------------------------------------------------
+# PLUGINS
+# -----------------------------------------------------
 eval "$(starship init zsh)"
 function set_win_title(){
     echo -ne "\033]0; $USER@$HOST:${PWD/$HOME/~} \007"
 }
 precmd_functions+=(set_win_title)
 
+# History substring search
+source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
 
-## Plugins section: Enable fish style features
-# Use syntax highlighting
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# Use autosuggestion
+# Autosuggestions
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# Use history substring search
-source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+# Syntax highlighting MUST be loaded last
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Arch Linux command-not-found support, you must have package pkgfile installed
 # https://wiki.archlinux.org/index.php/Pkgfile#.22Command_not_found.22_hook
@@ -34,29 +38,35 @@ setopt rcexpandparam                                            # Array expensio
 setopt nocheckjobs                                              # Don't warn about running processes when exiting
 setopt numericglobsort                                          # Sort filenames numerically when it makes sense
 setopt nobeep                                                   # No beep
-setopt appendhistory                                            # Immediately append history instead of overwriting
-setopt histignorealldups                                        # If a new command is a duplicate, remove the older one
 setopt autocd nomatch                                           # if only directory path is entered, cd there.
 setopt auto_pushd
 setopt pushd_ignore_dups
 setopt pushdminus
+setopt appendhistory                                            # Immediately append history instead of overwriting
+setopt histignorealldups                                        # If a new command is a duplicate, remove the older one
+setopt sharehistory
+setopt histignorespace
+setopt histreduceblanks
 
-# Completion.
+# -----------------------------------------------------
+# Completion
+# -----------------------------------------------------
 zstyle :compinstall filename '~/.config/zsh/.zshrc'
-autoload -Uz compinit
-compinit
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'       # Case insensitive tab completion
-zstyle ':completion:*' rehash true                              # automatically find new executables in path
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"         # Colored completion (different colors for dirs/files/etc)
+
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' rehash true
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' completer _expand _complete _ignored _approximate
 zstyle ':completion:*' menu select
 zstyle ':completion:*' select-prompt '%SScrolling active: current selection at %p%s'
 zstyle ':completion:*:descriptions' format '%U%F{cyan}%d%f%u'
 
-# Speed up completions
 zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.cache/zcache
+
+autoload -Uz compinit
+compinit
 
 # automatically load bash completion functions
 autoload -U +X bashcompinit && bashcompinit
@@ -65,122 +75,32 @@ HISTFILE=~/.config/zsh/.zhistory
 HISTSIZE=50000
 SAVEHIST=10000
 
-
+# -----------------------------------------------------
 ## Keys
+# -----------------------------------------------------
 # Use vim key bindings
 bindkey -v
 
-# [PageUp] - Up a line of history
-if [[ -n "${terminfo[kpp]}" ]]; then
-  bindkey -M emacs "${terminfo[kpp]}" up-line-or-history
-  bindkey -M viins "${terminfo[kpp]}" up-line-or-history
-  bindkey -M vicmd "${terminfo[kpp]}" up-line-or-history
-fi
-# [PageDown] - Down a line of history
-if [[ -n "${terminfo[knp]}" ]]; then
-  bindkey -M emacs "${terminfo[knp]}" down-line-or-history
-  bindkey -M viins "${terminfo[knp]}" down-line-or-history
-  bindkey -M vicmd "${terminfo[knp]}" down-line-or-history
-fi
+# Vim mode cursor configuration
+# Default cursor: vertical bar
+function zle-keymap-select {
+    case $KEYMAP in
+        vicmd)
+            echo -ne '\e[2 q'  # Block cursor
+            ;;
+        viins|main)
+            echo -ne '\e[6 q'  # Beam cursor
+            ;;
+    esac
+}
 
-# Start typing + [Up-Arrow] - fuzzy find history forward
-if [[ -n "${terminfo[kcuu1]}" ]]; then
-  autoload -U up-line-or-beginning-search
-  zle -N up-line-or-beginning-search
+# Restore cursor when returning to the shell prompt
+function zle-line-init {
+    echo -ne '\e[6 q'
+}
 
-  bindkey -M emacs "${terminfo[kcuu1]}" up-line-or-beginning-search
-  bindkey -M viins "${terminfo[kcuu1]}" up-line-or-beginning-search
-  bindkey -M vicmd "${terminfo[kcuu1]}" up-line-or-beginning-search
-fi
-# Start typing + [Down-Arrow] - fuzzy find history backward
-if [[ -n "${terminfo[kcud1]}" ]]; then
-  autoload -U down-line-or-beginning-search
-  zle -N down-line-or-beginning-search
-
-  bindkey -M emacs "${terminfo[kcud1]}" down-line-or-beginning-search
-  bindkey -M viins "${terminfo[kcud1]}" down-line-or-beginning-search
-  bindkey -M vicmd "${terminfo[kcud1]}" down-line-or-beginning-search
-fi
-
-# [Home] - Go to beginning of line
-if [[ -n "${terminfo[khome]}" ]]; then
-  bindkey -M emacs "${terminfo[khome]}" beginning-of-line
-  bindkey -M viins "${terminfo[khome]}" beginning-of-line
-  bindkey -M vicmd "${terminfo[khome]}" beginning-of-line
-fi
-# [End] - Go to end of line
-if [[ -n "${terminfo[kend]}" ]]; then
-  bindkey -M emacs "${terminfo[kend]}"  end-of-line
-  bindkey -M viins "${terminfo[kend]}"  end-of-line
-  bindkey -M vicmd "${terminfo[kend]}"  end-of-line
-fi
-
-# [Shift-Tab] - move through the completion menu backwards
-if [[ -n "${terminfo[kcbt]}" ]]; then
-  bindkey -M emacs "${terminfo[kcbt]}" reverse-menu-complete
-  bindkey -M viins "${terminfo[kcbt]}" reverse-menu-complete
-  bindkey -M vicmd "${terminfo[kcbt]}" reverse-menu-complete
-fi
-
-# [Backspace] - delete backward
-bindkey -M emacs '^?' backward-delete-char
-bindkey -M viins '^?' backward-delete-char
-bindkey -M vicmd '^?' backward-delete-char
-# [Delete] - delete forward
-if [[ -n "${terminfo[kdch1]}" ]]; then
-  bindkey -M emacs "${terminfo[kdch1]}" delete-char
-  bindkey -M viins "${terminfo[kdch1]}" delete-char
-  bindkey -M vicmd "${terminfo[kdch1]}" delete-char
-else
-  bindkey -M emacs "^[[3~" delete-char
-  bindkey -M viins "^[[3~" delete-char
-  bindkey -M vicmd "^[[3~" delete-char
-
-  bindkey -M emacs "^[3;5~" delete-char
-  bindkey -M viins "^[3;5~" delete-char
-  bindkey -M vicmd "^[3;5~" delete-char
-fi
-
-typeset -g -A key
-if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
-	autoload -Uz add-zle-hook-widget
-	function zle_application_mode_start { echoti smkx }
-	function zle_application_mode_stop { echoti rmkx }
-	add-zle-hook-widget -Uz zle-line-init zle_application_mode_start
-	add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
-fi
-
-# Control Left - go back a word
-key[Control-Left]="${terminfo[kLFT5]}"
-if [[ -n "${key[Control-Left]}"  ]]; then
-	bindkey -M emacs "${key[Control-Left]}"  backward-word
-	bindkey -M viins "${key[Control-Left]}"  backward-word
-	bindkey -M vicmd "${key[Control-Left]}"  backward-word
-fi
-
-# Control Left - go forward a word
-key[Control-Right]="${terminfo[kRIT5]}"
-if [[ -n "${key[Control-Right]}" ]]; then
-	bindkey -M emacs "${key[Control-Right]}" forward-word
-	bindkey -M viins "${key[Control-Right]}" forward-word
-	bindkey -M vicmd "${key[Control-Right]}" forward-word
-fi
-
-# Alt Left - go back a word
-key[Alt-Left]="${terminfo[kLFT3]}"
-if [[ -n "${key[Alt-Left]}"  ]]; then
-	bindkey -M emacs "${key[Alt-Left]}"  backward-word
-	bindkey -M viins "${key[Alt-Left]}"  backward-word
-	bindkey -M vicmd "${key[Alt-Left]}"  backward-word
-fi
-
-# Control Right - go forward a word
-key[Alt-Right]="${terminfo[kRIT3]}"
-if [[ -n "${key[Alt-Right]}" ]]; then
-	bindkey -M emacs "${key[Alt-Right]}" forward-word
-	bindkey -M viins "${key[Alt-Right]}" forward-word
-	bindkey -M vicmd "${key[Alt-Right]}" forward-word
-fi
+zle -N zle-keymap-select
+zle -N zle-line-init
 
 # -----------------------------------------------------
 # USEFUL ALIASES
@@ -217,7 +137,6 @@ else
     alias lm='ls -alh |more'          # pipe through 'more'
     alias lw='ls -xAh'                # wide listing format
     alias ll='ls -Fls'                # long listing format
-    alias labc='ls -lap'              # alphabetical sort
     alias lf="ls -l | egrep -v '^d'"  # files only
     alias ldir="ls -l | egrep '^d'"   # directories only
     alias lla='ls -Al'                # List and Hidden Files
@@ -237,9 +156,6 @@ fi
 # use paru instead of yay to as a aur-helper
 [ ! -x /usr/bin/yay ] && [ -x /usr/bin/paru ] && alias yay='paru'
 
-alias dir='dir --color=auto'
-alias vdir='vdir --color=auto'
-
 # Common use
 alias ps='ps auxf'
 alias less='less -R -C'
@@ -251,16 +167,14 @@ alias rm='rm -i'
 alias tarnow='tar -azcf '
 alias untar='tar -zxvf '
 alias wget='wget -c '
-alias rmpkg="sudo pacman -Rdd"
 alias psmem='ps auxf | sort -nr -k 4'
 alias psmem10='ps auxf | sort -nr -k 4 | head -10'
-alias upd='/usr/bin/garuda-update'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 alias .....='cd ../../../..'
 alias ......='cd ../../../../..'
-# cd into the old directory
+# cd into the old directory like "cd -"
 alias bd='cd "$OLDPWD"'
 alias dir='dir --color=auto'
 alias vdir='vdir --color=auto'
@@ -317,9 +231,6 @@ alias pacdiff='sudo -H DIFFPROG=meld pacdiff'
 # Cleanup orphaned packages
 alias cleanup='sudo pacman -Rns $(pacman -Qtdq)'
 
-# Get the error messages from journalctl
-alias jctl="journalctl -p 3 -xb"
-
 # Recent installed packages
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl | less"
 
@@ -338,6 +249,8 @@ bindkey "^L" "clear"
 # bind -x '"\C-A-l":clear'
 bindkey "^Y" "yy"
 # bind -x '"\C-\A-y":yy'
+# Restore DEL key functions
+bindkey '\e[3~' delete-char
 
 # -----------------------------------------------------
 # Functions
@@ -370,18 +283,16 @@ extract() {
 # my_font=ter-u22b.psf.gz
 # my_font=LatGrkCyr-12x22.psfu.gz
 # font_directory=/usr/share/kbd/consolefonts
-if [[ $DISPLAY == "" ]]; then
+if [[ -t 0 && "$(tty)" == /dev/tty* ]]; then
     setfont "HackNerdFontMonoBold16"
     # setfont $font_directory/$my_font
     # echo " > Font set to: $font_directory/$my_font"
     clear
     fastfetch
 fi
-
 # -----------------------------------------------------
 # Aliases
 # -----------------------------------------------------
-# My aliases and prompts - not using starship in bash.
 # IP address lookup
 alias whatsmyip="~/.config/.scripts/ut-whatsmyip"
 # The new way to start hyprland in a tty,,,,I think...
@@ -389,7 +300,9 @@ alias hypr="start-hyprland"
 # alias vim="nvim"
 alias vi="vim"
 # alias ec="emacsclient -c -a 'emacs' &"
-alias config="cd /mnt/data/moosicmaan/CONFIG/ && bash -c 'nvim'"
+config() {
+    builtin cd /mnt/data/moosicmaan/CONFIG/ && nvim
+}
 # play local music and net radio
 alias jam="~/.config/.scripts/rofi-beats"
 # search/install/run blackarch packages - cli
@@ -403,6 +316,8 @@ alias lt='~/.config/.scripts/ut-filetypes'
 alias pipes='echo "${PIPESTATUS[*]}"'
 # open the network manager with the correct colortheme
 alias nmtui='NEWT_COLORS_FILE="$HOME/.config/nmtui/palette" nmtui'
+# search the env variables with rofi
+alias renv='env | sort | rofi -dmenu -config ~/.config/rofi/config-wide.rasi -p "Search ENV"'
 
 # -----------------------------------------------------
 # Helper Applications
@@ -438,9 +353,11 @@ if command -v fzf >/dev/null 2>&1; then
           --preview-window="right,border-double,50%" \
           --preview-label=" ~ Preview ~ " --prompt="FIND ▶ " \
           --pointer="→" --marker="*"'
-    nf() {
-        nvim $(ff)
-    }
+        nf() {
+            local selected
+            selected="$(ff)" || return
+            [[ -n "$selected" ]] && nvim -- "$selected"
+        }
     zle -N nf
 fi
 
@@ -450,6 +367,8 @@ export MCFLY_RESULTS=20
 export MCFLY_INTERFACE_VIEW=BOTTOM
 export MCFLY_RESULTS_SORT=LAST_RUN
 eval "$(mcfly init zsh)"
+
+# make mcfly use the fzf ui
 eval "$(mcfly-fzf init zsh)"
 
 ## Run neofetch
