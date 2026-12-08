@@ -88,7 +88,7 @@ listview {
   reverse:                false;
   fixed-height:           true;
   fixed-columns:          true;
-  border:                 0px solid 0px 0px ;
+  border:                 0px 0px 0px 0px ;
   spacing:                13px;
   background-color:       transparent;
 }
@@ -98,7 +98,7 @@ element {
     spacing:              0px;
     margin:               0px;
     padding:              0px;
-    border:               0px;
+    border:               0px 0px 1px 0px;
     border-radius:        0px;
     border-color:         gray/25%;
     background-color:     transparent;
@@ -127,20 +127,21 @@ element-icon {
 
 /*****----- Message -----*****/
 message {
-  border:                 0px solid;
+  border:                 0px 0px 2px 0px;
+  border-radius:          0px 0px 10px 10px;
   margin:                 15px;
   text-color:             white;
-  // text-color:             #FF9030;
+  // text-color:          #FF9030;
 }
 error-message {
   background-color:       #22272C;
   text-color:             white;
 }
 textbox {
-    font: "Hack Nerd Font Propo 19";
-    orientation:            vertical;
-  vertical-align:           0.5;
-  horizontal-align:           0.5;
+  font:                   "Hack Nerd Font Propo 19";
+  orientation:            vertical;
+  vertical-align:         0.5;
+  horizontal-align:       0.5;
   padding:                15px;
   background-color:       @color5;
   text-color:             white;

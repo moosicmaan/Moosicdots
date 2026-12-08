@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================
 # -----------------------------------------------------
-# -----------------------------------------------------
 # =====================================================
 
 # -----------------------------------------------------
@@ -11,15 +10,64 @@
 if ! json_in=$(
     loginctl list-sessions --json=short |
         jq '
-            . as $sessions |
-            [$sessions[] | select(.class == "user")] |
-            map(.cmd = "term_session") |
-            map(.label = "Terminate session:\(.session)\t\(.user) on \(.tty)")
-           '
+           . as $sessions 
+           | [$sessions[] | select(.class == "user")]
+           | map(.cmd = "term_session")
+           | map(.label = "Terminate session \(.session):\t\(.user) on \(.tty)")
+        '
 ); then
     echo "Unable to retrieve session information" >&2
     exit 1
 fi
+
+# ts=$(python3 -c 'import time; print(time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000)')
+#
+# for i_session in $(cat sessions.json | jq -r '. as $sessions | [$sessions | select(.idle == true)][] | .session'); do
+#     s=$(loginctl show-session "$i_session" -p IdleSinceHintMonotonic)
+#     digits=${s##*=}
+#     n=$((10#$digits))
+#     i_time=$(awk -v ts="$ts" -v n="$n" 'BEGIN { print (ts - n) / 3600000000 }')
+#     echo "session $i_session idle for $i_time hours"
+#     json_in=$(echo "$json_in" | jq --arg i_session "$i_session" --arg i_time "$i_time" '. | select(.session == "$i_session") | .label += " - idle for $i_time hours"')
+# done
+
+# -----------------------------------------------------
+# Calculate idle time for each idle session
+# -----------------------------------------------------
+ts=$(python3 -c 'import time; print(time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000)')
+
+while IFS= read -r i_session; do
+
+    # Retrieve the session's monotonic idle timestamp
+    s=$(loginctl show-session "$i_session" \
+        -p IdleSinceHintMonotonic --value)
+
+    # Skip sessions without a valid idle timestamp
+    [[ "$s" =~ ^[0-9]+$ ]] || continue
+    ((s > 0)) || continue
+
+    # Calculate idle duration in hours
+    i_time=$(awk -v ts="$ts" -v n="$s" '
+        BEGIN {
+            elapsed = int((ts - n) / 60000000)
+            printf "%dh %02dm", int(elapsed / 60), elapsed % 60
+        }
+    ')
+    # Update the matching session's label
+    json_in=$(
+        jq --arg i_session "$i_session" \
+            --arg i_time "$i_time" '
+            map(
+                if .session == $i_session then
+                    .label += " - idle for \($i_time) hours"
+                else
+                    .
+                end
+            )
+        ' <<<"$json_in"
+    )
+
+done < <(jq -r '.[] | select(.idle == true) | .session' <<<"$json_in")
 
 # -----------------------------------------------------
 # Add options to close all user sessions or all sessions total
@@ -39,11 +87,11 @@ json_in="$(
         $users + 
         [{
             cmd: "term_all",
-            label: "Terminate everything",
+            label: "Terminate everything...",
             user: "*"
         }]
     ' <<<"$json_in"
 )"
 
-jq -r '.[]' <<<"$json_in"
+# jq -r '.[]' <<<"$json_in" >/home/moosicmaan/.config/.settings/sessions.json
 jq -r '.[].label' <<<"$json_in"

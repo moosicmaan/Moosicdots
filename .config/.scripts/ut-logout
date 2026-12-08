@@ -12,17 +12,16 @@ set -o pipefail
 rofi_config="$HOME/.config/rofi/config-logout.rasi"
 
 # -----------------------------------------------------
-# Gather current session information and filter out the
-# non-user sessions
-# -----------------------------------------------------
 get_sessions() {
+    # Gather current session information and filter out the
+    # non-user sessions
     if ! json_in=$(
         loginctl list-sessions --json=short |
             jq '
-                 . as $sessions |
-                 [$sessions[] | select(.class == "user")] |
-                 map(.cmd = "term_session") |
-                 map(.label = "Terminate session \(.session):\t\(.user) on \(.tty)")
+                . as $sessions 
+                | [$sessions[] | select(.class == "user")]
+                | map(.cmd = "term_session")
+                | map(.label = "Terminate session \(.session):\t\(.user)(\(.uid)) on \(.tty)")
             '
     ); then
         echo "Unable to retrieve session information" >&2
@@ -42,9 +41,43 @@ get_sessions() {
 }
 
 # -----------------------------------------------------
-# Add options to close all user sessions or all sessions total
-# -----------------------------------------------------
 build_menu() {
+    # Calculate idle time for each idle session
+    ts=$(python3 -c 'import time; print(time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000)')
+
+    while IFS= read -r i_session; do
+
+        # Retrieve the session's monotonic idle timestamp
+        s=$(loginctl show-session "$i_session" \
+            -p IdleSinceHintMonotonic --value)
+
+        # Skip sessions without a valid idle timestamp
+        [[ "$s" =~ ^[0-9]+$ ]] || continue
+        ((s > 0)) || continue
+
+        # Calculate idle duration in hours
+        i_time=$(awk -v ts="$ts" -v n="$s" '
+            BEGIN {
+                elapsed = int((ts - n) / 60000000)
+                printf "%dh %02dm", int(elapsed / 60), elapsed % 60
+            }
+        ')
+        # Update the matching session's label
+        json_in=$(
+            jq --arg i_session "$i_session" \
+                --arg i_time "$i_time" '
+                map(
+                    if .session == $i_session then
+                        .label += " - idle for \($i_time) hours"
+                    else
+                    .
+                    end
+                )
+            ' <<<"$json_in"
+        )
+    done < <(jq -r '.[] | select(.idle == true) | .session' <<<"$json_in")
+
+    # Add options to close all user sessions or all sessions total
     if ! json_in=$(
         jq '
         . as $sessions |
@@ -60,7 +93,7 @@ build_menu() {
         $users + 
         [{
             cmd: "term_all",
-            label: "Terminate everything",
+            label: "Terminate everything...",
             user: "*"
         }]
     ' <<<"$json_in"
@@ -71,9 +104,8 @@ build_menu() {
 }
 
 # -----------------------------------------------------
-# Interact via Rofi menu and perform the action selected
-# -----------------------------------------------------
 get_choice() {
+    # Interact via Rofi menu and perform the action selected
     selected_index=$(
         jq -r '.[] | .label' <<<"$json_in" |
             rofi -dmenu \
@@ -91,9 +123,8 @@ get_choice() {
 }
 
 # -----------------------------------------------------
-# Perform the action indicated by $result
-# -----------------------------------------------------
 perform_action() {
+    # Perform the action indicated by the selected cmd
     t_cmd=$(jq -r '.cmd' <<<"$selected_row")
     t_session=$(jq -r '.session // empty' <<<"$selected_row")
     t_user=$(jq -r '.user // empty' <<<"$selected_row")

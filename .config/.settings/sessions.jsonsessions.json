@@ -1,0 +1,67 @@
+{
+  "session": "88",
+  "uid": 1001,
+  "user": "turnip",
+  "seat": "seat0",
+  "leader": 35266,
+  "class": "user",
+  "tty": "tty6",
+  "idle": true,
+  "since": 113345081519,
+  "cmd": "term_session",
+  "label": "Terminate session 88:\tturnip on tty6"
+}
+{
+  "session": "90",
+  "uid": 1000,
+  "user": "moosicmaan",
+  "seat": "seat0",
+  "leader": 35701,
+  "class": "user",
+  "tty": "tty5",
+  "idle": true,
+  "since": 113391081519,
+  "cmd": "term_session",
+  "label": "Terminate session 90:\tmoosicmaan on tty5"
+}
+{
+  "session": "91",
+  "uid": 1001,
+  "user": "turnip",
+  "seat": "seat0",
+  "leader": 35466,
+  "class": "user",
+  "tty": "tty4",
+  "idle": true,
+  "since": 60575081519,
+  "cmd": "term_session",
+  "label": "Terminate session 91:\tturnip on tty4"
+}
+{
+  "session": "93",
+  "uid": 1000,
+  "user": "moosicmaan",
+  "seat": "seat0",
+  "leader": 1997712,
+  "class": "user",
+  "tty": "tty7",
+  "idle": false,
+  "since": null,
+  "cmd": "term_session",
+  "label": "Terminate session 93:\tmoosicmaan on tty7"
+}
+{
+  "cmd": "term_user",
+  "label": "Terminate user:\t\tmoosicmaan",
+  "user": "moosicmaan"
+}
+{
+  "cmd": "term_user",
+  "label": "Terminate user:\t\tturnip",
+  "user": "turnip"
+}
+{
+  "cmd": "term_all",
+  "label": "Terminate everything...",
+  "user": "*"
+}

@@ -251,6 +251,10 @@ bindkey "^Y" "yy"
 # bind -x '"\C-\A-y":yy'
 # Restore DEL key functions
 bindkey '\e[3~' delete-char
+# Open buffer line in editor
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^e' edit-command-line
 
 # -----------------------------------------------------
 # Functions
