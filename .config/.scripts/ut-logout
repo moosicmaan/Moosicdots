@@ -68,7 +68,7 @@ build_menu() {
                 --arg i_time "$i_time" '
                 map(
                     if .session == $i_session then
-                        .label += " - idle for \($i_time) hours"
+                        .label += " - idle for \($i_time)"
                     else
                     .
                     end
@@ -89,8 +89,8 @@ build_menu() {
                 user: .
             })
         ) as $users |
-        $sessions + 
-        $users + 
+        $sessions +
+        $users +
         [{
             cmd: "term_all",
             label: "Terminate everything...",

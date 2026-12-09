@@ -6,12 +6,12 @@ if [[ -d "$HOME/.local/bin" ]]; then
     path=("$HOME/.local/bin" $path)
 fi
 
-
 # -----------------------------------------------------
 # PLUGINS
 # -----------------------------------------------------
 eval "$(starship init zsh)"
-function set_win_title(){
+
+function set_win_title() {
     echo -ne "\033]0; $USER@$HOST:${PWD/$HOME/~} \007"
 }
 precmd_functions+=(set_win_title)
@@ -29,21 +29,20 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 # https://wiki.archlinux.org/index.php/Pkgfile#.22Command_not_found.22_hook
 [[ -e /usr/share/doc/pkgfile/command-not-found.zsh ]] && source /usr/share/doc/pkgfile/command-not-found.zsh
 
-
 ## Options section
-setopt correct                                                  # Auto correct mistakes
-setopt extendedglob                                             # Extended globbing. Allows using regular expressions with *
-setopt nocaseglob                                               # Case insensitive globbing
-setopt rcexpandparam                                            # Array expension with parameters
-setopt nocheckjobs                                              # Don't warn about running processes when exiting
-setopt numericglobsort                                          # Sort filenames numerically when it makes sense
-setopt nobeep                                                   # No beep
-setopt autocd nomatch                                           # if only directory path is entered, cd there.
+setopt correct         # Auto correct mistakes
+setopt extendedglob    # Extended globbing. Allows using regular expressions with *
+setopt nocaseglob      # Case insensitive globbing
+setopt rcexpandparam   # Array expension with parameters
+setopt nocheckjobs     # Don't warn about running processes when exiting
+setopt numericglobsort # Sort filenames numerically when it makes sense
+setopt nobeep          # No beep
+setopt autocd nomatch  # if only directory path is entered, cd there.
 setopt auto_pushd
 setopt pushd_ignore_dups
 setopt pushdminus
-setopt appendhistory                                            # Immediately append history instead of overwriting
-setopt histignorealldups                                        # If a new command is a duplicate, remove the older one
+setopt appendhistory     # Immediately append history instead of overwriting
+setopt histignorealldups # If a new command is a duplicate, remove the older one
 setopt sharehistory
 setopt histignorespace
 setopt histreduceblanks
@@ -85,12 +84,12 @@ bindkey -v
 # Default cursor: vertical bar
 function zle-keymap-select {
     case $KEYMAP in
-        vicmd)
-            echo -ne '\e[2 q'  # Block cursor
-            ;;
-        viins|main)
-            echo -ne '\e[6 q'  # Beam cursor
-            ;;
+    vicmd)
+        echo -ne '\e[2 q' # Block cursor
+        ;;
+    viins | main)
+        echo -ne '\e[6 q' # Beam cursor
+        ;;
     esac
 }
 
@@ -107,24 +106,42 @@ zle -N zle-line-init
 # -----------------------------------------------------
 # Replace ls with eza (eza)
 if command -v eza >/dev/null 2>&1; then
-    alias ls='eza -ah -F --group-directories-first'                              # add colors and file type extensions
-    alias lw='eza -xah -F --group-directories-first'                             # wide listing format
-    alias ll='eza -lh -F --group-directories-first'                              # long listing format
-    alias la='eza -Alh --group-directories-first --git-repos'                    # show hidden files long format
-    alias lm='eza -alh --group-directories-first | more'                         # pipe through 'more'
-    alias lT='eza -aTh  --color=always --group-directories-first --icons | more' # tree listing
-    alias lr='eza -lRh --group-directories-first | more'                         # recursive ls
-    alias labc='eza -lah --sort=name'                                            # sort by alphabetical
-    alias lx='eza -lXBh --sort=extension'                                        # sort by extension
-    alias lk='eza -lSrh --sort=size '                                            # sort by size
-    alias lc='eza -Alh --changed --sort=changed'                                 # sort by change time
-    alias lu='eza -Alh --accessed --sort=accessed'                               # sort by access time
-    alias ld='eza -Alh --sort=date'                                              # sort by date
-    alias lf="eza -ah --color=always --follow-symlinks --only-files --icons"     # only files
-    alias ldir="eza -ah --color=always --follow-symlinks --only-dirs --icons"    # only directories
-    alias lla='eza -aAlh --group-directories-first .*'                           # only Hidden Files recursive long
-    alias lls='eza -aAh --group-directories-first .*'                            # Only Hidden Files recursive
-    alias l.='eza -aldh --group-directories-first .*'                            # only Dotfiles/dirs
+    # add colors and file type extensions
+    alias ls='eza -ah -F --group-directories-first'
+    # wide listing format
+    alias lw='eza -xah -F --group-directories-first'
+    # long listing format
+    alias ll='eza -lh -F --group-directories-first'
+    # show hidden files long format
+    alias la='eza -Alh --group-directories-first --git-repos'
+    # pipe through 'more'
+    alias lm='eza -alh --group-directories-first | more'
+    # tree listing
+    alias lT='eza -aTh  --color=always --group-directories-first --icons | more'
+    # recursive ls
+    alias lr='eza -lRh --group-directories-first | more'
+    # sort by alphabetical
+    alias labc='eza -lah --sort=name'
+    # sort by extension
+    alias lx='eza -lXBh --sort=extension'
+    # sort by size
+    alias lk='eza -lSrh --sort=size'
+    # sort by change time
+    alias lc='eza -Alh --changed --sort=changed'
+    # sort by access time
+    alias lu='eza -Alh --accessed --sort=accessed'
+    # sort by date
+    alias ld='eza -Alh --sort=date'
+    # only files
+    alias lf="eza -ah --color=always --follow-symlinks --only-files --icons"
+    # only directories
+    alias ldir="eza -ah --color=always --follow-symlinks --only-dirs --icons"
+    # only Hidden Files recursive long
+    alias lla='eza -aAlh --group-directories-first .*'
+    # Only Hidden Files recursive
+    alias lls='eza -aAh --group-directories-first .*'
+    # only Dotfiles/dirs
+    alias l.='eza -aldh --group-directories-first .*'
 else
     alias la='ls -Alh'                # show hidden files
     alias ls='ls -aFh --color=always' # add colors and file type extensions
@@ -234,7 +251,6 @@ alias cleanup='sudo pacman -Rns $(pacman -Qtdq)'
 # Recent installed packages
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl | less"
 
-
 # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 # JDB --->
 # -----------------------------------------------------
@@ -322,6 +338,8 @@ alias pipes='echo "${PIPESTATUS[*]}"'
 alias nmtui='NEWT_COLORS_FILE="$HOME/.config/nmtui/palette" nmtui'
 # search the env variables with rofi
 alias renv='env | sort | rofi -dmenu -config ~/.config/rofi/config-wide.rasi -p "Search ENV"'
+# standard gcc compile command
+alias gccw="gcc -Wall -Wextra -Wpedantic -Werror -o "
 
 # -----------------------------------------------------
 # Helper Applications
@@ -357,11 +375,11 @@ if command -v fzf >/dev/null 2>&1; then
           --preview-window="right,border-double,50%" \
           --preview-label=" ~ Preview ~ " --prompt="FIND ▶ " \
           --pointer="→" --marker="*"'
-        nf() {
-            local selected
-            selected="$(ff)" || return
-            [[ -n "$selected" ]] && nvim -- "$selected"
-        }
+    nf() {
+        local selected
+        selected="$(ff)" || return
+        [[ -n "$selected" ]] && nvim -- "$selected"
+    }
     zle -N nf
 fi
 
