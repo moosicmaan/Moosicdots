@@ -111,39 +111,40 @@ if command -v eza >/dev/null 2>&1; then
     # wide listing format
     alias lw='eza -xah -F --group-directories-first'
     # long listing format
-    alias ll='eza -lh -F --group-directories-first'
+    alias ll='eza -lhg -F --group-directories-first'
     # show hidden files long format
-    alias la='eza -Alh --group-directories-first --git-repos'
+    alias la='eza -Alhg --group-directories-first --git-repos'
+    # only Dotfiles/dirs
+    alias l.='eza -aldhg --group-directories-first .*'
     # pipe through 'more'
-    alias lm='eza -alh --group-directories-first | more'
+    alias lm='eza -alhg --group-directories-first | more'
     # tree listing
-    alias lT='eza -aTh  --color=always --group-directories-first --icons | more'
+    alias lT='eza -aTh --color=always --group-directories-first --icons | more'
     # recursive ls
-    alias lr='eza -lRh --group-directories-first | more'
+    # alias lr='eza -lRhg --group-directories-first | more'
+    alias lr='eza -aAlhg --group-directories-first --follow-symlinks *'
     # sort by alphabetical
-    alias labc='eza -lah --sort=name'
+    alias labc='eza -lahg --sort=name'
     # sort by extension
-    alias lx='eza -lXBh --sort=extension'
+    alias lx='eza -lXBhg --sort=extension'
     # sort by size
-    alias lk='eza -lSrh --sort=size'
+    alias lk='eza -lSrhg --sort=size'
     # sort by change time
-    alias lc='eza -Alh --changed --sort=changed'
+    alias lc='eza -Alhg --changed --sort=changed'
     # sort by access time
-    alias lu='eza -Alh --accessed --sort=accessed'
-    # sort by date
-    alias ld='eza -Alh --sort=date'
+    alias lu='eza -Alhg --accessed --sort=accessed'
+    # sort by date modified
+    alias ld='eza -Alhg --sort=date'
     # only files
     alias lf="eza -ah --color=always --follow-symlinks --only-files --icons"
     # only directories
     alias ldir="eza -ah --color=always --follow-symlinks --only-dirs --icons"
     # only Hidden Files recursive long
-    alias lla='eza -aAlh --group-directories-first .*'
+    alias lla='eza -aAlhg --group-directories-first --follow-symlinks .*'
     # Only Hidden Files recursive
-    alias lls='eza -aAh --group-directories-first .*'
-    # only Dotfiles/dirs
-    alias l.='eza -aldh --group-directories-first .*'
+    alias lls='eza -aAhg --group-directories-first --follow-symlinks .*'
 else
-    alias la='ls -Alh'                # show hidden files
+    alias la='ls -Alhg'                # show hidden files
     alias ls='ls -aFh --color=always' # add colors and file type extensions
     alias lx='ls -lXBh'               # sort by extension
     alias lk='ls -lSrh'               # sort by size

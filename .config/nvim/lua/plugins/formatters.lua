@@ -8,18 +8,18 @@ return {
             sh = { "shfmt" },
             jsonc = { "fixjson" },
         },
-        format_on_save = function(bufnr)
-            -- Never automatically format C files
-            if vim.bo[bufnr].filetype == "c" then
-                return nil
-            end
+        -- format_on_save = function(bufnr)
+        -- Never automatically format C files
+        -- if vim.bo[bufnr].filetype == "c" then
+        --     return nil
+        -- end
 
-            -- Retain LazyVim's normal behavior for other files
-            return {
-                timeout_ms = 500,
-                lsp_format = "fallback",
-            }
-        end,
+        -- Retain LazyVim's normal behavior for other files
+        --     return {
+        --         timeout_ms = 500,
+        --         lsp_format = "fallback",
+        --     }
+        -- end,
         -- -- The options you set here will be merged with the builtin formatters.
         -- -- You can also define any custom formatters here.
         -- ---@type table<string, conform.FormatterConfigOverride|fun(bufnr: integer): nil|conform.FormatterConfigOverride>

@@ -117,3 +117,4 @@ moosictoken
 .local/bin/hyprls
 .ssh/*
 .config/cava/*
+/.config/.scripts/Neotest

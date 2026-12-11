@@ -87,7 +87,7 @@ if command -v eza >/dev/null 2>&1; then
     alias ls='eza -ah -F --group-directories-first'                              # add colors and file type extensions
     alias lw='eza -xah -F --group-directories-first'                             # wide listing format
     alias ll='eza -lh -F --group-directories-first'                              # long listing format
-    alias la='eza -Alh --group-directories-first --git-repos'                    # show hidden files long format
+    alias la='eza -Alhg --group-directories-first --git-repos'                   # show hidden files long format
     alias lm='eza -alh --group-directories-first | more'                         # pipe through 'more'
     alias lT='eza -aTh  --color=always --group-directories-first --icons | more' # tree listing
     alias lr='eza -lRh --group-directories-first | more'                         # recursive ls

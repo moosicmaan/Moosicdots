@@ -9,9 +9,8 @@
 # -----------------------------------------------------
 # =====================================================
 
-if [[ -n "$UWSM_SESSION" ]]; then
-    # notify-send --icon="alarm" "UWSM_SESSION=true" "PREFIX: uwsm app -- "
-    echo "uwsm app --"
+if [[ "$UWSM_SESSION" == true ]]; then
+	echo "uwsm app --"
 else
-    echo ""
+	echo ""
 fi
