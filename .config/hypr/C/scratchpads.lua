@@ -1,6 +1,7 @@
 ----LOAD MODS ----
 local vars = require("C.vars")
 local MOD = vars.MOD
+local MEH = vars.MEH
 
 ---- SCRATCH RULES ----
 local workspace_programs = {
@@ -12,6 +13,7 @@ local workspace_programs = {
 	["special:S-bluet"] = { vars.my_term .. " --app-id=Sbluet bluetui" },
 	["special:S-kbd"] = { "Vial" },
 	["special:S-notes"] = { "obsidian" },
+	["special:S-pass"] = { "qtpass" },
 }
 hl.on("workspace.created", function(ws)
 	if not ws.is_empty then
@@ -37,6 +39,16 @@ hl.on("workspace.created", function(ws)
 	hl.exec_cmd(cmd, rules)
 end)
 
+hl.window_rule({
+	match = {
+		class = "qtpass",
+	},
+	border_size = 1,
+	-- dim_around = true,
+	float = true,
+	center = true,
+	size = { 800, 100 },
+})
 hl.window_rule({
 	match = {
 		class = "obsidian",
@@ -120,6 +132,7 @@ hl.window_rule({
 })
 
 ---- SCRATCH BINDS ----
+hl.bind(MOD .. " + ALT + k", hl.dsp.workspace.toggle_special("S-pass"), { description = "Pass scratchpad" })
 hl.bind(MOD .. " + ALT + d", hl.dsp.workspace.toggle_special("S-term"), { description = "Terminal scratchpad" })
 hl.bind(MOD .. " + ALT + h", hl.dsp.workspace.toggle_special("S-files"), { description = "File browser scratchpad" })
 hl.bind(MOD .. " + ALT + s", hl.dsp.workspace.toggle_special("S-monitor"), { description = "Monitor scratchpad" })

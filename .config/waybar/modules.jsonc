@@ -207,22 +207,23 @@
             // special 	Will be shown on non-active special workspaces 
             // urgent 	Will be shown on non-active urgent workspaces 
             // visible 	Will be shown when workspace is visible on any monitor 
-            "active": "󰹑",
+            // "active": "󰹑 ",
             "default": "",
             "empty": "",
             "persistent": "",
             // "special": "",
             "urgent": "",
             "visible": "",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/workspaces#short": {
@@ -455,15 +456,15 @@
             "visible": "󰮯",
             "persistent": "󰊠",
             "default": "󱎓",
-            "magic": "󱡄 ",
-            "S-term": " ",
-            "S-monitor": " ",
-            "S-files": " ",
-            "S-audio": " ",
-            "S-bluet": "󰂯 ",
-            "S-vial": " ",
-            "S-notes": " ",
-            "S-moosic": "󰝚 "
+            "magic": "󱡄",
+            "S-term": "",
+            "S-monitor": "",
+            "S-files": "",
+            "S-audio": "",
+            "S-bluet": "󰂯",
+            "S-vial": "",
+            "S-notes": "",
+            "S-moosic": "󰝚"
         }
     },
     "hyprland/workspaces#symbols": {
@@ -500,15 +501,15 @@
             "7": "",
             "8": "",
             "9": "",
-            "magic": "󱡄 ",
-            "S-term": " ",
-            "S-monitor": " ",
-            "S-files": " ",
-            "S-audio": " ",
-            "S-bluet": "󰂯 ",
-            "S-vial": " ",
-            "S-notes": " ",
-            "S-moosic": "󰝚 "
+            "magic": "󱡄",
+            "S-term": "",
+            "S-monitor": "",
+            "S-files": "",
+            "S-audio": "",
+            "S-bluet": "󰂯",
+            "S-vial": "",
+            "S-notes": "",
+            "S-moosic": "󰝚"
         }
     },
     "hyprland/workspaces#music": {

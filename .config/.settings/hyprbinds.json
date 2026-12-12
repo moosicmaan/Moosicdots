@@ -2716,7 +2716,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55e1cd777820",
+    "dispatcher": "function: 0x557b5d8b2190",
     "arg": "410"
   },
   {
@@ -2736,7 +2736,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55e1cd7edf30",
+    "dispatcher": "function: 0x557b5d4acff0",
     "arg": "411"
   },
   {
@@ -2756,7 +2756,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55e1cd7e5420",
+    "dispatcher": "function: 0x557b5d255520",
     "arg": "412"
   },
   {
@@ -2776,7 +2776,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55e1cd7719a0",
+    "dispatcher": "function: 0x557b5b653340",
     "arg": "413"
   },
   {
@@ -3208,6 +3208,26 @@
     "non_consuming": false,
     "auto_consuming": false,
     "has_description": true,
+    "modmask": "MEH",
+    "submap": "",
+    "submap_universal": "false",
+    "key": "Return",
+    "keycode": 0,
+    "catch_all": false,
+    "description": "Pass scratchpad",
+    "allow_input_capture": false,
+    "dispatcher": "HL.Dispatcher(toggle_special)",
+    "arg": "480"
+  },
+  {
+    "locked": false,
+    "mouse": false,
+    "release": false,
+    "repeat": false,
+    "longPress": false,
+    "non_consuming": false,
+    "auto_consuming": false,
+    "has_description": true,
     "modmask": "M-A",
     "submap": "",
     "submap_universal": "false",
@@ -3217,7 +3237,7 @@
     "description": "Terminal scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "480"
+    "arg": "483"
   },
   {
     "locked": false,
@@ -3237,7 +3257,7 @@
     "description": "File browser scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "483"
+    "arg": "486"
   },
   {
     "locked": false,
@@ -3257,7 +3277,7 @@
     "description": "Monitor scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "486"
+    "arg": "489"
   },
   {
     "locked": false,
@@ -3277,7 +3297,7 @@
     "description": "Music scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "489"
+    "arg": "492"
   },
   {
     "locked": false,
@@ -3297,7 +3317,7 @@
     "description": "Audio scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "492"
+    "arg": "495"
   },
   {
     "locked": false,
@@ -3317,7 +3337,7 @@
     "description": "Bluetooth scratchped",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "495"
+    "arg": "498"
   },
   {
     "locked": false,
@@ -3337,7 +3357,7 @@
     "description": "Keyboard config scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "498"
+    "arg": "501"
   },
   {
     "locked": false,
@@ -3357,7 +3377,7 @@
     "description": "Notetaking scratchpad",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "501"
+    "arg": "504"
   },
   {
     "locked": false,
@@ -3377,7 +3397,7 @@
     "description": "Toggle magic scratchped",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(toggle_special)",
-    "arg": "504"
+    "arg": "507"
   },
   {
     "locked": false,
@@ -3397,6 +3417,6 @@
     "description": "Move to magic",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(move)",
-    "arg": "507"
+    "arg": "510"
   }
 ]
