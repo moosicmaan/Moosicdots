@@ -27,7 +27,6 @@ hl.on("hyprland.start", function()
                    'hyprctl dispatch "hl.dsp.dpms({ action = \"enable\" })"' ]])
 	hl.exec_cmd("bluetoothctl connect 00:12:6F:DB:0A:DD")
 	hl.exec_cmd("pactl set-card-profile bluez_card.00_12_6F_DB_0A_DD a2dp-sink-sbc_xq")
-
 	--needed only to render some blur effects
 	-- hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 end)

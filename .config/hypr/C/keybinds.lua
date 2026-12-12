@@ -13,25 +13,31 @@ local vars = require("C.vars")
 local MOD = vars.MOD
 local HYPER = vars.HYPER
 local MEH = vars.MEH
+local focus_keys = {
+	{ direction = "left", keys = { "left", "h" } },
+	{ direction = "right", keys = { "right", "l" } },
+	{ direction = "up", keys = { "up", "k" } },
+	{ direction = "down", keys = { "down", "j" } },
+}
 
 ---- APPLICATIONS ----
+hl.bind(MOD .. " + Return", hl.dsp.exec_cmd(vars.my_term), { description = "Open the default terminal emulator" })
 hl.bind(
 	MOD .. " + SHIFT + Return",
 	hl.dsp.exec_cmd(vars.my_filesg),
 	{ description = "Open the graphical file explorer" }
 )
-hl.bind(MOD .. " + n", hl.dsp.exec_cmd(vars.edit_config), { description = "Edit .config" })
-hl.bind(MOD .. " + Return", hl.dsp.exec_cmd(vars.my_term), { description = "Open the default terminal emulator" })
-hl.bind(MOD .. " + t", hl.dsp.exec_cmd(vars.my_term2), { description = "Open the alterate terminal emulator" })
 hl.bind(MOD .. " + CTRL + Return", hl.dsp.exec_cmd(vars.my_email), { description = "Open the email program" })
+hl.bind(MOD .. " + n", hl.dsp.exec_cmd(vars.edit_config), { description = "Edit .config" })
+hl.bind(MOD .. " + t", hl.dsp.exec_cmd(vars.my_term2), { description = "Open the alterate terminal emulator" })
 hl.bind(MOD .. " + b", hl.dsp.exec_cmd(vars.my_brows), { description = "Open internet browser" })
 hl.bind(MOD .. " + o", hl.dsp.exec_cmd(vars.my_browsv), { description = "Open vim-like internet browser" })
 hl.bind(MOD .. " + i", hl.dsp.exec_cmd(vars.emojis), { description = "Toggle emojis browser" })
 hl.bind(MOD .. " + m", hl.dsp.exec_cmd(vars.my_music), { description = "Open music player" })
 hl.bind(MOD .. " + SHIFT + m", hl.dsp.exec_cmd(vars.my_media), { description = "Open video player" })
+hl.bind("CTRL + ALT + m", hl.dsp.exec_cmd(vars.my_beats), { description = "Rofi Jams - play Music" })
 hl.bind(MOD .. " + Print", hl.dsp.exec_cmd(vars.prntscrn), { description = "Take a screenshot" })
 hl.bind("Print", hl.dsp.exec_cmd(vars.prntscrn), { description = "Take a screenshot" })
-hl.bind("CTRL + ALT + m", hl.dsp.exec_cmd(vars.my_beats), { description = "Rofi Jams - play Music" })
 hl.bind("CTRL + ALT + a", hl.dsp.exec_cmd(vars.aiassist), { description = "Get AI help" })
 
 hl.bind("ALT + n", hl.dsp.submap("text-edit"), { description = "Start text-edit submap" })
@@ -74,20 +80,21 @@ hl.bind(MEH .. " + F9", hl.dsp.exec_cmd(vars.my_stream), { description = "Open s
 hl.bind(MEH .. " + F10", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu-like app selector" })
 hl.bind(MEH .. " + F11", hl.dsp.exec_cmd(vars.menu_drun), { description = "Rofi app selector" })
 hl.bind(MEH .. " + F12", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple-like app selector" })
-
 hl.bind(" + F11", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle fullscreen" })
 
 ---- ENVIRONMENT/THEME ACTIONS ----
-hl.bind(MOD .. " + CTRL + r", hl.dsp.exec_cmd(vars.rload), { description = "Reload config" })
 hl.bind(MOD .. " + SHIFT + r", hl.dsp.exec_cmd("hyprctl reload"), { description = "Reload config" })
--- hl.bind(MOD .. " + CTRL + u", hl.dsp.exec_cmd(vars.keytog), { release = true, description = "Toggle USB keyboard" })
+hl.bind(MOD .. " + CTRL + r", hl.dsp.exec_cmd(vars.rload), { description = "Reload config and wallpaper/waybar" })
 hl.bind(MOD .. " + CTRL + t", hl.dsp.exec_cmd(vars.barsel), { description = "Select statusbar" })
 hl.bind(MOD .. " + CTRL + b", hl.dsp.exec_cmd(vars.bartog), { description = "Toggle statusbar" })
 hl.bind(MOD .. " + CTRL + s", hl.dsp.exec_cmd(vars.walls), { description = "Select wallpaper" })
 hl.bind(MOD .. " + CTRL + w", hl.dsp.exec_cmd(vars.wallr), { description = "Random wallpaper" })
 hl.bind(MOD .. " + CTRL + g", hl.dsp.exec_cmd(vars.gamemode), { description = "Toggle gamemode" })
+-- hl.bind(MOD .. " + CTRL + u", hl.dsp.exec_cmd(vars.keytog), { release = true, description = "Toggle USB keyboard" })
 
 ---- WINDOWS ----
+hl.bind("ALT + Tab", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
+hl.bind(MOD .. " + Tab", hl.dsp.window.swap({ direction = "left" }), { description = "Swap window left" })
 hl.bind(MOD .. " + q", hl.dsp.window.close(), { description = "Close a window" })
 hl.bind(MOD .. " + c", hl.dsp.window.center(), { description = "Center a window" })
 hl.bind(MOD .. " + w", hl.dsp.window.pseudo(), { description = "Pseudo tile a window" })
@@ -97,19 +104,35 @@ hl.bind(
 	hl.dsp.window.fullscreen({ action = "toggle" }),
 	{ description = "Toggle window fullscreen" }
 )
-hl.bind(MOD .. " + Tab", hl.dsp.window.swap({ direction = "left" }), { description = "Swap window left" })
-hl.bind("ALT + Tab", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
+
+-- Move focus on window with MOD +
+-- Move window with MOD + SHIFT +
+for _, item in ipairs(focus_keys) do
+	for _, key in ipairs(item.keys) do
+		hl.bind(
+			MOD .. " + " .. key,
+			hl.dsp.focus({ direction = item.direction }),
+			{ description = "Focus window " .. item.direction }
+		)
+		hl.bind(
+			MOD .. " + SHIFT + " .. key,
+			hl.dsp.window.move({ direction = item.direction, group_aware = true }),
+			{ description = "Swap window to the " .. item.direction }
+		)
+	end
+end
 
 hl.bind("ALT + w", hl.dsp.submap("windows"), { description = "Start windows submap" })
 hl.define_submap("windows", function()
-	hl.bind("left", hl.dsp.window.move({ direction = "left", group_aware = true }))
-	hl.bind("right", hl.dsp.window.move({ direction = "right", group_aware = true }))
-	hl.bind("up", hl.dsp.window.move({ direction = "up", group_aware = true }))
-	hl.bind("down", hl.dsp.window.move({ direction = "down", group_aware = true }))
-	hl.bind("h", hl.dsp.window.move({ direction = "left", group_aware = true }))
-	hl.bind("l", hl.dsp.window.move({ direction = "right", group_aware = true }))
-	hl.bind("k", hl.dsp.window.move({ direction = "up", group_aware = true }))
-	hl.bind("j", hl.dsp.window.move({ direction = "down", group_aware = true }))
+	for _, item in ipairs(focus_keys) do
+		for _, key in ipairs(item.keys) do
+			hl.bind(
+				key,
+				hl.dsp.window.move({ direction = item.direction, group_aware = true }),
+				{ description = "(windows)focus window " .. item.direction }
+			)
+		end
+	end
 	hl.bind("f", hl.dsp.window.float({ action = "toggle" }))
 	hl.bind("SHIFT + f", hl.dsp.window.fullscreen({ action = "toggle" }))
 	--Dwindle
@@ -121,58 +144,7 @@ hl.define_submap("windows", function()
 	hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
--- Move focus with MOD +
-hl.bind(MOD .. " + left", hl.dsp.focus({ direction = "left" }), { description = "Focus window left" })
-hl.bind(MOD .. " + right", hl.dsp.focus({ direction = "right" }), { description = "Focus window right" })
-hl.bind(MOD .. " + up", hl.dsp.focus({ direction = "up" }), { description = "Focus window up" })
-hl.bind(MOD .. " + down", hl.dsp.focus({ direction = "down" }), { description = "Focus window down" })
-hl.bind(MOD .. " + h", hl.dsp.focus({ direction = "left" }), { description = "Focus window left" })
-hl.bind(MOD .. " + l", hl.dsp.focus({ direction = "right" }), { description = "Focus window right" })
-hl.bind(MOD .. " + k", hl.dsp.focus({ direction = "up" }), { description = "Focus window up" })
-hl.bind(MOD .. " + j", hl.dsp.focus({ direction = "down" }), { description = "Focus window down" })
-
--- Move window with MOD + SHIFT +
-hl.bind(
-	MOD .. " + SHIFT + left",
-	hl.dsp.window.move({ direction = "left", group_aware = true }),
-	{ description = "Swap window to the left" }
-)
-hl.bind(
-	MOD .. " + SHIFT + right",
-	hl.dsp.window.move({ direction = "right", group_aware = true }),
-	{ description = "Swap window to the right" }
-)
-hl.bind(
-	MOD .. " + SHIFT + up",
-	hl.dsp.window.move({ direction = "up", group_aware = true }),
-	{ description = "Swap window up" }
-)
-hl.bind(
-	MOD .. " + SHIFT + down",
-	hl.dsp.window.move({ direction = "down", group_aware = true }),
-	{ description = "Swap window down" }
-)
-hl.bind(
-	MOD .. " + SHIFT + h",
-	hl.dsp.window.move({ direction = "left", group_aware = true }),
-	{ description = "Swap window to the left" }
-)
-hl.bind(
-	MOD .. " + SHIFT + l",
-	hl.dsp.window.move({ direction = "right", group_aware = true }),
-	{ description = "Swap window to the right" }
-)
-hl.bind(
-	MOD .. " + SHIFT + k",
-	hl.dsp.window.move({ direction = "up", group_aware = true }),
-	{ description = "Swap window up" }
-)
-hl.bind(
-	MOD .. " + SHIFT + j",
-	hl.dsp.window.move({ direction = "down", group_aware = true }),
-	{ description = "Swap window down" }
-)
-
+--resize window
 -- Move/resize windows with MOD + LMB/RMB and dragging
 hl.bind(MOD .. " + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Drag the window" })
 hl.bind(MOD .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize the window" })
@@ -191,6 +163,10 @@ hl.define_submap("resize", function()
 end)
 
 ---- WORKSPACES ----
+-- Scroll through existing workspaces with MOD + scroll
+hl.bind(MOD .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), { description = "Go to next workspace" })
+hl.bind(MOD .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { description = "Go to previous workspace" })
+
 -- Switch workspaces with MOD + [0-9]
 -- Move active window to a workspace with MOD + SHIFT + [0-9]
 for i = 1, 10 do
@@ -202,10 +178,6 @@ for i = 1, 10 do
 		{ description = "Move window to workspace" .. i }
 	)
 end
-
--- Scroll through existing workspaces with MOD + scroll
-hl.bind(MOD .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), { description = "Go to next workspace" })
-hl.bind(MOD .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { description = "Go to previous workspace" })
 
 ---- MONITORS ----
 hl.bind("ALT + 0", hl.dsp.exec_cmd(vars.mon0on), { description = "Show Mon0" })
@@ -282,6 +254,8 @@ hl.bind(
 	{ locked = true, repeating = true, description = "Audio down" }
 )
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(vars.volt), { locked = true, description = "Mute audio" })
+
+--mic control
 hl.bind(
 	HYPER .. " + r",
 	hl.dsp.exec_cmd(vars.micd),

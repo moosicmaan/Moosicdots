@@ -6,7 +6,7 @@ return {
 			options = {
 				-- theme = "catppucchin",
 				-- theme = "powerline_dark",
-				theme = "pywal",
+				-- theme = "pywal",
 				-- theme = "codedark",
 				-- theme = "gruvbox",
 				-- theme = "ayu_dark",
