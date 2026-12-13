@@ -8,8 +8,9 @@
 # -----------------------------------------------------
 # =====================================================
 set -o pipefail
-
+called_by="$1"
 rofi_config="$HOME/.config/rofi/config-logout.rasi"
+logout=false
 
 # -----------------------------------------------------
 get_sessions() {
@@ -27,45 +28,68 @@ get_sessions() {
         echo "Unable to retrieve session information" >&2
         exit 1
     fi
+
     # If the current session is the only one logged in,
-    # then log off as normal
+    # then log off as normal if the user wants
     session_count=$(jq 'length' <<<"$json_in")
     if ((session_count <= 1)); then
-        if loginctl terminate-user "$USER"; then
-            exit 0
+        if [[ -n "$called_by" ]]; then
+            echo "$0 Called by $called_by"
+            echo "Logging out..."
+            logout=true
         else
-            echo "Problem logging out user $USER" >&2
-            exit 1
+            echo "$0 Called by script"
+            read -r \
+                -p "$session_count active session(s). Logout? (y/N) " answer
+            case $answer in
+            [yY] | [yY][eE][sS]) echo "Good bye..." && logout=true ;;
+            [nN] | [nN][oO]) echo "Cancelled logout..." ;;
+            *) echo "Invalid response to 'Logout?'" >&2 && exit 1 ;;
+            esac
         fi
+    fi
+
+    if "$logout"; then
+        # Prepare the action indicated by the selected cmd
+        t_cmd="term_user"
+        t_user="$USER"
+        perform_action
+        exit 0
     fi
 }
 
 # -----------------------------------------------------
 build_menu() {
-    # Calculate idle time for each idle session
-    ts=$(python3 -c 'import time; print(time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000)')
+    # Get the current timestamp
+    if ! ts=$(python3 \
+        -c 'import time; \
+        print(time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000)') ||
+        [[ ! $ts =~ ^[0-9]+$ ]]; then
+        echo "Unable to read monotonic clock" >&2
+        exit 1
+    else
+        # Calculate idle time for each idle session
+        while IFS= read -r i_session; do
 
-    while IFS= read -r i_session; do
+            # Retrieve the session's monotonic idle timestamp
+            s=$(loginctl show-session "$i_session" \
+                -p IdleSinceHintMonotonic --value)
 
-        # Retrieve the session's monotonic idle timestamp
-        s=$(loginctl show-session "$i_session" \
-            -p IdleSinceHintMonotonic --value)
+            # Skip sessions without a valid idle timestamp
+            [[ "$s" =~ ^[0-9]+$ ]] || continue
+            ((s > 0)) || continue
 
-        # Skip sessions without a valid idle timestamp
-        [[ "$s" =~ ^[0-9]+$ ]] || continue
-        ((s > 0)) || continue
-
-        # Calculate idle duration in hours
-        i_time=$(awk -v ts="$ts" -v n="$s" '
-            BEGIN {
-                elapsed = int((ts - n) / 60000000)
-                printf "%dh %02dm", int(elapsed / 60), elapsed % 60
-            }
-        ')
-        # Update the matching session's label
-        json_in=$(
-            jq --arg i_session "$i_session" \
-                --arg i_time "$i_time" '
+            # Calculate idle duration
+            i_time=$(awk -v ts="$ts" -v n="$s" '
+                BEGIN {
+                    elapsed = int((ts - n) / 60000000)
+                    printf "%dh %02dm", int(elapsed / 60), elapsed % 60
+                }
+            ')
+            # Update the matching session's label
+            json_in=$(
+                jq --arg i_session "$i_session" \
+                    --arg i_time "$i_time" '
                 map(
                     if .session == $i_session then
                         .label += " - idle for \($i_time)"
@@ -73,9 +97,10 @@ build_menu() {
                     .
                     end
                 )
-            ' <<<"$json_in"
-        )
-    done < <(jq -r '.[] | select(.idle == true) | .session' <<<"$json_in")
+                ' <<<"$json_in"
+            )
+        done < <(jq -r '.[] | select(.idle == true) | .session' <<<"$json_in")
+    fi
 
     # Add options to close all user sessions or all sessions total
     if ! json_in=$(
@@ -120,15 +145,16 @@ get_choice() {
     [[ "$selected_index" =~ ^[0-9]+$ ]] || exit 0
 
     selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$json_in")
+
+    # Prepare the action indicated by the selected cmd
+    t_cmd=$(jq -r '.cmd' <<<"$selected_row")
+    t_session=$(jq -r '.session // empty' <<<"$selected_row")
+    t_user=$(jq -r '.user // empty' <<<"$selected_row")
 }
 
 # -----------------------------------------------------
 perform_action() {
     # Perform the action indicated by the selected cmd
-    t_cmd=$(jq -r '.cmd' <<<"$selected_row")
-    t_session=$(jq -r '.session // empty' <<<"$selected_row")
-    t_user=$(jq -r '.user // empty' <<<"$selected_row")
-
     case "$t_cmd" in
     "term_all")
         users=$(loginctl list-users --no-legend) || {

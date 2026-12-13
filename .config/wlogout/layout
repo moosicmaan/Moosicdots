@@ -12,7 +12,7 @@
 }
 {
     "label" : "logout",
-    "action" : "sleep 1; ~/.config/.scripts/ut-logout",
+    "action" : "sleep 1; ~/.config/.scripts/ut-logout wlogout",
     "text" : "Exit",
     "keybind" : "e"
 }

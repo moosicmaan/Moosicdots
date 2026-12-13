@@ -3,6 +3,12 @@ return {
 	{
 		"snacks.nvim",
 		opts = {
+			git = {
+				enabled = true,
+			},
+			gh = {
+				enabled = true,
+			},
 			dashboard = {
 				enabled = false,
 			},
