@@ -648,7 +648,7 @@
         "tooltip": false
     },
     "custom/launcherg": {
-        "format": "    ",
+        "format": "  ",
         "on-click": "exec nwg-drawer -c 7 -is 70 -spacing 23",
         "tooltip": false
     },
@@ -868,8 +868,8 @@
         ]
     },
     "mpris": {
-        "format": "{player_icon}  {dynamic}",
-        "format-paused": "{status_icon}  {dynamic}",
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} {dynamic}",
         "max-length": 180,
         "interval": 5,
         "on-scroll-up": "$HOME/.config/.scripts/media-vol --inc",
@@ -899,8 +899,8 @@
         }
     },
     "mpris#audios": {
-        "format": "{player_icon}  <i>\"{title}\"</i> {artist} {album}",
-        "format-paused": "{status_icon}  <i>\"{title}\"</i> {artist} {album}",
+        "format": "{player_icon} <i>\"{title}\"</i> {artist}",
+        "format-paused": "{status_icon} <i>\"{title}\"</i> {artist}",
         "max-length": 100,
         "on-scroll-up": "$HOME/.config/.scripts/media-vol --inc",
         "on-scroll-down": "$HOME/.config/.scripts/media-vol --dec",
@@ -966,8 +966,8 @@
     "wlr/taskbar": {
         "all-outputs": false,
         "bar-css-states": false,
-        // "format": "{icon}{short_state}",
-        "format": "{icon}",
+        "format": "{icon}{short_state}",
+        // "format": "{icon}",
         "markup": true,
         "tooltip-format": "{title}",
         "on-click": "activate",
@@ -1533,7 +1533,7 @@
         },
         "scroll-step": 5,
         "on-click": "~/.config/.scripts/Volume.sh --toggle",
-        "on-click-right": "pavucontrol-qt -t 3",
+        "on-click-right": "pavucontrol -t 3",
         "on-scroll-up": "~/.config/.scripts/volume --inc",
         "on-scroll-down": "~/.config/.scripts/volume --dec",
         "tooltip-format": "{icon} {desc} | {volume}%",

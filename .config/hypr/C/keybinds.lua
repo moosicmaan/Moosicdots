@@ -13,7 +13,7 @@ local vars = require("C.vars")
 local MOD = vars.MOD
 local HYPER = vars.HYPER
 local MEH = vars.MEH
-local focus_keys = {
+local dir_keys = {
 	{ direction = "left", keys = { "left", "h" } },
 	{ direction = "right", keys = { "right", "l" } },
 	{ direction = "up", keys = { "up", "k" } },
@@ -34,11 +34,11 @@ hl.bind(MOD .. " + b", hl.dsp.exec_cmd(vars.my_brows), { description = "Open int
 hl.bind(MOD .. " + o", hl.dsp.exec_cmd(vars.my_browsv), { description = "Open vim-like internet browser" })
 hl.bind(MOD .. " + i", hl.dsp.exec_cmd(vars.emojis), { description = "Toggle emojis browser" })
 hl.bind(MOD .. " + m", hl.dsp.exec_cmd(vars.my_music), { description = "Open music player" })
-hl.bind(MOD .. " + SHIFT + m", hl.dsp.exec_cmd(vars.my_media), { description = "Open video player" })
-hl.bind("CTRL + ALT + m", hl.dsp.exec_cmd(vars.my_beats), { description = "Rofi Jams - play Music" })
 hl.bind(MOD .. " + Print", hl.dsp.exec_cmd(vars.prntscrn), { description = "Take a screenshot" })
 hl.bind("Print", hl.dsp.exec_cmd(vars.prntscrn), { description = "Take a screenshot" })
 hl.bind("CTRL + ALT + a", hl.dsp.exec_cmd(vars.aiassist), { description = "Get AI help" })
+hl.bind("CTRL + ALT + m", hl.dsp.exec_cmd(vars.my_beats), { description = "Rofi Jams - play Music" })
+hl.bind(MOD .. " + SHIFT + m", hl.dsp.exec_cmd(vars.my_media), { description = "Open video player" })
 
 hl.bind("ALT + n", hl.dsp.submap("text-edit"), { description = "Start text-edit submap" })
 hl.define_submap("text-edit", "reset", function()
@@ -107,7 +107,7 @@ hl.bind(
 
 -- Move focus on window with MOD +
 -- Move window with MOD + SHIFT +
-for _, item in ipairs(focus_keys) do
+for _, item in ipairs(dir_keys) do
 	for _, key in ipairs(item.keys) do
 		hl.bind(
 			MOD .. " + " .. key,
@@ -124,7 +124,7 @@ end
 
 hl.bind("ALT + w", hl.dsp.submap("windows"), { description = "Start windows submap" })
 hl.define_submap("windows", function()
-	for _, item in ipairs(focus_keys) do
+	for _, item in ipairs(dir_keys) do
 		for _, key in ipairs(item.keys) do
 			hl.bind(
 				key,

@@ -131,7 +131,7 @@ if command -v bat >/dev/null 2>&1; then
     alias cat='bat --style header --style snip --style changes --style header'
     # Use bat for man pages
     export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-    # export MANROFFOPT=-c
+    export MANROFFOPT=-c
 fi
 # use paru instead of yay to as a aur-helper
 [ ! -x /usr/bin/yay ] && [ -x /usr/bin/paru ] && alias yay='paru'

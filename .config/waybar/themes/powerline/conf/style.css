@@ -1,7 +1,18 @@
 @import "/home/moosicmaan/.cache/wal/colors-waybar.css";
 * {
-	font-size: 16px;
-	font-family: monospace;
+	font-size: 12px;
+	/* font-family: monospace; */
+	/*  font-family: "Fira Sans Semibold", FontAwesome, Roboto, Helvetica, Arial, sans-serif; */
+	/* font-family: Roboto Condensed; */
+	/* font-family: MonaspiceRn Nerd Font Propo; */
+	/* font-family: DejaVuSansM Nerd Font Propo; */
+	/* font-family: ProFont IIx Nerd Font Propo; */
+	/* font-family: ComicShannsMono Nerd Font Propo; */
+	/* font-family: Hack Nerd Font Propo Bold; */
+	/* font-family: ComicShannsMono Nerd Font Propo; */
+	/* font-family: Iosevka Nerd font Propo; */
+	font-family: OpenDyslexicM Nerd Font Propo;
+	/* font-family: SpaceMono Nerd Font Propo; */
 }
 
 window#waybar {
@@ -42,13 +53,15 @@ window#waybar {
 	background: @color1;
 }
 
+#tray {
+padding: 0px 8px 0px 0px;
+}
 #custom-power {
 	color: @color15;
-    padding: 0 8px 0 0;
+    padding: 0 4px 0 0;
 }
 #custom-launcher {
 	color: @color15;
-    padding: 0 0 0 4px;
 }
 #clock.1,
 #clock.2,
@@ -56,12 +69,12 @@ window#waybar {
 #mpris {
 	color: @color15;
 }
-/* #mpris { */
-/*     font-size: 12px; */
-/* } */
+#workspaces {
+	padding: 0px 0px 0px 0px;
+}
 #tags button,
 #workspaces button {
-	padding: 0 2px;
+	padding: 0px 0px 0px 0px;
 	color: @color15;
 }
 #tags button,focused,
@@ -78,7 +91,7 @@ window#waybar {
 	background: @color2;
     color: @color15;
 	border: @color13;
-	padding: 0 3px;
+	padding: 0 0px;
 }
 
 #pulseaudio {
@@ -103,5 +116,5 @@ window#waybar {
 #cpu,
 #battery,
 #disk {
-	padding: 0 10px;
+	padding: 0 4px;
 }

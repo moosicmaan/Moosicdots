@@ -17,7 +17,7 @@
         "modules-left": [
             "custom/separator#blank_2",
             "custom/launcher",
-            "hyprland/workspaces#roman",
+            "hyprland/workspaces",
             "hyprland/submap"
         ],
         "modules-center": [
@@ -75,7 +75,7 @@
         "modules-left": [
             "custom/separator#blank_2",
             "custom/launcher",
-            "hyprland/workspaces#roman",
+            "hyprland/workspaces",
             "hyprland/submap"
         ],
         "modules-center": [

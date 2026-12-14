@@ -16,10 +16,12 @@
   font-family: "Fira Sans Semibold", FontAwesome, Roboto, Helvetica, Arial,
     sans-serif;
   font-family: Iosevka Nerd font Propo;
-  */
   font-family: OpenDyslexicAlt Nerd Font Propo;
+  */
+  font-family: "Fira Sans Semibold", FontAwesome, Roboto, Helvetica, Arial,
+    sans-serif;
   border-radius: 0px;
-  font-size: 11px;
+  font-size: 10px;
   padding: 0px;
   margin: 0px;
 }
@@ -65,7 +67,7 @@ window#waybar.empty #window {
 }
 #workspaces button.special,
 #workspaces button {
-  padding: 0px 80px 0px 4px;
+  padding: 0px 60px 0px 4px;
   color: @textcolorl;
   background: alpha(@backgroundlight, 0.3);
   transition: all 0.3s ease-in-out;
@@ -81,7 +83,7 @@ window#waybar.empty #window {
   transition: all 0.3s ease-in-out;
   border-top: 1px solid @bordercolorb;
   border-right: 2px solid @bordercolorb;
-  border-left: 3px solid @barbackground;
+  border-left: 1px solid @barbackground;
 }
 #tags button.occupied {
   background: alpha(@backgroundlight, 0.3);

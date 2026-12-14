@@ -7,6 +7,33 @@ if [[ -d "$HOME/.local/bin" ]]; then
 fi
 
 # -----------------------------------------------------
+## Keys
+# -----------------------------------------------------
+# Use vim key bindings
+bindkey -v
+
+# Vim mode cursor configuration
+# Default cursor: vertical bar
+function zle-keymap-select {
+    case $KEYMAP in
+    vicmd)
+        echo -ne '\e[2 q' # Block cursor
+        ;;
+    viins | main)
+        echo -ne '\e[6 q' # Beam cursor
+        ;;
+    esac
+}
+
+# Restore cursor when returning to the shell prompt
+function zle-line-init {
+    echo -ne '\e[6 q'
+}
+
+zle -N zle-keymap-select
+zle -N zle-line-init
+
+# -----------------------------------------------------
 # PLUGINS
 # -----------------------------------------------------
 eval "$(starship init zsh)"
@@ -18,6 +45,9 @@ precmd_functions+=(set_win_title)
 
 # History substring search
 source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+
+# # Autocomplete
+# source /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 
 # Autosuggestions
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -73,33 +103,6 @@ autoload -U +X bashcompinit && bashcompinit
 HISTFILE=~/.config/zsh/.zhistory
 HISTSIZE=50000
 SAVEHIST=10000
-
-# -----------------------------------------------------
-## Keys
-# -----------------------------------------------------
-# Use vim key bindings
-bindkey -v
-
-# Vim mode cursor configuration
-# Default cursor: vertical bar
-function zle-keymap-select {
-    case $KEYMAP in
-    vicmd)
-        echo -ne '\e[2 q' # Block cursor
-        ;;
-    viins | main)
-        echo -ne '\e[6 q' # Beam cursor
-        ;;
-    esac
-}
-
-# Restore cursor when returning to the shell prompt
-function zle-line-init {
-    echo -ne '\e[6 q'
-}
-
-zle -N zle-keymap-select
-zle -N zle-line-init
 
 # -----------------------------------------------------
 # USEFUL ALIASES
@@ -169,7 +172,7 @@ if command -v bat >/dev/null 2>&1; then
     alias cat='bat --style header --style snip --style changes --style header'
     # Use bat for man pages
     export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-    # export MANROFFOPT=-c
+    export MANROFFOPT=-c
 fi
 # use paru instead of yay to as a aur-helper
 [ ! -x /usr/bin/yay ] && [ -x /usr/bin/paru ] && alias yay='paru'
@@ -262,7 +265,7 @@ alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl | l
 # bind '"<key>": <command>'
 bindkey "^N" "nf"
 # bind -x '"\C-\A-n":nf'
-bindkey "^L" "clear"
+bindkey "^L" "clear-screne"
 # bind -x '"\C-A-l":clear'
 bindkey "^Y" "yy"
 # bind -x '"\C-\A-y":yy'
@@ -368,6 +371,7 @@ fi
 
 if command -v fzf >/dev/null 2>&1; then
     # Set up fzf key bindings and fuzzy completion
+    # # Enable fzf key bindings and auto-completion
     eval "$(fzf --zsh)"
     alias ff='fzf-tmux -w 75% -h 75% --reverse --scroll-off=3 --border=rounded \
           --border-label="╢ FZF Select ╟" --height=75% --margin=10%,5% \

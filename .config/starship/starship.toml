@@ -1,6 +1,6 @@
-format = '$username$hostname$shell$jobs$os$directory$sudo$git_status$git_state$git_metrics$fill$cmd_duration$all'
+format = '$username$hostname$jobs$shell$os$directory$sudo$git_status$git_commit$git_state$git_metrics$fill$cmd_duration$all'
 # format = '$username$hostname$jobs$directory$sudo$git_status$all'
-right_format = "$battery$time"
+right_format = "$battery$status$time"
 add_newline = false
 command_timeout = 2000
 scan_timeout = 60
@@ -83,7 +83,7 @@ threshold = 1
 symbol_threshold = 1
 number_threshold = 1
 format = "[$symbol$number]($style)"
-symbol = "✦"
+symbol = " ✦"
 # style = "bold blue"
 style = "blue"
 disabled = false
@@ -160,7 +160,7 @@ min_time = 1
 ## SECOND LINE/ROW: Prompt
 # Prompt: param 2
 [character]
-error_symbol = "[╺─](white)[](red)"
+error_symbol = "[ ╰──](white)[](red)"
 success_symbol = "[ ╰──](white)[](blue)"
 vimcmd_symbol = "[ ╰──](white)[](red)"
 vimcmd_replace_symbol = "[ ╰──](white)[](red)[ RA](bold red)"
@@ -209,9 +209,11 @@ format = '[$symbol$status_common_meaning$status_signal_name$status_maybe_int]($s
 map_symbol = true
 pipestatus = true
 pipestatus_separator = "󰟥"
-pipestatus_format = ' $pipestatus-[$common_meaning$signal_name$maybe_int]($style)'
+# pipestatus_separator = "|"
+pipestatus_format = '$pipestatus[$common_meaning$signal_name$maybe_int]($style)'
+# pipestatus_format = ' $pipestatus-'
 symbol = " [󱈸]($style)"
-success_symbol = ""
+success_symbol = "[](bold green)"
 not_executable_symbol = " []($style)"
 not_found_symbol = " []($style)"
 sigint_symbol = " [󱨑]($style)"
@@ -226,7 +228,7 @@ style = "yellow"
 truncation_length = 9223372036854775807
 truncation_symbol = "…"
 only_attached = false
-always_show_remote = false
+always_show_remote = true
 ignore_branches = []
 disabled = false
 

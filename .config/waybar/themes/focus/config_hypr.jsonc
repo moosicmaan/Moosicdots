@@ -13,8 +13,8 @@
             "~/.config/waybar/modules.jsonc"
         ],
         "modules-left": [
-            "hyprland/workspaces",
             "custom/session",
+            "hyprland/workspaces",
             "hyprland/submap"
             // "hyprland/window"
         ],
@@ -46,8 +46,8 @@
             "~/.config/waybar/modules.jsonc"
         ],
         "modules-left": [
-            "hyprland/workspaces",
             "custom/session",
+            "hyprland/workspaces",
             "hyprland/submap"
             // "hyprland/window"
         ],

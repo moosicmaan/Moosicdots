@@ -5,7 +5,7 @@
         "position": "top",
         "layer": "bottom",
         "exclusive": true,
-        "margin": "3, 5, 0, 5",
+        // "margin": "3, 5, 0, 5",
         "fixed-center": true,
         "reload_style_on_change": true,
         "include": [
@@ -39,7 +39,7 @@
         "position": "bottom",
         "layer": "bottom",
         "exclusive": true,
-        "margin": "0, 5, 3, 5",
+        // "margin": "0, 5, 3, 5",
         "fixed-center": true,
         "reload_style_on_change": true,
         "include": [

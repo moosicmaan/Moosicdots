@@ -177,7 +177,7 @@ window#waybar {
 }
 
 #custom-launcherg {
-  font-size: 20px;
+  font-size: 12px;
   background-image: url("/home/moosicmaan/.config/waybar/assets/launcher.png");
   background-position: center;
   background-repeat: no-repeat;

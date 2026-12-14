@@ -33,11 +33,11 @@ get_sessions() {
     session_count=$(jq 'length' <<<"$json_in")
     if ((session_count <= 1)); then
         if [[ -n "$called_by" ]]; then
-            echo "$0 Called by $called_by"
+            echo "$0 - Called by $called_by"
             echo "Logging out..."
             logout=true
         else
-            echo "$0 Called by script"
+            echo "$0 - Called by script"
             read -r \
                 -p "$session_count active session(s). Logout? (y/N) " answer
             case $answer in
@@ -49,7 +49,6 @@ get_sessions() {
     fi
 
     if "$logout"; then
-        # Prepare the action indicated by the selected cmd
         t_cmd="term_user"
         t_user="$USER"
         perform_action
@@ -143,7 +142,7 @@ get_choice() {
 
     selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$json_in")
 
-    # Prepare the action indicated by the selected cmd
+    # Prepare the variables needed
     t_cmd=$(jq -r '.cmd' <<<"$selected_row")
     t_session=$(jq -r '.session // empty' <<<"$selected_row")
     t_user=$(jq -r '.user // empty' <<<"$selected_row")

@@ -2,7 +2,7 @@
   transition: none;
   box-shadow: none;
   font-family: JetBrainsMono;
-  font-size: 12px;
+  font-size: 10px;
   color: #FFFFFF;
 }
 
@@ -10,8 +10,8 @@
   /* margin-top: 14px; */
   background: rgba(0,0,0,0.65);
   border-radius: 0px;
-  border-top: 2px solid #FFFFFF;
-  border-bottom: 2px solid #FFFFFF;
+  border-top: 1px solid #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
 }
 
 #tags,
@@ -23,7 +23,7 @@
 #tags button,
 #workspaces button {
   margin: 0px 0px;
-  padding: 2px 2px;
+  padding: 0px 2px;
 }
 
 
@@ -44,13 +44,13 @@
 }
 
 #tray {
-  margin: 2px 3px;
+  margin: 0px 3px;
   border-radius: 1px;
   background-color: rgba(0,0,0,0.5);
 }
 
 #tray * {
-  padding: 0 6px;
+  padding: 0px 6px;
   border-left: 1px solid black;
 }
 
@@ -59,7 +59,7 @@
 }
 
 #mode, #battery, #cpu, #disk, #memory, #network, #pulseaudio, #idle_inhibitor, #backlight,#custom-updates,#custom-keyboard-layout,#custom-network_traffic ,#mpd, #clock, #temperature {
-  margin: 2px 4px;
+  margin: 0px 4px;
   padding: 0 8px;
   border-radius: 1px;
   min-width: 10px;
@@ -67,12 +67,12 @@
 }
 
 #clock {
-  margin: 2px 2px;
+  margin: 0px 2px;
 }
 
 #mpd *{
   min-width: 10px;
-  font-size: 11px;
+  font-size: 10px;
   font-family: JetBrainsMono;
 }
 
