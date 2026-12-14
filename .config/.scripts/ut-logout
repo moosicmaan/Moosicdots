@@ -18,8 +18,7 @@ get_sessions() {
     # non-user sessions
     if ! json_in=$(
         loginctl list-sessions --json=short |
-            jq '
-                . as $sessions 
+            jq '. as $sessions 
                 | [$sessions[] | select(.class == "user")]
                 | map(.cmd = "term_session")
                 | map(.label = "Terminate session \(.session):\t\(.user)(\(.uid)) on \(.tty)")
@@ -88,15 +87,14 @@ build_menu() {
             ')
             # Update the matching session's label
             json_in=$(
-                jq --arg i_session "$i_session" \
-                    --arg i_time "$i_time" '
-                map(
-                    if .session == $i_session then
-                        .label += " - idle for \($i_time)"
-                    else
-                    .
-                    end
-                )
+                jq --arg i_session "$i_session" --arg i_time "$i_time" '
+                    map(
+                        if .session == $i_session then
+                            .label += " - idle for \($i_time)"
+                        else
+                        .
+                        end
+                    )
                 ' <<<"$json_in"
             )
         done < <(jq -r '.[] | select(.idle == true) | .session' <<<"$json_in")
@@ -104,24 +102,23 @@ build_menu() {
 
     # Add options to close all user sessions or all sessions total
     if ! json_in=$(
-        jq '
-        . as $sessions |
-        (
-            [$sessions[].user] | unique |
-             map({
-                cmd: "term_user",
-                label: "Terminate user:\t\t\(.)",
-                user: .
-            })
-        ) as $users |
-        $sessions +
-        $users +
-        [{
+        jq '. as $sessions 
+        | ([$sessions[].user] 
+        | unique 
+        | map({
+            cmd: "term_user",
+            label: "Terminate user:\t\t\(.)",
+            user: .
+          })
+        ) as $users 
+        | $sessions +
+          $users +
+          [{
             cmd: "term_all",
             label: "Terminate everything...",
             user: "*"
-        }]
-    ' <<<"$json_in"
+          }]
+        ' <<<"$json_in"
     ); then
         echo "Unable to set menu options" >&2
         exit 1
@@ -182,6 +179,8 @@ perform_action() {
             echo "Problem logging out user $t_user" >&2
             exit 3
         fi
+        notify-send -i "user-info-symbolic" \
+            "TERM USER" "User $t_user logged out of all sessions"
         ;;
     "term_session")
         # Log off the selected session
@@ -191,10 +190,12 @@ perform_action() {
             echo "Problem logging out of session $t_session" >&2
             exit 4
         fi
+        notify-send -i "user-info-symbolic" \
+            "TERM SESSION" "User $t_user logged out of session $t_session"
         ;;
     *)
-        echo "Invalid selection"
-        exit 0
+        echo "Invalid selection" >&2
+        exit 5
         ;;
     esac
 }

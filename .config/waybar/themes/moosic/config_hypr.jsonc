@@ -17,6 +17,7 @@
         "modules-left": [
             "group/appo",
             "custom/session",
+            "tray",
             "hyprland/window",
             "hyprland/submap"
         ],
@@ -26,8 +27,7 @@
         "modules-right": [
             "group/currents",
             "group/hardware",
-            "tray",
-            "custom/exit"
+            "group/exit"
         ]
     },
     {
@@ -56,7 +56,7 @@
         ],
         "modules-right": [
             "group/audios",
-            "custom/exit"
+            "group/exit"
         ]
     }
 ]

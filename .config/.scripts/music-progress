@@ -38,7 +38,7 @@ if [[ -z "$pos" || -z "$length" || "$length" -eq 0 ]]; then
     exit
 fi
 
-bar_length=20
+bar_length=16
 progress=$((pos * bar_length / length))
 
 bar=""

@@ -17,6 +17,7 @@
         "modules-left": [
             "group/appo",
             "custom/session",
+            "tray",
             "dwl/window"
         ],
         "modules-center": [
@@ -25,7 +26,6 @@
         "modules-right": [
             "group/currents",
             "group/hardware",
-            "tray",
             "custom/exit"
         ]
     },

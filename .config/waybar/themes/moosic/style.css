@@ -26,7 +26,7 @@ background-color: #ffffff;
  */
 * {
   font-family: Roboto Condensed;
-    font-size: 13px;
+    font-size: 12px;
     color: @textcolor1;
     /* text-shadow: 1px 1px 1px rgba(254, 0, 0, 0.9); */
     text-shadow: 1px 0px @color13;
@@ -43,7 +43,7 @@ background-color: #ffffff;
  */
 #window {
     background-color: transparent;
-    padding: 0px 0px 0px 9px;
+    padding: 0px 0px 0px 0px;
 }
 
 window#waybar {
@@ -76,10 +76,10 @@ window#waybar.empty #window {
   */
     font-weight: bold;
     font-style: normal;
-    padding: 0px 1px 0px 1px;
+    padding: 0px 0px 0px 0px;
     opacity: 0.9;
     border: 1px solid @bordercolor;
-    border-bottom: 2px solid @bordercolorb;
+    /* border-bottom: 2px solid @bordercolorb; */
     border-right: 2px solid @bordercolorb;
     background-color: @workspacesbackground1;
     color: @textcolor1;
@@ -120,7 +120,7 @@ window#waybar.empty #window {
 #tags button.focused,
 #workspaces button.active {
     color: @textcolor1;
-    border-bottom: 2px solid #000000;
+    /* border-bottom: 2px solid #000000; */
     transition: all 0.3s ease-in-out;
     opacity: 1;
 }
@@ -182,15 +182,23 @@ tooltip label {
  */
 #appo {
     border: 1px solid @bordercolor;
-    border-bottom: 2px solid @bordercolorb;
+    /* border-bottom: 2px solid @bordercolorb; */
     border-right: 2px solid @bordercolorb;
     padding: 0px 5px 0px 5px;
     background-color: @workspacesbackground1;
     opacity: 0.9;
 }
 
-#appo :hover {
-    color: @iconcolor;
+/* #appo :hover #custom-appmenu, */
+#appo :hover #custom-chatgpt,
+#appo :hover #custom-browser,
+#appo :hover #custom-filemanager,
+#appo :hover #custom-calculator,
+#appo :hover #custom-waybarthemes,
+#appo :hover #custom-wallpaper,
+#appo :hover #custom-cliphist,
+#appo :hover #custom-keybindings {
+    color: @tooltiptext;
     background-color: @tooltipbackground;
 }
 
@@ -226,7 +234,7 @@ tooltip label {
 }
 
 #custom-session {
-    margin: 0px 0px 0px 8px;
+    margin: 0px 8px 0px 8px;
 }
 
 /* -----------------------------------------------------
@@ -236,13 +244,6 @@ tooltip label {
 #custom-weatherD,
 #custom-weatherC,
 #clock {
-    /* 
-  padding: 0px 9px 0px 9px;
-  color: @textcolor1;
-  font-family: Roboto bold;
-  background-color: @backgrounddark;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
-  */
     font-weight: bold;
     padding: 0px 4px 0px 4px;
 }
@@ -253,13 +254,8 @@ tooltip label {
     opacity: 1;
     background-color: @backgrounddark;
     border: 1px solid @bordercolor;
-    border-bottom: 2px solid @bordercolorb;
+    /* border-bottom: 2px solid @bordercolorb; */
     border-right: 2px solid @bordercolorb;
-}
-
-#submap,
-#mpris {
-    padding: 0px 0px 0px 9px;
 }
 
 #currents :hover {
@@ -268,15 +264,126 @@ tooltip label {
 }
 
 /* -----------------------------------------------------
+ * TRAY
+ * -----------------------------------------------------
+ */
+#tray {
+    padding: 0px 8px 0px 0px;
+}
+
+#tray :hover {
+    color: @tooltiptext;
+    background-color: @tooltipbackground;
+}
+
+#tray>.active {}
+
+#tray>.passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray>.needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* -----------------------------------------------------
+ * AUDIO
+ * -----------------------------------------------------
+ */
+#audios {
+    color: @textcolor3;
+    opacity: 0.8;
+}
+
+#audios :hover #custom-musicprogress,
+#audios :hover {
+    color: @tooltiptext;
+    background-color: @tooltipbackground;
+}
+
+#cava {
+    font-size: 11px;
+    padding: 0px 0px 0px 0px;
+}
+
+#pulseaudio {
+    padding: 0px 6px 0px 6px;
+    /* background-color: @backgroundlight; */
+}
+
+#pulseaudio.muted {
+    background-color: rgba(200, 0, 0, 0.6);
+    color: @textcolor1;
+}
+
+#custom-musicprogress {
+    font-size: 10px;
+    padding: 0px 4px;
+}
+
+#wireplumber,
+#pulseaudio-slider {}
+
+#pulseaudio-slider slider {
+    min-height: 9px;
+    min-width: 9px;
+    opacity: 1;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    background-color: #ffffff;
+}
+
+#pulseaudio-slider trough {
+    min-height: 9px;
+    min-width: 80px;
+    border-radius: 5px;
+    background-color: #00ff00;
+}
+
+#pulseaudio-slider highlight {
+    min-width: 9px;
+    min-height: 9px;
+    border-radius: 5px;
+    background-color: #ff00ff;
+}
+
+/* -----------------------------------------------------
+ * CUSTOM EXIT
+ * -----------------------------------------------------
+ */
+#exit #custom-exit {
+    /* color: @textcolor1; */
+    color: @iconcolor;
+    background-color: @workspacesbackground1;
+    opacity: 0.9;
+    border: 1px solid @bordercolor;
+    /* border-bottom: 1px solid @bordercolorb; */
+    border-right: 2px solid @bordercolorb;
+    padding: 0px 10px 0px 10px;
+    margin: 0px 0px 0px 4px;
+}
+
+#exit :hover #custom-exit{
+    color: @tooltiptext;
+    background-color: @tooltipbackground;
+}
+
+/* -----------------------------------------------------
  * Hardware Group
  * -----------------------------------------------------
  */
-#custom-system {
-    margin: 0px 6px;
+#hardware {
+    padding: 0px 4px 0px 6px;
+    color: @textcolor2;
 }
 
-#hardware {
-    padding: 0px 4px 0px 0px;
+            #custom-separator {
+    padding: 0px 4px;
+}
+
+#custom-system {
+    margin: 0px 6px;
 }
 
 #bluetooth.connected {
@@ -315,16 +422,16 @@ tooltip label {
 }
 
 #user {
-    font-size: 3px;
-    margin: 0px 70px 0px 0px;
-    padding: 0px 30px 0px 3px;
-    font-weight: bold;
-    opacity: 0.8;
+    /* font-size: 3px; */
+    margin: 0px 99px 0px 0px;
+    /* padding: 0px 30px 0px 3px; */
+    /* font-weight: bold; */
+    /* opacity: 0.8; */
 }
 
 /* IDLE INHIBATOR */
 #idle_inhibitor {
-    padding: 0px 8px 0px 8px;
+    padding: 0px 6px 0px 4px;
     font-weight: bold;
     opacity: 0.8;
 }
@@ -337,7 +444,7 @@ tooltip label {
 
 /* CUSTOR UPDATES */
 #custom-updates {
-    padding: 0px 9px 0px 9px;
+    padding: 0px 9px 0px 2px;
     opacity: 0.8;
 }
 
@@ -356,168 +463,16 @@ tooltip label {
     color: #ffffff;
 }
 
-#hardware :hover {
+/* #hardware :hover { */
+#hardware :hover #custom-updates,
+#hardware #bluetooth:hover,
+#hardware #network:hover,
+#hardware #memory:hover,
+#hardware #cpu:hover,
+#hardware #backlight:hover,
+#hardware #idle_inhibitor:hover,
+#hardware #battery:hover,
+#hardware #user:hover {
     color: @tooltiptext;
     background-color: @tooltipbackground;
-}
-
-#bluetooth,
-#bluetooth.on,
-#hardware,
-#custom-brightness,
-#custom-system #bluetooth #custom-separator,
-#network,
-#custom-updates,
-#memory,
-#cpu,
-#backlight,
-#idle_inhibitor,
-#battery,
-#user {
-    color: @textcolor3;
-}
-
-/* -----------------------------------------------------
- * TRAY
- * -----------------------------------------------------
- */
-#tray {
-    padding: 0px 8px 0px 8px;
-    color: @iconcolor;
-    background-color: @workspacesbackground1;
-    border: 1px solid @bordercolor;
-    border-bottom: 2px solid @bordercolorb;
-    border-right: 2px solid @bordercolorb;
-}
-
-#tray> :hover {
-    color: @tooltiptext;
-    background-color: @tooltipbackground;
-}
-
-#tray>.active {}
-
-#tray>.passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray>.needs-attention {
-    -gtk-icon-effect: highlight;
-}
-
-#tray button {
-    padding: 0px 8px;
-}
-
-#scratchpad {
-    padding: 0px 1px;
-}
-
-/* -----------------------------------------------------
- * AUDIO
- * -----------------------------------------------------
- */
-#audios {
-    /*
-  border: 1px solid @bordercolor;
-  border-bottom: 2px solid @bordercolorb;
-  background-color: @backgroundlight;
-  */
-    color: @textcolor3;
-    opacity: 0.8;
-}
-
-#custom-musicprogress {
-    font-size: 8px;
-    padding: 0px 4px;
-}
-
-#audios :hover {
-    color: @tooltiptext;
-    background-color: @tooltipbackground;
-}
-
-#cava {
-    font-size: 11px;
-    padding: 0px 0px 0px 0px;
-}
-
-#pulseaudio {
-    padding: 0px 6px 0px 6px;
-    /* background-color: @backgroundlight; */
-}
-
-#pulseaudio.muted {
-    background-color: rgba(200, 0, 0, 0.6);
-    color: @textcolor1;
-}
-
-#wireplumber,
-#pulseaudio-slider {}
-
-#pulseaudio-slider slider {
-    min-height: 9px;
-    min-width: 9px;
-    opacity: 1;
-    background-image: none;
-    border: none;
-    box-shadow: none;
-    background-color: #ffffff;
-}
-
-#pulseaudio-slider trough {
-    min-height: 9px;
-    min-width: 80px;
-    border-radius: 5px;
-    background-color: #00ff00;
-}
-
-#pulseaudio-slider highlight {
-    min-width: 9px;
-    min-height: 9px;
-    border-radius: 5px;
-    background-color: #ff00ff;
-}
-
-/* -----------------------------------------------------
- * CUSTOM EXIT
- * -----------------------------------------------------
- */
-#custom-exit {
-    /* color: @textcolor1; */
-    color: @iconcolor;
-    background-color: @workspacesbackground1;
-    opacity: 0.9;
-    border: 1px solid @bordercolor;
-    border-bottom: 2px solid @bordercolorb;
-    border-right: 2px solid @bordercolorb;
-    padding: 0px 10px 0px 10px;
-    margin: 0px 0px 0px 4px;
-}
-
-#custom-exit:hover {
-    color: @tooltiptext;
-    background-color: @tooltipbackground;
-}
-
-/* -----------------------------------------------------
- * SPECIAL MARKS
- * -----------------------------------------------------
- */
-#custom-separator,
-#custom-right,
-#custom-left {
-    color: @textcolor3;
-    background-color: transparent;
-}
-
-#custom-separator:hover,
-#custom-right:hover,
-#custom-left:hover {
-    color: @textcolor3;
-    background-color: transparent;
-}
-
-#custom-appmenu:hover {
-    background-color: @workspacesbackground1;
 }

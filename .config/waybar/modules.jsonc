@@ -2,15 +2,6 @@
     "dwl/tags": {
         "num-tags": 9,
         "tag-labels": [
-            // "I",
-            // "II",
-            // "III",
-            // "IV",
-            // "V",
-            // "VI",
-            // "VII",
-            // "VIII",
-            // "IX"
             "1",
             "2",
             "3",
@@ -30,6 +21,18 @@
             // "🌔",
             // "🌕"
         ],
+        "format-icons": {
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
+        },
         "hide-vacant": true,
         "disable-click": false,
         "expand": false
@@ -74,35 +77,27 @@
             "persistent": "",
             "urgent": "",
             "focused": "󰹑",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         },
         "persistent-workspaces": {
             "1": [
                 "eDP-1"
-            ], // Always show a workspace with name '1', on all outputs if it does not exists
+            ],
             "2": [
                 "eDP-1"
             ],
             "3": [
                 "eDP-1"
             ],
-            // "4": [
-            //   "HDMI-A-1"
-            // ],
-            // "5": [
-            //   "HDMI-A-1"
-            // ],
-            // "6": [
-            //   "HDMI-A-1"
-            // ],
             "7": [
                 "HDMI-A-1"
             ],
@@ -115,21 +110,6 @@
         }
     },
     "niri/workspaces": {
-        // "persistent-workspaces": {
-        //   "eDP-1": [
-        //     1,
-        //     2,
-        //     3
-        //   ],
-        //   "HDMI-A-1": [
-        //     // 4,
-        //     // 5,
-        //     // 6,
-        //     7,
-        //     8,
-        //     9
-        //   ]
-        // },
         "all-outputs": false,
         "format": "{icon}",
         "format-icons": {
@@ -142,25 +122,24 @@
             "7": "7",
             "8": "8",
             "9": "9",
-            // "10": "10",
             "default": "",
             "empty": "",
             "visible": "󰹑",
             "urgent": "",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         },
         "disable-click": false,
         "disable-markup": false,
         "current-only": false
-        // "on-update": false
     },
     "hyprland/workspaces": {
         "persistent-workspaces": {
@@ -170,8 +149,6 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
                 6,
                 7,
                 8,
@@ -183,7 +160,6 @@
         "show-special": true,
         "special-visible-only": false,
         "on-click": "activate",
-        // "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = <id> })'",
         "enable-bar-scroll": true,
         "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})' ",
         "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})' ",
@@ -234,15 +210,16 @@
         "show-special": true,
         "special-visible-only": false,
         "format-icons": {
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/workspaces#named": {
@@ -253,8 +230,6 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
                 6,
                 7,
                 8,
@@ -275,15 +250,16 @@
             "empty": "",
             "visible": "󰹑",
             "urgent": "",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/workspaces#kitty": {
@@ -294,9 +270,7 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
-                // 6,
+                6,
                 7,
                 8,
                 9
@@ -327,9 +301,10 @@
             "S-monitor": " ",
             "S-files": " ",
             "S-audio": " ",
-            "S-bluet": "󰂯 ",
-            "S-vial": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
             "S-notes": " ",
+            "S-pass": "󰌋 ",
             "S-moosic": "󰝚 "
         }
     },
@@ -341,9 +316,7 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
-                // 6,
+                6,
                 7,
                 8,
                 9
@@ -374,9 +347,10 @@
             "S-monitor": " ",
             "S-files": " ",
             "S-audio": " ",
-            "S-bluet": "󰂯 ",
-            "S-vial": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
             "S-notes": " ",
+            "S-pass": "󰌋 ",
             "S-moosic": "󰝚 "
         }
     },
@@ -388,9 +362,7 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
-                // 6,
+                6,
                 7,
                 8,
                 9
@@ -420,9 +392,10 @@
             "S-monitor": " ",
             "S-files": " ",
             "S-audio": " ",
-            "S-bluet": "󰂯 ",
-            "S-vial": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
             "S-notes": " ",
+            "S-pass": "󰌋 ",
             "S-moosic": "󰝚 "
         }
     },
@@ -434,9 +407,7 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
-                // 6,
+                6,
                 7,
                 8,
                 9
@@ -456,15 +427,16 @@
             "visible": "󰮯",
             "persistent": "󰊠",
             "default": "󱎓",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/workspaces#symbols": {
@@ -483,9 +455,7 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
-                // 6,
+                6,
                 7,
                 8,
                 9
@@ -501,15 +471,16 @@
             "7": "",
             "8": "",
             "9": "",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/workspaces#music": {
@@ -520,9 +491,7 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
-                // 6,
+                6,
                 7,
                 8,
                 9
@@ -538,7 +507,6 @@
         "sort-by-number": true,
         "format": "{icon}",
         "format-icons": {
-            // "10": "",
             "1": "󱡬",
             "2": "󰽭",
             "3": "󰘉",
@@ -548,15 +516,16 @@
             "7": "󰝱",
             "8": "󰽩",
             "9": "󰝚",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/workspaces#numberblocks": {
@@ -567,8 +536,6 @@
                 3
             ],
             "HDMI-A-1": [
-                // 4,
-                // 5,
                 6,
                 7,
                 8,
@@ -594,15 +561,16 @@
             "7": "󰎶",
             "8": "󰎹",
             "9": "󰎼",
-            "magic": "󱡄",
-            "S-term": "",
-            "S-monitor": "",
-            "S-files": "",
-            "S-audio": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
             "S-bluet": "󰂯",
-            "S-vial": "",
-            "S-notes": "",
-            "S-moosic": "󰝚"
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
         }
     },
     "hyprland/submap": {
@@ -667,14 +635,6 @@
             "(.*)nvim": " $1"
         }
     },
-    "custom/cliphist": {
-        "format": "",
-        "on-click": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist",
-        "on-click-right": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist d",
-        "on-click-middle": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist w",
-        "tooltip": true,
-        "tooltip-format": "Clipboard History"
-    },
     "custom/appmenu": {
         "format": "",
         "on-click": "exec nwg-drawer -c 7 -is 70 -spacing 23",
@@ -703,15 +663,23 @@
         "on-click": "wlogout",
         "tooltip": false
     },
+    "custom/cliphist": {
+        "format": " ",
+        "on-click": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist",
+        "on-click-right": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist d",
+        "on-click-middle": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist w",
+        "tooltip": true,
+        "tooltip-format": "Clipboard History"
+    },
     "custom/wallpaper": {
-        "format": "",
+        "format": " ",
         "on-click": "~/.config/.scripts/ut-wallpaper --select",
         "on-click-right": "~/.config/.scripts/ut-wallpaper --random",
         "tooltip": true,
         "tooltip-format": "Wallpaper Selector"
     },
     "custom/waybarthemes": {
-        "format": "󰁱",
+        "format": "󰁱 ",
         "on-click": "~/.config/.scripts/wb-switch",
         "tooltip": true,
         "tooltip-format": "Status Bar Selector"
@@ -722,31 +690,31 @@
         "tooltip": false
     },
     "custom/keybindings": {
-        "format": "",
+        "format": " ",
         "on-click": "~/.config/.scripts/hypr-keybinds",
         "tooltip": true,
         "tooltip-format": "Keybindings and Exec"
     },
     "custom/filemanager": {
-        "format": "",
+        "format": " ",
         "on-click": "dolphin",
         "tooltip": true,
         "tooltip-format": "File Manager"
     },
     "custom/browser": {
-        "format": "",
+        "format": " ",
         "on-click": "zen-browser",
         "tooltip": true,
         "tooltip-format": "Internet Browser"
     },
     "custom/chatgpt": {
-        "format": "󱜹",
+        "format": "󱜹 ",
         "on-click": "brave --app=https://chat.openai.com",
         "tooltip": true,
         "tooltip-format": "AI Web App"
     },
     "custom/calculator": {
-        "format": "",
+        "format": " ",
         "on-click": "galculator",
         "tooltip": true,
         "tooltip-format": "Calculator"
@@ -766,9 +734,6 @@
     "custom/session": {
         "format": "{text}",
         "exec": "echo $(ut-session) | tr '[:lower:]' '[:upper:]'"
-        // "exec": "echo $DESKTOP_SESSION | tr '[:lower:]' '[:upper:]'"
-        // "exec": "echo $XDG_SESSION_DESKTOP| tr '[:lower:]' '[:upper:]'",
-        // "interval": 1
     },
     "custom/musicprogress": {
         "format": "{text}",
@@ -780,15 +745,12 @@
         "format": "{} {icon}",
         "return-type": "json",
         "format-icons": {
-            // "has-updates": "󱍷",
             "has-updates": "",
             "updated": "󰂪",
             "interval": 7200
         },
-        // "escape": true,
         "exec-if": "which waybar-module-pacman-updates",
         "exec": "waybar-module-pacman-updates",
-        // "restart-interval": 60,
         // "on-click": "kitty --class floating -e garuda-update"
         "on-click": "kitty --class floating -e ~/.config/.scripts/start-settings.sh"
     },
@@ -861,10 +823,7 @@
         "on-scroll-down": "$HOME/.config/.scripts/media-vol --dec",
         "on-click": "$HOME/.config/.scripts/media-ctrl --prv",
         "on-click-middle": "pavucontrol",
-        // "on-click-middle": "$HOME/.config/.scripts/media-ctrl --pause",
         "on-click-right": "$HOME/.config/.scripts/media-ctrl --nxt"
-        // "on-click-foward": "pavucontrol-qt",
-        // "on-click-backward": "pavucontrol-qt"
     },
     "pulseaudio#microphone": {
         "format": "{format_source}",
@@ -943,7 +902,6 @@
         "format": "{player_icon}  <i>\"{title}\"</i> {artist} {album}",
         "format-paused": "{status_icon}  <i>\"{title}\"</i> {artist} {album}",
         "max-length": 100,
-        // "interval": 5,
         "on-scroll-up": "$HOME/.config/.scripts/media-vol --inc",
         "on-scroll-down": "$HOME/.config/.scripts/media-vol --dec",
         "on-click": "$HOME/.config/.scripts/media-ctrl --prv",
@@ -976,8 +934,6 @@
         "tooltip": true,
         "tooltip-format": "{status_icon} {dynamic}",
         "scroll-step": 5,
-        // "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
-        // "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%",
         "on-scroll-up": "$HOME/.config/.scripts/media-vol --inc",
         "on-scroll-down": "$HOME/.config/.scripts/media-vol --dec",
         "on-click": "$HOME/.config/.scripts/media-ctrl --prv",
@@ -1004,6 +960,7 @@
     "tray": {
         "icon-size": 11,
         "show-passive-items": true,
+        "expand": true,
         "spacing": 6
     },
     "wlr/taskbar": {
@@ -1011,12 +968,17 @@
         "bar-css-states": false,
         // "format": "{icon}{short_state}",
         "format": "{icon}",
-        // "icon-size": 11,
         "markup": true,
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-middle": "close",
         "ignore-list": [
+            "Sterm",
+            "Smonitor",
+            "Sbluet",
+            "Sfiles",
+            "Smoosic",
+            "Saudio",
             "Alacritty",
             "foot"
         ],
@@ -1024,6 +986,7 @@
             "firefoxdeveloperedition": "firefox-developer-edition"
         },
         "rewrite": {
+            "Sterm": "📺 $1",
             "Firefox Web Browser": "Firefox",
             "Foot Server": "Terminal",
             "Zen Browser": "Zen"
@@ -1038,22 +1001,10 @@
         "width": 12,
         "icon": true
     },
-    // "disk": {
-    //   "interval": 16,
-    //   "format": " {percentage_used}%",
-    //   "tooltip": "{}",
-    //   "tooltip-format": "Free {free}",
-    //   "on-click": "qdirstat & aplay ~/.config/sounds/interact.wav",
-    //   "states": {
-    //     "warning": 85,
-    //     "critical": 95
-    //   }
-    // },
     "disk": {
         "interval": 30,
         "format": " D {percentage_used}% ",
         "path": "/",
-        // "on-click": "wezterm start -e btop"
         "on-click": "kitty -e btop"
     },
     "custom/disk_home": {
@@ -1084,7 +1035,6 @@
         "tooltip-format-ethernet": "󰈀 {ifname}\nIP: {ipaddr}\n up: {bandwidthUpBits} down: {bandwidthDownBits}",
         "tooltip-format-disconnected": "⚠ Disconnected",
         "max-length": 50,
-        // "on-click-right": "$kitty -e nmtui-connect"
         "on-click-right": "networkmanager_dmenu"
     },
     "custom/network_traffic": {
@@ -1139,8 +1089,8 @@
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated": "",
-            "deactivated": ""
+            "activated": " ",
+            "deactivated": " "
         },
         "on-click-right": "swaylock -f"
     },
@@ -1171,7 +1121,6 @@
             "locked": "",
             "unlocked": ""
         }
-        // "icon-size": 11
     },
     "bluetooth": {
         "format": "  {status}",
@@ -1297,7 +1246,6 @@
         "scroll-step": 1
     },
     "custom/weather": {
-        // "format": "Local {}°",
         "format": "{}°",
         "tooltip": true,
         "interval": 3600,
@@ -1331,7 +1279,6 @@
         "format-alt": "{:%H:%M}",
         "format": "{:%a, %b %d, %Y - %R}",
         "tooltip-format": "{:%a, %b %d, %Y - %R  %Z}\n<tt><small>{calendar}</small></tt>",
-        // "tooltip-format": "{:%H:%M}",
         "calendar": {
             "mode": "year",
             "mode-mon-col": 3,
@@ -1415,10 +1362,6 @@
         "tooltip": false
     },
     "custom/trayicon": {
-        // "format": " ",
-        // "format": "Zäni",
-        // "format": "󰣇 ",
-        // "format": " ",
         "format": "ᗧ ",
         "tooltip": false,
         "on-click": " bash ~/.config/scripts/pacman.sh",
@@ -1644,7 +1587,6 @@
             "transition-duration": "500",
             "transition-left-to-right": "true",
             "children-class": "drawer-child"
-            //"click-to-reveal": "false"
         },
         "modules": [
             "battery",
@@ -1779,6 +1721,12 @@
             "clock"
             // "custom/weatherD",
             // "clock#2"
+        ]
+    },
+    "group/exit": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/exit"
         ]
     },
     "group/audios": {
