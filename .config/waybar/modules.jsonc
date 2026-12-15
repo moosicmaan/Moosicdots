@@ -1644,8 +1644,9 @@
             "idle_inhibitor",
             "custom/separator",
             "battery",
-            "custom/separator",
-            "user"
+            // "custom/separator",
+            // "user",
+            "custom/right"
         ]
     },
     "group/tech#leg": {

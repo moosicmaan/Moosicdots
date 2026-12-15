@@ -99,7 +99,7 @@ build_menu() {
         done < <(jq -r '.[] | select(.idle == true) | .session' <<<"$json_in")
     fi
 
-    # Add options to close all user sessions or all sessions total
+    # Add options to close all user sessions or all users
     if ! json_in=$(
         jq '. as $sessions 
         | ([$sessions[].user] 
@@ -153,6 +153,7 @@ perform_action() {
     # Perform the action indicated by the selected cmd
     case "$t_cmd" in
     "term_all")
+        # Log off everything
         users=$(loginctl list-users --no-legend) || {
             echo "Unable to retrieve logged-in users" >&2
             exit 2
@@ -174,6 +175,7 @@ perform_action() {
         fi
         ;;
     "term_user")
+        # Log off the selected user
         if ! loginctl terminate-user "$t_user"; then
             echo "Problem logging out user $t_user" >&2
             exit 3

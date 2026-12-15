@@ -153,20 +153,6 @@ hl.window_rule({
 })
 
 ---- LAYERS RULES ----
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
--- hl.layer_rule({
--- 	name = "awww rules",
--- 	match = {
--- 		namespace = "awww-daemon",
--- 	},
--- 	ignore_alpha = 0.0,
--- })
 hl.layer_rule({
 	name = "rofi rules",
 	match = {

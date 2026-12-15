@@ -7,7 +7,7 @@
  */
 
 /* -----------------------------------------------------
- * General 
+ * GENERAL 
  * -----------------------------------------------------
   font-family: Roboto Condensed;
   font-family: MonaspiceRn Nerd Font Propo;
@@ -24,7 +24,6 @@
 * {
     font-family: MartianMono Nerd Font Mono;
     font-size: 8pt;
-    color: @textcolor1;
     opacity: 1;
     text-shadow: 1px 1px 0px @color13;
     border: none;
@@ -34,7 +33,7 @@
 }
 
 /* -----------------------------------------------------
- * Waybar Main Window
+ * WAYBAR MAIN WINDOW
  * -----------------------------------------------------
  */
 #window {
@@ -62,7 +61,7 @@ window#waybar.empty #window {
 }
 
 /* -----------------------------------------------------
- * Workspaces and Tags
+ * WORKSPACES AND TAGS
  * -----------------------------------------------------
  */
 #tags,
@@ -72,50 +71,37 @@ window#waybar.empty #window {
     padding: 0px 0px 0px 0px;
     opacity: 0.9;
     border: 1px solid @bordercolor;
-    border-bottom: 1px solid @bordercolorb;
-    border-right: 2px solid @bordercolorb;
     background-color: @workspacesbackground1;
-    color: @textcolor1;
 }
 
 #workspeces button.special,
 #workspaces button {
-    color: @textcolor1;
     background-color: @workspacesbackground2;
-    transition: all 0.3s ease-in-out;
     opacity: 0.8;
     margin: 0px 2px;
+    transition: all 0.4s ease-in-out;
 }
 
 #tags button.special,
 #tags button {
-    color: @textcolor1;
     background-color: @workspacesbackground1;
-    transition: all 0.3s ease-in-out;
     opacity: 0.8;
     margin: 0px 2px;
+    transition: all 0.4s ease-in-out;
 }
 
 #tags button.empty,
 #workspaces button.empty {
-    color: @textcolor1;
-    transition: all 0.3s ease-in-out;
-    opacity: 0.4;
+    opacity: 0.3;
 }
 
 #tags button.occupied,
 #workspaces button.visible {
-    color: @color5;
-    transition: all 0.3s ease-in-out;
-    opacity: 0.4;
+    color: #ffffff;
 }
 
-#tags button.focused,
 #workspaces button.active {
-    color: @textcolor1;
-    border-bottom: 1px solid #000000;
-    transition: all 0.3s ease-in-out;
-    opacity: 1;
+    color: #ffffff;
 }
 
 #tags button.focused {
@@ -126,7 +112,7 @@ window#waybar.empty #window {
 #workspaces button:hover {
     color: @tooltiptext;
     background-color: @tooltipbackground;
-    opacity: 1;
+    opacity: 0.8;
 }
 
 #sway-scratchpads,
@@ -141,7 +127,7 @@ window#waybar.empty #window {
 }
 
 /* -----------------------------------------------------
- * Tooltips
+ * TOOLTIPS
  * -----------------------------------------------------
  */
 tooltip {
@@ -194,6 +180,7 @@ tooltip label {
 
 #custom-appmenu {
     color: @iconcolor;
+    font-size: 10pt;
     margin: 0px 5px 0px 5px;
 }
 
@@ -256,7 +243,8 @@ tooltip label {
  * -----------------------------------------------------
  */
 #audios {
-    color: @textcolor3;
+    /* color: @textcolor3; */
+    color: @textcolor1;
 }
 
 #audios :hover #custom-musicprogress,
@@ -288,12 +276,16 @@ tooltip label {
 }
 
 /* -----------------------------------------------------
- * Hardware Group
+ * HARDWARE GROUP
  * -----------------------------------------------------
  */
 #hardware {
     padding: 0px 4px 0px 6px;
     color: @textcolor2;
+}
+
+#custom-right {
+    margin: 0px 5px 0px 4px;
 }
 
 #custom-separator {
@@ -334,10 +326,6 @@ tooltip label {
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     animation-direction: alternate;
-}
-
-#user {
-    margin: 0px 99px 0px 0px;
 }
 
 #idle_inhibitor {
@@ -389,12 +377,13 @@ tooltip label {
  */
 #exit #custom-exit {
     color: @iconcolor;
+    font-size: 10pt;
     background-color: @workspacesbackground1;
     border: 1px solid @bordercolor;
     border-bottom: 1px solid @bordercolorb;
     border-right: 2px solid @bordercolorb;
-    padding: 0px 11px 0px 11px;
-    margin: 0px 0px 0px 4px;
+    padding: 0px 9px 0px 9px;
+    margin: 0px 0px 0px 0px;
 }
 
 #exit :hover #custom-exit{
