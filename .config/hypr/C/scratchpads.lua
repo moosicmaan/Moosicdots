@@ -1,7 +1,10 @@
-----LOAD MODS ----
+--  -------------------------------------------------
+---- SCRATCHPANS ----
+--  -------------------------------------------------
+
+---- LOAD MODS ----
 local vars = require("C.vars")
 local MOD = vars.MOD
-local MEH = vars.MEH
 
 ---- SCRATCH RULES ----
 local workspace_programs = {

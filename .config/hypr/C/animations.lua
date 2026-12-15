@@ -1,4 +1,6 @@
+--  -------------------------------------------------
 ---- ANIMATIONS ----
+--  -------------------------------------------------
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
 
 -- Curves
@@ -38,6 +40,7 @@ hl.curve("stall", {
 	type = "bezier",
 	points = { { 1, -0.1 }, { 0.7, 0.85 } },
 })
+
 -- Configs
 -- windows
 hl.animation({

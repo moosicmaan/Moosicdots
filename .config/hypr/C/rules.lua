@@ -1,16 +1,6 @@
----- WORKSPACES RULES ----
--- "Smart gaps" / "No gaps when only"
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
-hl.workspace_rule({ workspace = "2", monitor = "eDP-1", default = false, layout = "scrolling" })
-hl.workspace_rule({ workspace = "3", monitor = "eDP-1", default = false, layout = "scrolling" })
-hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-1", default = false })
-hl.workspace_rule({ workspace = "5", monitor = "HDMI-A-1", default = false })
-hl.workspace_rule({ workspace = "6", monitor = "HDMI-A-1", default = true })
-hl.workspace_rule({ workspace = "7", monitor = "HDMI-A-1", default = false })
-hl.workspace_rule({ workspace = "8", monitor = "HDMI-A-1", default = false })
-hl.workspace_rule({ workspace = "9", monitor = "HDMI-A-1", default = false })
+--  -------------------------------------------------
+---- RULES ----
+--  -------------------------------------------------
 
 ---- WINDOWS RULES ----
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
@@ -120,8 +110,8 @@ hl.window_rule({
 	fullscreen = true,
 	-- border_size = 0,
 })
+-- Ignore maximize requests from all apps. You'll probably like this.
 local suppressMaximizeRule = hl.window_rule({
-	-- Ignore maximize requests from all apps. You'll probably like this.
 	name = "suppress-maximize-events",
 	match = { class = ".*" },
 	suppress_event = "maximize",
@@ -138,8 +128,8 @@ hl.window_rule({
 	size = { 800, 700 },
 })
 suppressMaximizeRule:set_enabled(true)
+-- Fix some dragging issues with XWayland
 hl.window_rule({
-	-- Fix some dragging issues with XWayland
 	name = "fix-xwayland-drags",
 	match = {
 		class = "^$",
@@ -151,6 +141,21 @@ hl.window_rule({
 	},
 	no_focus = true,
 })
+
+---- WORKSPACES RULES ----
+-- "Smart gaps" / "No gaps when only"
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
+-- Regular workspace rules
+hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
+hl.workspace_rule({ workspace = "2", monitor = "eDP-1", default = false, layout = "scrolling" })
+hl.workspace_rule({ workspace = "3", monitor = "eDP-1", default = false, layout = "scrolling" })
+hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-1", default = false })
+hl.workspace_rule({ workspace = "5", monitor = "HDMI-A-1", default = false })
+hl.workspace_rule({ workspace = "6", monitor = "HDMI-A-1", default = true })
+hl.workspace_rule({ workspace = "7", monitor = "HDMI-A-1", default = false })
+hl.workspace_rule({ workspace = "8", monitor = "HDMI-A-1", default = false })
+hl.workspace_rule({ workspace = "9", monitor = "HDMI-A-1", default = false })
 
 ---- LAYERS RULES ----
 hl.layer_rule({
