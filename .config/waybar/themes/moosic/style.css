@@ -1,7 +1,7 @@
 /* =====================================================
 // -----------------------------------------------------
 // MOOSIC WAYBAR STYLE
-// Ref:https://man.archlinux.org/man/extra/waybar/waybar.5.en
+// Ref: https://man.archlinux.org/man/extra/waybar/waybar.5.en
 // -----------------------------------------------------
 // =====================================================
  */
@@ -9,7 +9,6 @@
 /* -----------------------------------------------------
  * General 
  * -----------------------------------------------------
-  font-family: "Fira Sans Semibold", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
   font-family: Roboto Condensed;
   font-family: MonaspiceRn Nerd Font Propo;
   font-family: DejaVuSansM Nerd Font Propo;
@@ -21,17 +20,14 @@
   font-family: OpenDyslexicM Nerd Font Propo;
   font-family: Hack Nerd Font Propo Bold;
   font-family: SpaceMono Nerd Font Propo;
-background-color: @backgroundlight;
-background-color: #ffffff;
  */
 * {
-  font-family: Roboto Condensed;
-    font-size: 12px;
+    font-family: MartianMono Nerd Font Mono;
+    font-size: 8pt;
     color: @textcolor1;
-    /* text-shadow: 1px 1px 1px rgba(254, 0, 0, 0.9); */
-    text-shadow: 1px 0px @color13;
+    opacity: 1;
+    text-shadow: 1px 1px 0px @color13;
     border: none;
-    /*border-radius: 15px;*/
     border-radius: 3px;
     margin: 0px 0px 0px 0px;
     padding: 0px 0px 0px 0px;
@@ -71,15 +67,12 @@ window#waybar.empty #window {
  */
 #tags,
 #workspaces {
-    /* 
-  text-shadow: 2px 2px 5px rgba(100, 100, 100, 0);
-  */
     font-weight: bold;
     font-style: normal;
     padding: 0px 0px 0px 0px;
     opacity: 0.9;
     border: 1px solid @bordercolor;
-    /* border-bottom: 2px solid @bordercolorb; */
+    border-bottom: 1px solid @bordercolorb;
     border-right: 2px solid @bordercolorb;
     background-color: @workspacesbackground1;
     color: @textcolor1;
@@ -120,7 +113,7 @@ window#waybar.empty #window {
 #tags button.focused,
 #workspaces button.active {
     color: @textcolor1;
-    /* border-bottom: 2px solid #000000; */
+    border-bottom: 1px solid #000000;
     transition: all 0.3s ease-in-out;
     opacity: 1;
 }
@@ -142,6 +135,11 @@ window#waybar.empty #window {
     padding: 0px 0px 0px 8px;
 }
 
+#submap,
+#custom-session {
+    margin: 0px 8px 0px 8px;
+}
+
 /* -----------------------------------------------------
  * Tooltips
  * -----------------------------------------------------
@@ -149,18 +147,26 @@ window#waybar.empty #window {
 tooltip {
     background-color: @tooltipbackground;
     opacity: 0.95;
-    font-size: 14px;
+    font-size: 10pt;
 }
 
 tooltip label {
-    font-size: 19px;
+    font-size: 14pt;
     color: @tooltiptext;
 }
 
 /* -----------------------------------------------------
- * Quicklinks
+ * APP MENU
  * -----------------------------------------------------
  */
+#appo {
+    border: 1px solid @bordercolor;
+    border-bottom: 1px solid @bordercolorb;
+    border-right: 2px solid @bordercolorb;
+    padding: 0px 4px 0px 4px;
+    background-color: @workspacesbackground1;
+}
+
 #custom-browser,
 #custom-keybindings,
 #custom-filemanager,
@@ -170,26 +176,10 @@ tooltip label {
 #custom-wallpaper,
 #custom-waybarthemes {
     font-weight: bold;
-    opacity: 0.8;
     color: @iconcolor;
     padding: 0px 8px 0px 8px;
-    margin: 0px 0px;
 }
 
-/* -----------------------------------------------------
- * APP MENU
- * -----------------------------------------------------
- */
-#appo {
-    border: 1px solid @bordercolor;
-    /* border-bottom: 2px solid @bordercolorb; */
-    border-right: 2px solid @bordercolorb;
-    padding: 0px 5px 0px 5px;
-    background-color: @workspacesbackground1;
-    opacity: 0.9;
-}
-
-/* #appo :hover #custom-appmenu, */
 #appo :hover #custom-chatgpt,
 #appo :hover #custom-browser,
 #appo :hover #custom-filemanager,
@@ -202,39 +192,17 @@ tooltip label {
     background-color: @tooltipbackground;
 }
 
-/* APP MENU */
 #custom-appmenu {
     color: @iconcolor;
-    /* color: @textcolor1; */
-    opacity: 0.8;
-    margin: 0px 3px 0px 3px;
+    margin: 0px 5px 0px 5px;
 }
 
-/* TASKBAR */
-#taskbar {
-    margin: 0px 4px;
+#custom-left {
+    margin: 0px 0px 0px 5px;
 }
 
-#taskbar button {
-    padding: 0px 0px 0px 3px;
-}
-
-#taskbar:hover {
-    background-color: transparent;
-}
-
-#taskbar button:hover {
-    color: @tooltiptext;
-    background-color: @tooltipbackground;
-}
-
-/* CHATGPT */
 #custom-chatgpt {
-    margin: 0px 0px 0px 0px;
-}
-
-#custom-session {
-    margin: 0px 8px 0px 8px;
+    margin: 0px 0px 0px 2px;
 }
 
 /* -----------------------------------------------------
@@ -248,13 +216,10 @@ tooltip label {
     padding: 0px 4px 0px 4px;
 }
 
-/* #mpris, */
-#submap,
 #currents {
-    opacity: 1;
     background-color: @backgrounddark;
     border: 1px solid @bordercolor;
-    /* border-bottom: 2px solid @bordercolorb; */
+    border-bottom: 1px solid @bordercolorb;
     border-right: 2px solid @bordercolorb;
 }
 
@@ -292,7 +257,6 @@ tooltip label {
  */
 #audios {
     color: @textcolor3;
-    opacity: 0.8;
 }
 
 #audios :hover #custom-musicprogress,
@@ -301,14 +265,16 @@ tooltip label {
     background-color: @tooltipbackground;
 }
 
-#cava {
-    font-size: 11px;
-    padding: 0px 0px 0px 0px;
+#pulseaudio,
+#custom-musicprogress,
+#mpris,
+#cava,
+#pulseaudio {
+    font-size: 8pt;
 }
 
 #pulseaudio {
     padding: 0px 6px 0px 6px;
-    /* background-color: @backgroundlight; */
 }
 
 #pulseaudio.muted {
@@ -316,57 +282,9 @@ tooltip label {
     color: @textcolor1;
 }
 
+#mpris,
 #custom-musicprogress {
-    font-size: 10px;
     padding: 0px 4px;
-}
-
-#wireplumber,
-#pulseaudio-slider {}
-
-#pulseaudio-slider slider {
-    min-height: 9px;
-    min-width: 9px;
-    opacity: 1;
-    background-image: none;
-    border: none;
-    box-shadow: none;
-    background-color: #ffffff;
-}
-
-#pulseaudio-slider trough {
-    min-height: 9px;
-    min-width: 80px;
-    border-radius: 5px;
-    background-color: #00ff00;
-}
-
-#pulseaudio-slider highlight {
-    min-width: 9px;
-    min-height: 9px;
-    border-radius: 5px;
-    background-color: #ff00ff;
-}
-
-/* -----------------------------------------------------
- * CUSTOM EXIT
- * -----------------------------------------------------
- */
-#exit #custom-exit {
-    /* color: @textcolor1; */
-    color: @iconcolor;
-    background-color: @workspacesbackground1;
-    opacity: 0.9;
-    border: 1px solid @bordercolor;
-    /* border-bottom: 1px solid @bordercolorb; */
-    border-right: 2px solid @bordercolorb;
-    padding: 0px 10px 0px 10px;
-    margin: 0px 0px 0px 4px;
-}
-
-#exit :hover #custom-exit{
-    color: @tooltiptext;
-    background-color: @tooltipbackground;
 }
 
 /* -----------------------------------------------------
@@ -378,7 +296,7 @@ tooltip label {
     color: @textcolor2;
 }
 
-            #custom-separator {
+#custom-separator {
     padding: 0px 4px;
 }
 
@@ -387,17 +305,14 @@ tooltip label {
 }
 
 #bluetooth.connected {
-    opacity: 0.8;
     color: green;
-    background: @backgroundlight;
+    /* background: @backgroundlight; */
 }
 
 #bluetooth.off {}
 
-/* BATTERY */
 #battery {
     padding: 0px 4px 0px 3px;
-    opacity: 0.8;
 }
 
 #battery.charging,
@@ -422,30 +337,21 @@ tooltip label {
 }
 
 #user {
-    /* font-size: 3px; */
     margin: 0px 99px 0px 0px;
-    /* padding: 0px 30px 0px 3px; */
-    /* font-weight: bold; */
-    /* opacity: 0.8; */
 }
 
-/* IDLE INHIBATOR */
 #idle_inhibitor {
-    padding: 0px 6px 0px 4px;
+    padding: 0px 4px 0px 4px;
     font-weight: bold;
-    opacity: 0.8;
 }
 
 #idle_inhibitor.activated {
     font-weight: bold;
-    opacity: 0.8;
     color: #dc2f2f;
 }
 
-/* CUSTOR UPDATES */
 #custom-updates {
     padding: 0px 9px 0px 2px;
-    opacity: 0.8;
 }
 
 #custom-updates.green {
@@ -463,7 +369,6 @@ tooltip label {
     color: #ffffff;
 }
 
-/* #hardware :hover { */
 #hardware :hover #custom-updates,
 #hardware #bluetooth:hover,
 #hardware #network:hover,
@@ -473,6 +378,26 @@ tooltip label {
 #hardware #idle_inhibitor:hover,
 #hardware #battery:hover,
 #hardware #user:hover {
+    color: @tooltiptext;
+    background-color: @tooltipbackground;
+    padding: 0px 6px 0px 6px;
+}
+
+/* -----------------------------------------------------
+ * CUSTOM EXIT
+ * -----------------------------------------------------
+ */
+#exit #custom-exit {
+    color: @iconcolor;
+    background-color: @workspacesbackground1;
+    border: 1px solid @bordercolor;
+    border-bottom: 1px solid @bordercolorb;
+    border-right: 2px solid @bordercolorb;
+    padding: 0px 11px 0px 11px;
+    margin: 0px 0px 0px 4px;
+}
+
+#exit :hover #custom-exit{
     color: @tooltiptext;
     background-color: @tooltipbackground;
 }

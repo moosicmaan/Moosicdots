@@ -1,6 +1,6 @@
-format = '$username$hostname$jobs$shell$os$directory$sudo$git_status$git_commit$git_state$git_metrics$fill$cmd_duration$all'
+format = '$username$hostname$jobs$shell$os$directory$sudo$git_status$git_commit$git_state$git_metrics$fill$status $cmd_duration$all'
 # format = '$username$hostname$jobs$directory$sudo$git_status$all'
-right_format = "$battery$status$time"
+right_format = "$battery$time"
 add_newline = false
 command_timeout = 2000
 scan_timeout = 60
@@ -209,9 +209,7 @@ format = '[$symbol$status_common_meaning$status_signal_name$status_maybe_int]($s
 map_symbol = true
 pipestatus = true
 pipestatus_separator = "󰟥"
-# pipestatus_separator = "|"
 pipestatus_format = '$pipestatus[$common_meaning$signal_name$maybe_int]($style)'
-# pipestatus_format = ' $pipestatus-'
 symbol = " [󱈸]($style)"
 success_symbol = "[](bold green)"
 not_executable_symbol = " []($style)"
@@ -228,7 +226,7 @@ style = "yellow"
 truncation_length = 9223372036854775807
 truncation_symbol = "…"
 only_attached = false
-always_show_remote = true
+always_show_remote = false
 ignore_branches = []
 disabled = false
 

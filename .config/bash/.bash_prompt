@@ -5,7 +5,7 @@ JOB_COLOR="\[\e[38;5;33m\]"
 PATH_COLOR="\[\e[38;5;33m\]"
 LINE_COLOR="\[\e[1;0m\]"
 CLEAR_COLOR="\[\e[1;0m\]"
-HL_COLOR="\[\e[1;53m\]"
+HL_COLOR="\[\e[1;54m\]"
 GIT='$(__git_ps1 "(%s)")'
 
 # Unicode

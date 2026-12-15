@@ -1,146 +1,4 @@
 {
-    "dwl/tags": {
-        "num-tags": 9,
-        "tag-labels": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9"
-            // "🌕",
-            // "🌖",
-            // "🌗",
-            // "🌘",
-            // "🌑",
-            // "🌒",
-            // "🌓",
-            // "🌔",
-            // "🌕"
-        ],
-        "format-icons": {
-            "magic": "󱡄 ",
-            "S-term": " ",
-            "S-monitor": " ",
-            "S-files": " ",
-            "S-audio": " ",
-            "S-bluet": "󰂯",
-            "S-kbd": " ",
-            "S-notes": " ",
-            "S-pass": "󰌋 ",
-            "S-moosic": "󰝚 "
-        },
-        "hide-vacant": true,
-        "disable-click": false,
-        "expand": false
-    },
-    "mango/workspaces": {
-        "format": "{icon}",
-        "format-icons": {
-            "1": "一",
-            "2": "二",
-            "active": "",
-            "default": "",
-            "urgent": "",
-            "empty": ""
-        },
-        "tag-filter": {
-            "DP-1": [
-                1,
-                2,
-                3,
-                4
-            ],
-            "DP-2": [
-                5,
-                6,
-                7,
-                8,
-                9
-            ]
-        },
-        "on-click": "activate",
-        "on-click-right": "toggle",
-        "overview-label": ""
-    },
-    "sway/workspaces": {
-        "on-click": "activate",
-        "active-only": false,
-        "all-outputs": true,
-        "show-special": true,
-        "format": "{name}",
-        "format-icons": {
-            "default": "",
-            "persistent": "",
-            "urgent": "",
-            "focused": "󰹑",
-            "magic": "󱡄 ",
-            "S-term": " ",
-            "S-monitor": " ",
-            "S-files": " ",
-            "S-audio": " ",
-            "S-bluet": "󰂯",
-            "S-kbd": " ",
-            "S-notes": " ",
-            "S-pass": "󰌋 ",
-            "S-moosic": "󰝚 "
-        },
-        "persistent-workspaces": {
-            "1": [
-                "eDP-1"
-            ],
-            "2": [
-                "eDP-1"
-            ],
-            "3": [
-                "eDP-1"
-            ],
-            "7": [
-                "HDMI-A-1"
-            ],
-            "8": [
-                "HDMI-A-1"
-            ],
-            "9": [
-                "HDMI-A-1"
-            ]
-        }
-    },
-    "niri/workspaces": {
-        "all-outputs": false,
-        "format": "{icon}",
-        "format-icons": {
-            "1": "1",
-            "2": "2",
-            "3": "3",
-            "4": "4",
-            "5": "5",
-            "6": "6",
-            "7": "7",
-            "8": "8",
-            "9": "9",
-            "default": "",
-            "empty": "",
-            "visible": "󰹑",
-            "urgent": "",
-            "magic": "󱡄 ",
-            "S-term": " ",
-            "S-monitor": " ",
-            "S-files": " ",
-            "S-audio": " ",
-            "S-bluet": "󰂯",
-            "S-kbd": " ",
-            "S-notes": " ",
-            "S-pass": "󰌋 ",
-            "S-moosic": "󰝚 "
-        },
-        "disable-click": false,
-        "disable-markup": false,
-        "current-only": false
-    },
     "hyprland/workspaces": {
         "persistent-workspaces": {
             "eDP-1": [
@@ -175,7 +33,6 @@
             "7": "7",
             "8": "8",
             "9": "9",
-            "10": "0",
             // active 	Will be shown when workspace is active 
             // default 	Will be shown when no string matches is found.
             // empty 	Will be shown on active empty workspaces 
@@ -190,16 +47,16 @@
             // "special": "",
             "urgent": "",
             "visible": "",
-            "magic": "󱡄 ",
-            "S-term": " ",
-            "S-monitor": " ",
-            "S-files": " ",
-            "S-audio": " ",
+            "magic": "󱡄",
+            "S-term": "",
+            "S-monitor": "",
+            "S-files": "",
+            "S-audio": "",
             "S-bluet": "󰂯",
-            "S-kbd": " ",
-            "S-notes": " ",
-            "S-pass": "󰌋 ",
-            "S-moosic": "󰝚 "
+            "S-kbd": "",
+            "S-notes": "",
+            "S-pass": "󰌋",
+            "S-moosic": "󰝚"
         }
     },
     "hyprland/workspaces#short": {
@@ -573,6 +430,148 @@
             "S-moosic": "󰝚 "
         }
     },
+    "dwl/tags": {
+        "num-tags": 9,
+        "tag-labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+            // "🌕",
+            // "🌖",
+            // "🌗",
+            // "🌘",
+            // "🌑",
+            // "🌒",
+            // "🌓",
+            // "🌔",
+            // "🌕"
+        ],
+        "format-icons": {
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
+        },
+        "hide-vacant": true,
+        "disable-click": false,
+        "expand": false
+    },
+    "mango/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "一",
+            "2": "二",
+            "active": "",
+            "default": "",
+            "urgent": "",
+            "empty": ""
+        },
+        "tag-filter": {
+            "DP-1": [
+                1,
+                2,
+                3,
+                4
+            ],
+            "DP-2": [
+                5,
+                6,
+                7,
+                8,
+                9
+            ]
+        },
+        "on-click": "activate",
+        "on-click-right": "toggle",
+        "overview-label": ""
+    },
+    "sway/workspaces": {
+        "on-click": "activate",
+        "active-only": false,
+        "all-outputs": true,
+        "show-special": true,
+        "format": "{name}",
+        "format-icons": {
+            "default": "",
+            "persistent": "",
+            "urgent": "",
+            "focused": "󰹑",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
+        },
+        "persistent-workspaces": {
+            "1": [
+                "eDP-1"
+            ],
+            "2": [
+                "eDP-1"
+            ],
+            "3": [
+                "eDP-1"
+            ],
+            "7": [
+                "HDMI-A-1"
+            ],
+            "8": [
+                "HDMI-A-1"
+            ],
+            "9": [
+                "HDMI-A-1"
+            ]
+        }
+    },
+    "niri/workspaces": {
+        "all-outputs": false,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "default": "",
+            "empty": "",
+            "visible": "󰹑",
+            "urgent": "",
+            "magic": "󱡄 ",
+            "S-term": " ",
+            "S-monitor": " ",
+            "S-files": " ",
+            "S-audio": " ",
+            "S-bluet": "󰂯",
+            "S-kbd": " ",
+            "S-notes": " ",
+            "S-pass": "󰌋 ",
+            "S-moosic": "󰝚 "
+        },
+        "disable-click": false,
+        "disable-markup": false,
+        "current-only": false
+    },
     "hyprland/submap": {
         "format": "🔺{}🔺",
         "max-length": 18,
@@ -605,27 +604,27 @@
         "all-outputs": true,
         "offscreen-css": true,
         "offscreen-css-text": "(inactive)",
-        "icon": true,
-        "icon-size": 11
+        "icon": true
+        // "icon-size": 11
     },
     "hyprland/window": {
+        "format": "{}",
         "rewrite": {
-            "(.*) - Mozilla Firefox": "🌎 $1",
-            "(.*)Zen Browser": "🌎 $1",
-            "(.*)bash": "> [$1]",
-            "(.*)vim": " $1",
-            "(.*)nvim": " $1"
+            // "(.*) - Mozilla Firefox": "🌎 $1",
+            // "(.*)Zen Browser": "🌎 $1",
+            // "(.*)bash": "> [$1]",
+            // "(.*)zsh": "> [$1]",
+            "(.*) nvim": " [$1]"
         },
         "separate-outputs": true,
         "max-length": 46,
         "icon": true,
-        "spacing": 5,
-        "icon-size": 11
+        // "spacing": 15,
+        "icon-size": 12
     },
     "dwl/window": {
         "format": "{}",
         "icon": true,
-        "icon-size": 11,
         "max-length": 50,
         "rewrite": {
             "(.*) - Mozilla Firefox": "🌎 $1",
@@ -634,6 +633,19 @@
             "(.*)vim": " $1",
             "(.*)nvim": " $1"
         }
+    },
+    "custom/updates": {
+        "format": "{} {icon}",
+        "return-type": "json",
+        "format-icons": {
+            "has-updates": "",
+            "updated": "󰂪",
+            "interval": 7200
+        },
+        "exec-if": "which waybar-module-pacman-updates",
+        "exec": "waybar-module-pacman-updates",
+        "on-click": "kitty --class floating -e garuda-update"
+        // "on-click": "kitty --class floating -e ~/.config/.scripts/start-settings.sh"
     },
     "custom/appmenu": {
         "format": "",
@@ -664,7 +676,7 @@
         "tooltip": false
     },
     "custom/cliphist": {
-        "format": " ",
+        "format": "",
         "on-click": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist",
         "on-click-right": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist d",
         "on-click-middle": "sleep 0.1 && ~/.config/.scripts/rofi-cliphist w",
@@ -672,14 +684,14 @@
         "tooltip-format": "Clipboard History"
     },
     "custom/wallpaper": {
-        "format": " ",
+        "format": "",
         "on-click": "~/.config/.scripts/ut-wallpaper --select",
         "on-click-right": "~/.config/.scripts/ut-wallpaper --random",
         "tooltip": true,
         "tooltip-format": "Wallpaper Selector"
     },
     "custom/waybarthemes": {
-        "format": "󰁱 ",
+        "format": "󰁱",
         "on-click": "~/.config/.scripts/wb-switch",
         "tooltip": true,
         "tooltip-format": "Status Bar Selector"
@@ -690,38 +702,37 @@
         "tooltip": false
     },
     "custom/keybindings": {
-        "format": " ",
+        "format": "",
         "on-click": "~/.config/.scripts/hypr-keybinds",
         "tooltip": true,
         "tooltip-format": "Keybindings and Exec"
     },
     "custom/filemanager": {
-        "format": " ",
+        "format": "",
         "on-click": "dolphin",
         "tooltip": true,
         "tooltip-format": "File Manager"
     },
     "custom/browser": {
-        "format": " ",
+        "format": "",
         "on-click": "zen-browser",
         "tooltip": true,
         "tooltip-format": "Internet Browser"
     },
     "custom/chatgpt": {
-        "format": "󱜹 ",
+        "format": "󱜹",
         "on-click": "brave --app=https://chat.openai.com",
         "tooltip": true,
         "tooltip-format": "AI Web App"
     },
     "custom/calculator": {
-        "format": " ",
+        "format": "",
         "on-click": "galculator",
         "tooltip": true,
         "tooltip-format": "Calculator"
     },
     "custom/appmenuicon": {
         "format": "",
-        "icon-size": 11,
         "on-click": "rofi -show drun -replace",
         "on-click-right": "~/.config/.scripts/hypr-keybinds",
         "tooltip": false
@@ -733,26 +744,19 @@
     },
     "custom/session": {
         "format": "{text}",
-        "exec": "echo $(ut-session) | tr '[:lower:]' '[:upper:]'"
+        // "exec": "echo $(ut-session) | tr '[:lower:]' '[:upper:]'"
+        "exec": "echo $(ut-session) | tr '[:upper:]' '[:lower:]'"
     },
     "custom/musicprogress": {
         "format": "{text}",
         "hide-empty-text": true,
         "exec": "echo $($HOME/.config/.scripts/music-progress)",
-        "interval": 5
-    },
-    "custom/updates": {
-        "format": "{} {icon}",
-        "return-type": "json",
-        "format-icons": {
-            "has-updates": "",
-            "updated": "󰂪",
-            "interval": 7200
-        },
-        "exec-if": "which waybar-module-pacman-updates",
-        "exec": "waybar-module-pacman-updates",
-        // "on-click": "kitty --class floating -e garuda-update"
-        "on-click": "kitty --class floating -e ~/.config/.scripts/start-settings.sh"
+        "interval": 5,
+        "on-scroll-up": "$HOME/.config/.scripts/media-vol --inc",
+        "on-scroll-down": "$HOME/.config/.scripts/media-vol --dec",
+        "on-click": "$HOME/.config/.scripts/media-ctrl --prv",
+        "on-click-middle": "pavucontrol",
+        "on-click-right": "$HOME/.config/.scripts/media-ctrl --nxt"
     },
     "cava": {
         "cava_config": "$XDG_CONFIG_HOME/cava/waybar_raw.conf",
@@ -958,7 +962,7 @@
         }
     },
     "tray": {
-        "icon-size": 11,
+        // "icon-size": 11,
         "show-passive-items": true,
         "expand": true,
         "spacing": 6
@@ -1089,8 +1093,8 @@
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated": " ",
-            "deactivated": " "
+            "activated": "",
+            "deactivated": ""
         },
         "on-click-right": "swaylock -f"
     },
@@ -1616,23 +1620,6 @@
             "pulseaudio#microphone"
         ]
     },
-    "group/appo#leg": {
-        "orientation": "inherit",
-        "drawer": {
-            "transition-duration": 300,
-            "children-class": "not-memory",
-            "transition-left-to-right": true
-        },
-        "modules": [
-            "custom/launcher",
-            "custom/chatgpt",
-            "custom/browser",
-            "custom/filemanager",
-            "custom/lefty",
-            "wlr/taskbar",
-            "custom/righty"
-        ]
-    },
     "group/hardware": {
         "orientation": "inherit",
         "drawer": {
@@ -1695,8 +1682,8 @@
         "modules": [
             "custom/appmenu",
             "custom/left",
-            "wlr/taskbar",
-            "custom/right",
+            // "wlr/taskbar",
+            // "custom/right",
             "custom/chatgpt",
             "custom/browser",
             "custom/filemanager",
@@ -1705,6 +1692,23 @@
             "custom/wallpaper",
             "custom/cliphist",
             "custom/keybindings"
+        ]
+    },
+    "group/appo#leg": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-memory",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/launcher",
+            "custom/chatgpt",
+            "custom/browser",
+            "custom/filemanager",
+            "custom/lefty",
+            "wlr/taskbar",
+            "custom/righty"
         ]
     },
     "group/settings": {

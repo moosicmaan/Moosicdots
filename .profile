@@ -1,7 +1,10 @@
-# Cleanup from prior sessions
-#
-#
+# SET PATH
+export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.config/.scripts:$PATH"
+
+# MISC
+export GOMODCACHE='/home/moosicmaan/.go/pkg/mod'
+export GOPATH='/home/moosicmaan/.go'
 export JBSTARTSCRIPT=".profile"
 
 # export TERM=xterm-256color
@@ -102,7 +105,3 @@ export FZF_TMUX_OPTS="-m \
 --prompt='FIND ▶ ' \
 --pointer='→' \
 --marker='✓'"
-
-# MISC
-export GOMODCACHE='/home/moosicmaan/.go/pkg/mod'
-export GOPATH='/home/moosicmaan/.go'

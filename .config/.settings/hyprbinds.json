@@ -188,46 +188,6 @@
     "non_consuming": false,
     "auto_consuming": false,
     "has_description": true,
-    "modmask": "M-S",
-    "submap": "",
-    "submap_universal": "false",
-    "key": "m",
-    "keycode": 0,
-    "catch_all": false,
-    "description": "Open video player",
-    "allow_input_capture": false,
-    "dispatcher": "HL.Dispatcher(exec_cmd)",
-    "arg": "34"
-  },
-  {
-    "locked": false,
-    "mouse": false,
-    "release": false,
-    "repeat": false,
-    "longPress": false,
-    "non_consuming": false,
-    "auto_consuming": false,
-    "has_description": true,
-    "modmask": "C-A",
-    "submap": "",
-    "submap_universal": "false",
-    "key": "m",
-    "keycode": 0,
-    "catch_all": false,
-    "description": "Rofi Jams - play Music",
-    "allow_input_capture": false,
-    "dispatcher": "HL.Dispatcher(exec_cmd)",
-    "arg": "37"
-  },
-  {
-    "locked": false,
-    "mouse": false,
-    "release": false,
-    "repeat": false,
-    "longPress": false,
-    "non_consuming": false,
-    "auto_consuming": false,
-    "has_description": true,
     "modmask": "M",
     "submap": "",
     "submap_universal": "false",
@@ -237,7 +197,7 @@
     "description": "Take a screenshot",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(exec_cmd)",
-    "arg": "40"
+    "arg": "34"
   },
   {
     "locked": false,
@@ -257,7 +217,7 @@
     "description": "Take a screenshot",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(exec_cmd)",
-    "arg": "43"
+    "arg": "37"
   },
   {
     "locked": false,
@@ -275,6 +235,46 @@
     "keycode": 0,
     "catch_all": false,
     "description": "Get AI help",
+    "allow_input_capture": false,
+    "dispatcher": "HL.Dispatcher(exec_cmd)",
+    "arg": "40"
+  },
+  {
+    "locked": false,
+    "mouse": false,
+    "release": false,
+    "repeat": false,
+    "longPress": false,
+    "non_consuming": false,
+    "auto_consuming": false,
+    "has_description": true,
+    "modmask": "C-A",
+    "submap": "",
+    "submap_universal": "false",
+    "key": "m",
+    "keycode": 0,
+    "catch_all": false,
+    "description": "Rofi Jams - play Music",
+    "allow_input_capture": false,
+    "dispatcher": "HL.Dispatcher(exec_cmd)",
+    "arg": "43"
+  },
+  {
+    "locked": false,
+    "mouse": false,
+    "release": false,
+    "repeat": false,
+    "longPress": false,
+    "non_consuming": false,
+    "auto_consuming": false,
+    "has_description": true,
+    "modmask": "M-S",
+    "submap": "",
+    "submap_universal": "false",
+    "key": "m",
+    "keycode": 0,
+    "catch_all": false,
+    "description": "Open video player",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(exec_cmd)",
     "arg": "46"
@@ -988,7 +988,7 @@
     "non_consuming": false,
     "auto_consuming": false,
     "has_description": true,
-    "modmask": "M-C",
+    "modmask": "M-S",
     "submap": "",
     "submap_universal": "false",
     "key": "r",
@@ -1008,13 +1008,13 @@
     "non_consuming": false,
     "auto_consuming": false,
     "has_description": true,
-    "modmask": "M-S",
+    "modmask": "M-C",
     "submap": "",
     "submap_universal": "false",
     "key": "r",
     "keycode": 0,
     "catch_all": false,
-    "description": "Reload config",
+    "description": "Reload config and wallpaper/waybar",
     "allow_input_capture": false,
     "dispatcher": "HL.Dispatcher(exec_cmd)",
     "arg": "157"
@@ -2716,7 +2716,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x56018712c8e0",
+    "dispatcher": "function: 0x559448f78300",
     "arg": "410"
   },
   {
@@ -2736,7 +2736,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x5601865dfe10",
+    "dispatcher": "function: 0x559448f4d150",
     "arg": "411"
   },
   {
@@ -2756,7 +2756,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x560186f85e30",
+    "dispatcher": "function: 0x55944a10a1b0",
     "arg": "412"
   },
   {
@@ -2776,7 +2776,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x56018703b1a0",
+    "dispatcher": "function: 0x559449fc3440",
     "arg": "413"
   },
   {

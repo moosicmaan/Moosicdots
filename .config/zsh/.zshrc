@@ -1,13 +1,12 @@
+# =====================================================
 # -----------------------------------------------------
-# PATH
+# ZSH SHELL CONFIGURATION
+#    Jason Bradberry (2026)
 # -----------------------------------------------------
-# Set $PATH if ~/.local/bin exist
-if [[ -d "$HOME/.local/bin" ]]; then
-    path=("$HOME/.local/bin" $path)
-fi
+# =====================================================
 
 # -----------------------------------------------------
-## Keys
+# KEYS
 # -----------------------------------------------------
 # Use vim key bindings
 bindkey -v
@@ -80,22 +79,22 @@ setopt histreduceblanks
 # -----------------------------------------------------
 # Completion
 # -----------------------------------------------------
+autoload -Uz compinit
+compinit
 zstyle :compinstall filename '~/.config/zsh/.zshrc'
 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' rehash true
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-zstyle ':completion:*' completer _expand _complete _ignored _approximate
+zstyle ':completion:*' completer _expand _complete _ignored _approximate _files
 zstyle ':completion:*' menu select
 zstyle ':completion:*' select-prompt '%SScrolling active: current selection at %p%s'
 zstyle ':completion:*:descriptions' format '%U%F{cyan}%d%f%u'
 
+# Speed up completions
 zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.cache/zcache
-
-autoload -Uz compinit
-compinit
 
 # automatically load bash completion functions
 autoload -U +X bashcompinit && bashcompinit
@@ -217,6 +216,7 @@ alias folderssort='find . -maxdepth 1 -type d -print0 | \
 alias tree='tree -CAhF --dirsfirst'
 alias treed='tree -CAFd'
 alias mountedinfo='df -hT'
+alias paths='echo "$PATH" | tr : "\n" | sort'
 
 # Show all logs in /var/log
 alias logs="sudo find /var/log -type f -exec file {} \; | \
@@ -256,7 +256,7 @@ alias cleanup='sudo pacman -Rns $(pacman -Qtdq)'
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl | less"
 
 # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-# JDB --->
+# JDB ---> User Configs
 # -----------------------------------------------------
 
 # -----------------------------------------------------
@@ -304,26 +304,26 @@ extract() {
 }
 
 # Changing the font if in TTY session
-# my_font=ter-u22b.psf.gz
-# my_font=LatGrkCyr-12x22.psfu.gz
-# font_directory=/usr/share/kbd/consolefonts
 if [[ -t 0 && "$(tty)" == /dev/tty* ]]; then
-    setfont "HackNerdFontMonoBold16"
-    # setfont $font_directory/$my_font
-    # echo " > Font set to: $font_directory/$my_font"
+    # my_font=ter-u22b.psf.gz
+    # my_font=LatGrkCyr-12x22.psfu.gz
+    my_font=LatGrkCyr-12x22.psfu.gz
+    # my_font="gr737b-9x16-medieval.psfu.gz"
+    font_directory="/usr/share/kbd/consolefonts"
+    # setfont "HackNerdFontMonoBold16"
+    setfont $font_directory/$my_font
     clear
     fastfetch
 fi
+
 # -----------------------------------------------------
 # Aliases
 # -----------------------------------------------------
 # IP address lookup
 alias whatsmyip="~/.config/.scripts/ut-whatsmyip"
-# The new way to start hyprland in a tty,,,,I think...
 alias hypr="start-hyprland"
 # alias vim="nvim"
 alias vi="vim"
-# alias ec="emacsclient -c -a 'emacs' &"
 config() {
     builtin cd /mnt/data/moosicmaan/CONFIG/ && nvim
 }
@@ -351,12 +351,11 @@ alias gccw="gcc -Wall -Wextra -Wpedantic -Werror -o "
 # Zoxide, a better cd
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
-    # alias cd='__zoxide_z;pwd;ls'
-    # alias cdi='__zoxide_zi;pwd;ls'
     alias cd='__zoxide_z'
     alias cdi='__zoxide_zi'
 fi
 
+# yazi file browser
 if command -v yazi >/dev/null 2>&1; then
     yy() {
         local tmp cwd
@@ -369,9 +368,9 @@ if command -v yazi >/dev/null 2>&1; then
     zle -N yy
 fi
 
+# fzf fuzzy finder
 if command -v fzf >/dev/null 2>&1; then
     # Set up fzf key bindings and fuzzy completion
-    # # Enable fzf key bindings and auto-completion
     eval "$(fzf --zsh)"
     alias ff='fzf-tmux -w 75% -h 75% --reverse --scroll-off=3 --border=rounded \
           --border-label="╢ FZF Select ╟" --height=75% --margin=10%,5% \
@@ -388,7 +387,7 @@ if command -v fzf >/dev/null 2>&1; then
     zle -N nf
 fi
 
-# Load Mcfly
+# Load Mcfly history database
 export MCFLY_FUZZY=true
 export MCFLY_RESULTS=20
 export MCFLY_INTERFACE_VIEW=BOTTOM
@@ -396,9 +395,8 @@ export MCFLY_RESULTS_SORT=LAST_RUN
 eval "$(mcfly init zsh)"
 
 # make mcfly use the fzf ui
-eval "$(mcfly-fzf init zsh)"
+# eval "$(mcfly-fzf init zsh)"
 
-## Run neofetch
 # fastfetch
 # -----------------------------------------------------
 # <--- JDB
