@@ -57,9 +57,10 @@ M.walpic = "pkill rofi || " .. M.my_scripts .. "/ut-colortheme"
 
 -- ENVIRONMENT ACTIONS
 M.bartog = "pkill waybar || " .. M.my_scripts .. "/wb-launch &"
-M.wallr = M.my_scripts .. "/ut-wallpaper --random"
 M.barsel = M.my_scripts .. "/wb-switch"
+M.wallr = M.my_scripts .. "/ut-wallpaper --random"
 M.walls = M.my_scripts .. "/ut-wallpaper --select"
+M.wallb = M.my_scripts .. "/ut-wallpaper --back"
 M.keytog = M.my_scripts .. "/ut-tog-usb-keys"
 M.kmndext = M.my_scripts .. "/ut-kbd-350"
 M.kmndlap = M.my_scripts .. "/ut-kbd-lap"

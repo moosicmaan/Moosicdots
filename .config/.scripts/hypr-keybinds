@@ -173,10 +173,7 @@ if ((selected_index >= ${#labels[@]})); then
     exit 1
 fi
 
-# -----------------------------------------------------
 # Retrieve selected binding
-# -----------------------------------------------------
-
 kind="${bind_types[$selected_index]}"
 dispatcher="${dispatchers[$selected_index]}"
 arg="${arguments[$selected_index]}"
@@ -191,11 +188,9 @@ echo "Argument: $arg"
 # -----------------------------------------------------
 
 case "$kind" in
-
 lua)
     # Execute the Lua callback registered inside
     # the running Hyprland compositor.
-
     echo "Executing Lua callback: $arg"
 
     hyprctl eval "debug.getregistry()[$arg]()"
@@ -203,7 +198,6 @@ lua)
 
 dispatch)
     # Execute a conventional Hyprland dispatcher.
-
     echo "Executing dispatcher: $dispatcher"
 
     if [[ "$arg" == "-" ]]; then

@@ -604,8 +604,8 @@
         "all-outputs": true,
         "offscreen-css": true,
         "offscreen-css-text": "(inactive)",
-        "icon": true
-        // "icon-size": 11
+        "icon": true,
+        "icon-size": 11
     },
     "hyprland/window": {
         "format": "{}",
@@ -620,7 +620,7 @@
         "max-length": 46,
         "icon": true,
         // "spacing": 15,
-        "icon-size": 12
+        "icon-size": 11
     },
     "dwl/window": {
         "format": "{}",
@@ -790,12 +790,12 @@
         "smooth-scrolling-threshold": 1
     },
     "pulseaudio": {
-        "format": "{icon} {volume}% {format_source}",
-        "format-bluetooth": "{icon}  {volume}% {format_source}",
-        "format-bluetooth-muted": "󰂲H {icon}  {format_source}",
-        "format-muted": "  {format_source}",
+        "format": "{icon}   {volume}% {format_source}",
+        "format-bluetooth": "󰂰 {icon}   {volume}% {format_source}",
+        "format-bluetooth-muted": "󰂲 {format_muted} {format_source}",
+        "format-muted": "󰝟   {format_source}",
         "format-source": " {volume}%",
-        "format-source-muted": "",
+        "format-source-muted": " ",
         "format-icons": {
             "headphone": "",
             "hands-free": "󰥎",
@@ -805,8 +805,9 @@
             "car": "",
             "default": [
                 "",
-                " ",
-                " "
+                "",
+                "󰕾",
+                ""
             ]
         },
         "random-icons": {
@@ -828,6 +829,48 @@
         "on-click": "$HOME/.config/.scripts/media-ctrl --prv",
         "on-click-middle": "pavucontrol",
         "on-click-right": "$HOME/.config/.scripts/media-ctrl --nxt"
+    },
+    "pulseaudio#vertical": {
+        "format": "{icon}",
+        "format-bluetooth": "󰂰",
+        "format-muted": "󰖁",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                "",
+                "󰕾",
+                ""
+            ],
+            "tooltip-format": "{icon} {desc} | {volume}%",
+            "ignored-sinks": [
+                "Easy Effects Sink"
+            ]
+        },
+        "scroll-step": 5,
+        "on-click": "~/.config/.scripts/Volume.sh --toggle",
+        "on-click-right": "pavucontrol -t 3",
+        "on-scroll-up": "~/.config/.scripts/volume --inc",
+        "on-scroll-down": "~/.config/.scripts/volume --dec",
+        "tooltip-format": "{icon} {desc} | {volume}%",
+        "smooth-scrolling-threshold": 1
+    },
+    "pulseaudio#microphone_vertical": {
+        "format": "{format_source}",
+        "format-source": "󰍬",
+        "format-source-muted": "󰍭",
+        "on-click-right": "pavucontrol",
+        "on-click": "~/.config/.scripts/Volume.sh --toggle-mic",
+        "on-scroll-up": "~/.config/.scripts/Volume.sh --mic-inc",
+        "on-scroll-down": "~/.config/.scripts/Volume.sh --mic-dec",
+        "max-volume": 100,
+        "tooltip": true,
+        "tooltip-format": "{source_desc} | {source_volume}%"
     },
     "pulseaudio#microphone": {
         "format": "{format_source}",
@@ -866,9 +909,7 @@
         "format-muted": "",
         "on-click": "helvum",
         "format-icons": [
-            "",
-            "",
-            ""
+            "󰖀"
         ]
     },
     "mpris": {
@@ -962,7 +1003,7 @@
         }
     },
     "tray": {
-        // "icon-size": 11,
+        "icon-size": 11,
         "show-passive-items": true,
         "expand": true,
         "spacing": 6
@@ -1001,8 +1042,8 @@
         "tooltip": "true",
         "tooltip-format": "{user}(up {work_d} days ↑)",
         "interval": 7200,
-        "height": 12,
-        "width": 12,
+        // "height": 12,
+        // "width": 12,
         "icon": true
     },
     "disk": {
@@ -1512,48 +1553,6 @@
         "format-alt-click": "click",
         "tooltip": true,
         "tooltip-format": "{used:0.1f}GB/{total:0.1f}G"
-    },
-    "pulseaudio#vertical": {
-        "format": "{icon}",
-        "format-bluetooth": "󰂰",
-        "format-muted": "󰖁",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                "",
-                "󰕾",
-                ""
-            ],
-            "tooltip-format": "{icon} {desc} | {volume}%",
-            "ignored-sinks": [
-                "Easy Effects Sink"
-            ]
-        },
-        "scroll-step": 5,
-        "on-click": "~/.config/.scripts/Volume.sh --toggle",
-        "on-click-right": "pavucontrol -t 3",
-        "on-scroll-up": "~/.config/.scripts/volume --inc",
-        "on-scroll-down": "~/.config/.scripts/volume --dec",
-        "tooltip-format": "{icon} {desc} | {volume}%",
-        "smooth-scrolling-threshold": 1
-    },
-    "pulseaudio#microphone_vertical": {
-        "format": "{format_source}",
-        "format-source": "󰍬",
-        "format-source-muted": "󰍭",
-        "on-click-right": "pavucontrol",
-        "on-click": "~/.config/.scripts/Volume.sh --toggle-mic",
-        "on-scroll-up": "~/.config/.scripts/Volume.sh --mic-inc",
-        "on-scroll-down": "~/.config/.scripts/Volume.sh --mic-dec",
-        "max-volume": 100,
-        "tooltip": true,
-        "tooltip-format": "{source_desc} | {source_volume}%"
     },
     "temperature#vertical": {
         "interval": 10,

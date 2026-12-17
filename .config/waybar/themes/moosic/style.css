@@ -9,21 +9,23 @@
 /* -----------------------------------------------------
  * GENERAL 
  * -----------------------------------------------------
-  font-family: Roboto Condensed;
-  font-family: MonaspiceRn Nerd Font Propo;
-  font-family: DejaVuSansM Nerd Font Propo;
-  font-family: ProFont IIx Nerd Font Propo;
-  font-family: ComicShannsMono Nerd Font Propo;
-  font-family: Hack Nerd Font Propo Bold;
-  font-family: ComicShannsMono Nerd Font Propo;
-  font-family: Iosevka Nerd font Propo;
-  font-family: OpenDyslexicM Nerd Font Propo;
-  font-family: Hack Nerd Font Propo Bold;
-  font-family: SpaceMono Nerd Font Propo;
+    font-family: Roboto Condensed;
+    font-family: MonaspiceRn Nerd Font Propo;
+    font-family: DejaVuSansM Nerd Font Propo;
+    font-family: ProFont IIx Nerd Font Propo;
+    font-family: ComicShannsMono Nerd Font Propo;
+    font-family: Hack Nerd Font Propo Bold;
+    font-family: ComicShannsMono Nerd Font Propo;
+    font-family: Iosevka Nerd font Propo;
+    font-family: OpenDyslexicM Nerd Font Propo;
+    font-family: Hack Nerd Font Propo Bold;
+    font-family: SpaceMono Nerd Font Propo;
+    font-family: MartianMono Nerd Font Mono;
  */
 * {
-    font-family: MartianMono Nerd Font Mono;
+    font-family: ProFont IIx Nerd Font Propo;
     font-size: 8pt;
+    color: @textcolor1;
     opacity: 1;
     text-shadow: 1px 1px 0px @color13;
     border: none;

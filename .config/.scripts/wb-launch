@@ -21,7 +21,7 @@ script_name=$(basename "$0")
 printf 'WB-LAUNCH______________________________________\n'
 if [[ -z "$cdesk" ]]; then
     if ! cdesk=$("$get_session"); then
-        printf 'Error getting session name. Extitng %s\n\n' "$script_name"
+        printf 'Error getting session name. Extitng %s\n\n' "$script_name" >&2
     fi
 fi
 
@@ -64,11 +64,11 @@ printf '* Config file: %s\n* Style file: %s\n' "$cfile" "$sfile"
 nfct=0
 if [[ ! -f "$cfile" ]]; then
     printf '!\tConfig file not found:\n\t%s\n' "$cfile"
-    ((nfct++))
+    ((nfct++)) >&2
 fi
 if [[ ! -f "$sfile" ]]; then
     printf '!\tStyle file not found:\n\t%s\n' "$sfile"
-    ((nfct++))
+    ((nfct++)) >&2
 fi
 
 if ((nfct > 0)); then
@@ -82,8 +82,20 @@ else
         read -r -a cmd <<<"$prefix"
     fi
 
-    "${cmd[@]}" waybar -c "$cfile" -s "$sfile" \
-        >/dev/null 2>&1 &
+    "${cmd[@]}" waybar -c "$cfile" -s "$sfile" >/dev/null 2>&1 &
+    pid=$!
 
-    printf 'DONE - %s\n' "$script_name"
+    sleep 1
+    printf 'pid=%s ' "$pid"
+
+    if kill -0 "$pid" 2>/dev/null; then
+        printf 'DONE - %s\n' "$script_name"
+    else
+        printf 'Failed - %s\n' "$script_name" >&2
+        printf 'Failed command:\n%s\n' \
+            "${cmd[*]} waybar -c $cfile -s $sfile" >&2
+        notify-send --icon="dialog-warning" "WB-LAUNCH FAILED" \
+            "Failed command: ${cmd[*]} waybar -c $cfile -s $sfile" >&2
+        exit 1
+    fi
 fi

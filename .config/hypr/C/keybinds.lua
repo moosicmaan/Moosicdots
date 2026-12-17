@@ -90,6 +90,7 @@ hl.bind(MOD .. " + CTRL + t", hl.dsp.exec_cmd(vars.barsel), { description = "Sel
 hl.bind(MOD .. " + CTRL + b", hl.dsp.exec_cmd(vars.bartog), { description = "Toggle statusbar" })
 hl.bind(MOD .. " + CTRL + s", hl.dsp.exec_cmd(vars.walls), { description = "Select wallpaper" })
 hl.bind(MOD .. " + CTRL + w", hl.dsp.exec_cmd(vars.wallr), { description = "Random wallpaper" })
+hl.bind(MOD .. " + CTRL + f", hl.dsp.exec_cmd(vars.wallb), { description = "Previous wallpaper" })
 hl.bind(MOD .. " + CTRL + g", hl.dsp.exec_cmd(vars.gamemode), { description = "Toggle gamemode" })
 -- hl.bind(MOD .. " + CTRL + u", hl.dsp.exec_cmd(vars.keytog), { release = true, description = "Toggle USB keyboard" })
 

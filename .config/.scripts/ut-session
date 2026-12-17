@@ -2,40 +2,41 @@
 # =====================================================
 # -----------------------------------------------------
 # Return a simplified string identifing the current session
+# of the current user or the cron user
 #    Jason Bradberry (2025)
 # -----------------------------------------------------
 # =====================================================
 
 sfile="$HOME/.config/.settings/moosic-settings.json"
+i_from_cron="$1"
+wm_found=false
 
 # -----------------------------------------------------
 # Load session information from system variables
 # -----------------------------------------------------
 if [[ -n "$XDG_CURRENT_DESKTOP" ]]; then
-    session="$XDG_CURRENT_DESKTOP"
+    i_session="$XDG_CURRENT_DESKTOP"
 elif [[ -n "$DESKTOP_SESSION" ]]; then
-    session="$DESKTOP_SESSION"
+    i_session="$DESKTOP_SESSION"
 fi
 
-# Testing:
-# session=""
-# session="BadTest"
-
-if [[ -n "$session" ]]; then
-    for i in $(jq -r '.Sessions | keys[]' "$sfile"); do
-        key=$((i))
-
-        wm=$(jq -r --argjson key "$key" '.Sessions[$key].name' "$sfile")
-
-        for names in $(jq -r --argjson key "$key" \
-            '.Sessions[$key].alias[]' "$sfile"); do
-            if [[ "$names" == "$session" ]]; then
-                session="$wm"
-                wm_found=true
-                break 2
+if [[ -n "$i_session" ]]; then
+    session=$(jq -r --arg i_session "$i_session" '.Sessions[]
+                 | select(.alias[] == $i_session)
+                 | .name' "$sfile")
+    if [[ -n "$session" ]]; then
+        wm_found=true
+        if [[ -n "$i_from_cron" ]]; then
+            from_cron=$(jq -r --arg i_from_cron "$i_from_cron" '.Sessions[]
+                   | select(.alias[] == $i_from_cron)
+                   | .name' "$sfile")
+            if [[ "$from_cron" != "$session" ]]; then
+                wm_found=false
             fi
-        done
-    done
+        fi
+    else
+        session="nf!$i_session"
+    fi
 else
     session="empty!env"
 fi
@@ -44,6 +45,6 @@ fi
 # Return simplified session name if found
 # -----------------------------------------------------
 echo "$session"
-if [[ ! "$wm_found" ]]; then
+if [[ "$wm_found" == false ]]; then
     exit 1
 fi

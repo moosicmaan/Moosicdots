@@ -58,23 +58,31 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 # https://wiki.archlinux.org/index.php/Pkgfile#.22Command_not_found.22_hook
 [[ -e /usr/share/doc/pkgfile/command-not-found.zsh ]] && source /usr/share/doc/pkgfile/command-not-found.zsh
 
+# -----------------------------------------------------
+# -----------------------------------------------------
 ## Options section
-setopt correct         # Auto correct mistakes
-setopt extendedglob    # Extended globbing. Allows using regular expressions with *
-setopt nocaseglob      # Case insensitive globbing
-setopt rcexpandparam   # Array expension with parameters
-setopt nocheckjobs     # Don't warn about running processes when exiting
-setopt numericglobsort # Sort filenames numerically when it makes sense
-setopt nobeep          # No beep
-setopt autocd nomatch  # if only directory path is entered, cd there.
-setopt auto_pushd
-setopt pushd_ignore_dups
-setopt pushdminus
-setopt appendhistory     # Immediately append history instead of overwriting
-setopt histignorealldups # If a new command is a duplicate, remove the older one
-setopt sharehistory
-setopt histignorespace
-setopt histreduceblanks
+setopt nobeep                 # No beep
+setopt correct                # Auto correct mistakes
+setopt nocaseglob             # Case insensitive globbing
+setopt extendedglob           # Extended globbing. Allows using regular expressions with *
+setopt rcexpandparam          # Array expension with parameters
+setopt nocheckjobs            # Don't warn about running processes when exiting
+setopt numericglobsort        # Sort filenames numerically when it makes sense
+setopt autocd nomatch         # if only directory path is entered, cd there.
+setopt auto_pushd             # Push the previous directory onto the directory stack.
+setopt pushd_ignore_dups      # Avoid duplicate entries in the directory stack.
+setopt pushd_minus            # Exchange the meanings of + and - in stack indices.
+setopt interactive_comments   # Allow comments in interactive shells.
+setopt auto_list              # List choices after an ambiguous completion.
+setopt appendhistory          # Immediately append history instead of overwriting
+setopt extended_history       # Save timestamps and command durations.
+setopt histignorealldups      # If a new command is a duplicate, remove the older one
+setopt sharehistory           # Import and append commands across active sessions.
+setopt hist_find_no_dups      # Do not display an entry already found in a search.
+setopt hist_ignore_space      # Do not record commands that start with a space.
+setopt hist_reduce_blanks     # Remove extra blanks from stored commands.
+setopt hist_ignore_dups       # Do not record an entry identical to the previous one.
+setopt hist_expire_dups_first # Expire duplicates first when trimming history.
 
 # -----------------------------------------------------
 # Completion
@@ -146,7 +154,7 @@ if command -v eza >/dev/null 2>&1; then
     # Only Hidden Files recursive
     alias lls='eza -aAhg --group-directories-first --follow-symlinks .*'
 else
-    alias la='ls -Alhg'                # show hidden files
+    alias la='ls -Alhg --color=always'                # show hidden files
     alias ls='ls -aFh --color=always' # add colors and file type extensions
     alias lx='ls -lXBh'               # sort by extension
     alias lk='ls -lSrh'               # sort by size
@@ -265,7 +273,7 @@ alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl | l
 # bind '"<key>": <command>'
 bindkey "^N" "nf"
 # bind -x '"\C-\A-n":nf'
-bindkey "^L" "clear-screne"
+bindkey "^L" "clear-screen"
 # bind -x '"\C-A-l":clear'
 bindkey "^Y" "yy"
 # bind -x '"\C-\A-y":yy'
@@ -395,7 +403,7 @@ export MCFLY_RESULTS_SORT=LAST_RUN
 eval "$(mcfly init zsh)"
 
 # make mcfly use the fzf ui
-# eval "$(mcfly-fzf init zsh)"
+eval "$(mcfly-fzf init zsh)"
 
 # fastfetch
 # -----------------------------------------------------

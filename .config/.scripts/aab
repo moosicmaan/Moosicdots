@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# =====================================================
+# -----------------------------------------------------
+# =====================================================
+wallpaper="flying turnips"
+wallpaper=$(grep 'wallpaper' "/home/moosicmaan/.cache/wal/colors.sh" | sed 's/.*=//')
+
+echo "Testing: wallpaper=$wallpaper"
