@@ -18,10 +18,10 @@ get_sessions() {
     # non-user sessions
     if ! json_in=$(
         loginctl list-sessions --json=short |
-            jq '. as $sessions 
-                | [$sessions[] | select(.class == "user")]
+            jq '[.[] | select(.class == "user")]
                 | map(.cmd = "term_session")
-                | map(.label = "Terminate session \(.session):\t\(.user)(\(.uid)) on \(.tty)")
+                | map(.label = 
+                "Terminate session \(.session):\t\(.user)(\(.uid)) on \(.tty)")
             '
     ); then
         echo "Unable to retrieve session information" >&2
@@ -135,12 +135,14 @@ get_choice() {
                 -format i \
                 -config "$rofi_config" \
                 -p "> " \
-                -mesg "There are $session_count sessions open. Choose an action."
+                -mesg "$session_count sessions are open. Choose an action."
     )
     # Leave if the user closed rofi without making a choice
     [[ "$selected_index" =~ ^[0-9]+$ ]] || exit 0
 
     selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$json_in")
+    echo "Testing index: $selected_index"
+    echo "Testing row: $selected_row"
 
     # Prepare the variables needed
     t_cmd=$(jq -r '.cmd' <<<"$selected_row")
@@ -186,7 +188,7 @@ perform_action() {
     "term_session")
         # Log off the selected session
         if loginctl terminate-session "$t_session"; then
-            echo "logout successful"
+            echo "Logout successful"
         else
             echo "Problem logging out of session $t_session" >&2
             exit 4

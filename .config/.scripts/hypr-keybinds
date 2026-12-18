@@ -123,9 +123,7 @@ rows_output=$(jq -r '
             end
           )
     ]
-    | sort_by(.label | ascii_downcase)[]
-    | [.kind, .dispatcher, .arg, .label]
-    | @tsv
+    | sort_by(.label | ascii_downcase)
 ' "$binds_file")
 
 if [[ -z "$rows_output" ]]; then
@@ -134,51 +132,31 @@ if [[ -z "$rows_output" ]]; then
 fi
 
 # -----------------------------------------------------
-# Build arrays containing the binding information
-# -----------------------------------------------------
-
-declare -a bind_types=()
-declare -a dispatchers=()
-declare -a arguments=()
-declare -a labels=()
-
-while IFS=$'\t' read -r kind dispatcher arg label; do
-    bind_types+=("$kind")
-    dispatchers+=("$dispatcher")
-    arguments+=("$arg")
-    labels+=("$label")
-done <<<"$rows_output"
-
-# -----------------------------------------------------
 # Show Rofi menu and get selection
 # -----------------------------------------------------
 
+# Interact via Rofi menu and perform the action selected
 selected_index=$(
-    printf '%s\n' "${labels[@]}" |
+    jq -r '.[] | .label' <<<"$rows_output" |
         rofi -dmenu \
             -i \
             -no-custom \
             -format i \
             -config "$rofi_config" \
-            -p "Search:"
+            -p "> " \
+            -mesg " |MODS| |keys| - |description (dispatcher)|"
 )
 
-# Rofi returns an empty selection when cancelled
-if [[ ! "$selected_index" =~ ^[0-9]+$ ]]; then
-    exit 0
-fi
+# Leave if the user closed rofi without making a choice
+[[ "$selected_index" =~ ^[0-9]+$ ]] || exit 0
 
-if ((selected_index >= ${#labels[@]})); then
-    echo "Invalid selection." >&2
-    exit 1
-fi
+# Prepare the variables needed
+selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$rows_output")
+IFS=: read -r label kind dispatcher arg \
+    < <(jq -r '[.label, .kind, .dispatcher, .arg] 
+           | join (":")' <<<"$selected_row")
 
-# Retrieve selected binding
-kind="${bind_types[$selected_index]}"
-dispatcher="${dispatchers[$selected_index]}"
-arg="${arguments[$selected_index]}"
-
-echo "Selected: ${labels[$selected_index]}"
+echo "Selected: $label"
 echo "Type: $kind"
 echo "Dispatcher: $dispatcher"
 echo "Argument: $arg"

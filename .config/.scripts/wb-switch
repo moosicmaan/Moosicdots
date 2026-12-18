@@ -56,7 +56,7 @@ choice=$(printf "%s\n" "${theme_names[@]}" |
 # Apply selected theme
 # -----------------------------------------------------
 if [[ -n "$choice" ]]; then
-    printf 'Choice: %s\n' "${theme_list[choice]}"
+    printf 'WB Theme: %s\n' "${theme_list[choice]}"
     echo "${theme_list[choice]}" >"$HOME/.cache/themestyle"
     "$HOME/.config/.scripts/wb-launch"
 fi

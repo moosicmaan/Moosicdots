@@ -22,13 +22,13 @@ local dir_keys = {
 }
 
 ---- APPLICATIONS ----
-hl.bind(MOD .. " + Return", hl.dsp.exec_cmd(vars.my_term), { description = "Open the default terminal emulator" })
+hl.bind(MOD .. " + return", hl.dsp.exec_cmd(vars.my_term), { description = "Open the default terminal emulator" })
 hl.bind(
-	MOD .. " + SHIFT + Return",
+	MOD .. " + SHIFT + return",
 	hl.dsp.exec_cmd(vars.my_filesg),
 	{ description = "Open the graphical file explorer" }
 )
-hl.bind(MOD .. " + CTRL + Return", hl.dsp.exec_cmd(vars.my_email), { description = "Open the email program" })
+hl.bind(MOD .. " + CTRL + return", hl.dsp.exec_cmd(vars.my_email), { description = "Open the email program" })
 hl.bind(MOD .. " + n", hl.dsp.exec_cmd(vars.edit_config), { description = "Edit .config" })
 hl.bind(MOD .. " + t", hl.dsp.exec_cmd(vars.my_term2), { description = "Open the alterate terminal emulator" })
 hl.bind(MOD .. " + b", hl.dsp.exec_cmd(vars.my_brows), { description = "Open internet browser" })
@@ -62,26 +62,26 @@ hl.bind(MOD .. " + CTRL + c", hl.dsp.exec_cmd(vars.clips), { description = "Rofi
 hl.bind(MOD .. " + CTRL + v", hl.dsp.exec_cmd(vars.clips), { description = "Rofi clipboard paste selector" })
 hl.bind(MOD .. " + CTRL + q", hl.dsp.exec_cmd(vars.logot), { description = "System menu" })
 hl.bind(MOD .. " + ALT + n", hl.dsp.exec_cmd(vars.netwrk), { description = "Select WiFi" })
-hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd(vars.logot), { description = "System menu" })
+hl.bind("CTRL + ALT + delete", hl.dsp.exec_cmd(vars.logot), { description = "System menu" })
 hl.bind("CTRL + ALT + o", hl.dsp.exec_cmd(vars.bsearch), { description = "Online search" })
 hl.bind("CTRL + ALT + k", hl.dsp.exec_cmd(vars.keybs), { description = "Keybind search and execute" })
 hl.bind("CTRL + ALT + p", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple-like menu" })
 hl.bind("CTRL + ALT + c", hl.dsp.exec_cmd(vars.walpic), { description = "Colortheme picker" })
 
 ---- FUNCTION KEYS/HOTLIST ----
-hl.bind(MEH .. " + F1", hl.dsp.exec_cmd(vars.my_brows2), { description = "Open alt internet browser" })
-hl.bind(MEH .. " + F2", hl.dsp.exec_cmd(vars.my_email), { description = "Open email" })
-hl.bind(MEH .. " + F3", hl.dsp.exec_cmd(vars.my_filesc), { description = "Open cli file browesr" })
-hl.bind(MEH .. " + F4", hl.dsp.exec_cmd(vars.my_editg), { description = "Open graphical editor" })
-hl.bind(MEH .. " + F5", hl.dsp.exec_cmd(vars.my_image), { description = "Open image editor" })
-hl.bind(MEH .. " + F6", hl.dsp.exec_cmd(vars.my_office), { description = "Open Office suite" })
-hl.bind(MEH .. " + F7", hl.dsp.exec_cmd(vars.zoomclient), { description = "Open Zoom client" })
-hl.bind(MEH .. " + F8", hl.dsp.exec_cmd(vars.videdit), { description = "Open video editor" })
-hl.bind(MEH .. " + F9", hl.dsp.exec_cmd(vars.my_stream), { description = "Open streaming software" })
-hl.bind(MEH .. " + F10", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu-like app selector" })
-hl.bind(MEH .. " + F11", hl.dsp.exec_cmd(vars.menu_drun), { description = "Rofi app selector" })
-hl.bind(MEH .. " + F12", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple-like app selector" })
-hl.bind(" + F11", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle fullscreen" })
+hl.bind(MEH .. " + f1", hl.dsp.exec_cmd(vars.my_brows2), { description = "Open alt internet browser" })
+hl.bind(MEH .. " + f2", hl.dsp.exec_cmd(vars.my_email), { description = "Open email" })
+hl.bind(MEH .. " + f3", hl.dsp.exec_cmd(vars.my_filesc), { description = "Open cli file browesr" })
+hl.bind(MEH .. " + f4", hl.dsp.exec_cmd(vars.my_editg), { description = "Open graphical editor" })
+hl.bind(MEH .. " + f5", hl.dsp.exec_cmd(vars.my_image), { description = "Open image editor" })
+hl.bind(MEH .. " + f6", hl.dsp.exec_cmd(vars.my_office), { description = "Open Office suite" })
+hl.bind(MEH .. " + f7", hl.dsp.exec_cmd(vars.zoomclient), { description = "Open Zoom client" })
+hl.bind(MEH .. " + f8", hl.dsp.exec_cmd(vars.videdit), { description = "Open video editor" })
+hl.bind(MEH .. " + f9", hl.dsp.exec_cmd(vars.my_stream), { description = "Open streaming software" })
+hl.bind(MEH .. " + f10", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu-like app selector" })
+hl.bind(MEH .. " + f11", hl.dsp.exec_cmd(vars.menu_drun), { description = "Rofi app selector" })
+hl.bind(MEH .. " + f12", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple-like app selector" })
+hl.bind(" + f11", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle fullscreen" })
 
 ---- ENVIRONMENT/THEME ACTIONS ----
 hl.bind(MOD .. " + SHIFT + r", hl.dsp.exec_cmd("hyprctl reload"), { description = "Reload config" })
@@ -95,8 +95,8 @@ hl.bind(MOD .. " + CTRL + g", hl.dsp.exec_cmd(vars.gamemode), { description = "T
 -- hl.bind(MOD .. " + CTRL + u", hl.dsp.exec_cmd(vars.keytog), { release = true, description = "Toggle USB keyboard" })
 
 ---- WINDOWS ----
-hl.bind("ALT + Tab", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
-hl.bind(MOD .. " + Tab", hl.dsp.window.swap({ direction = "left" }), { description = "Swap window left" })
+hl.bind("ALT + tab", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
+hl.bind(MOD .. " + tab", hl.dsp.window.swap({ direction = "left" }), { description = "Swap window left" })
 hl.bind(MOD .. " + q", hl.dsp.window.close(), { description = "Close a window" })
 hl.bind(MOD .. " + c", hl.dsp.window.center(), { description = "Center a window" })
 hl.bind(MOD .. " + w", hl.dsp.window.pseudo(), { description = "Pseudo tile a window" })

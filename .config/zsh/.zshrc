@@ -154,24 +154,24 @@ if command -v eza >/dev/null 2>&1; then
     # Only Hidden Files recursive
     alias lls='eza -aAhg --group-directories-first --follow-symlinks .*'
 else
-    alias la='ls -Alhg --color=always'                # show hidden files
-    alias ls='ls -aFh --color=always' # add colors and file type extensions
-    alias lx='ls -lXBh'               # sort by extension
-    alias lk='ls -lSrh'               # sort by size
-    alias lc='ls -ltcrh'              # sort by change time
-    alias lu='ls -lturh'              # sort by access time
-    alias lr='ls -lRh'                # recursive ls
-    alias ld='ls -ltrh'               # sort by date
-    alias lm='ls -alh |more'          # pipe through 'more'
-    alias lw='ls -xAh'                # wide listing format
-    alias ll='ls -Fls'                # long listing format
-    alias lf="ls -l | egrep -v '^d'"  # files only
-    alias ldir="ls -l | egrep '^d'"   # directories only
-    alias lla='ls -Al'                # List and Hidden Files
-    alias las='ls -A'                 # Hidden Files
-    alias lls='ls -l'                 # List
-    alias le='tree -aC'               # tree listing
-    alias l.='ls -ald .*'             # show only dotfiles
+    alias la='ls -Alhg --color=always' # show hidden files
+    alias ls='ls -aFh --color=always'  # add colors and file type extensions
+    alias lx='ls -lXBh'                # sort by extension
+    alias lk='ls -lSrh'                # sort by size
+    alias lc='ls -ltcrh'               # sort by change time
+    alias lu='ls -lturh'               # sort by access time
+    alias lr='ls -lRh'                 # recursive ls
+    alias ld='ls -ltrh'                # sort by date
+    alias lm='ls -alh |more'           # pipe through 'more'
+    alias lw='ls -xAh'                 # wide listing format
+    alias ll='ls -Fls'                 # long listing format
+    alias lf="ls -l | egrep -v '^d'"   # files only
+    alias ldir="ls -l | egrep '^d'"    # directories only
+    alias lla='ls -Al'                 # List and Hidden Files
+    alias las='ls -A'                  # Hidden Files
+    alias lls='ls -l'                  # List
+    alias le='tree -aC'                # tree listing
+    alias l.='ls -ald .*'              # show only dotfiles
 fi
 
 # Replace some more things with better alternatives

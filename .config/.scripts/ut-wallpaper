@@ -18,8 +18,8 @@ wall_extra=("$HOME/.config/.scripts/ut-wall-extra")
 bar_launch=("$HOME/.config/.scripts/wb-launch")
 notify_icon="/usr/share/icons/Tela-circle-dracula-dark/symbolic/apps/"
 notify_icon+="preferences-desktop-wallpaper-symbolic.svg"
-script_name=$(basename "$0")
 transition_type="random"
+script_name=$(basename "$0")
 SESSION_ENV="$HOME/.cache/cron-session.env"
 
 # Create a cache file if none exists
@@ -130,15 +130,8 @@ esac
 # Process current pywal color scheme
 # -----------------------------------------------------
 # Acquire wallpaper name from pywal
-# if wallpaper=$(grep 'wallpaper' "$color_file" |
-#     sed 's/^[^=]*=[[:space:]]*"//; s/"[[:space:]]*$//'); then
-if wallpaper=$(
-    awk -F= '/wallpaper/ {
-       sub(/^[^=]*=[[:space:]]*"/, "")
-       sub(/"[[:space:]]*$/, "")
-       print
-    }' "$color_file"
-); then
+if wallpaper=$(awk -F= '/wallpaper/ { gsub(/"/, "", $2); print $2 }' \
+    "$color_file"); then
     printf 'Wallpaper from pywal: %s\n' "$wallpaper"
 
     # Create a backup
@@ -168,13 +161,13 @@ if awww img "$wallpaper" --transition-type=$transition_type; then
     if [ "$mthd" == "--init" ]; then
         printf '%s' "--init-> "
     else
-        newwall=$(basename "$wallpaper")
+        wall=$(basename "$wallpaper")
         sleep 1
         if [[ $from_cron ]]; then
             cron="via crontab ($from_cron)"
         fi
         notify-send --icon=$notify_icon "Colors and Wallpaper" \
-            "Updated for $cdesk $cron\nfrom image \"$newwall\""
+            "Updated for $cdesk $cron\nfrom image \"$wall\""
     fi
     awww clear-cache
 else

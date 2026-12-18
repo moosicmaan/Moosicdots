@@ -2,7 +2,70 @@
 # =====================================================
 # -----------------------------------------------------
 # =====================================================
-wallpaper="flying turnips"
-wallpaper=$(grep 'wallpaper' "/home/moosicmaan/.cache/wal/colors.sh" | sed 's/.*=//')
 
-echo "Testing: wallpaper=$wallpaper"
+binds_file="$HOME/.config/.settings/hyprbinds.json"
+rows_output=$(jq -r '
+    [
+        .[]
+        | select((.submap // "") == "")
+
+        | (.dispatcher // "" | tostring) as $dispatcher
+        | (.arg // "" | tostring) as $arg
+        | (.description // "" | tostring) as $description
+        | (.modmask // "Unknown" | tostring) as $mods
+
+        | (
+            .key //
+            (if (.keycode // 0) != 0
+                then "keycode:\(.keycode)"
+                else "catchall"
+             end)
+          ) as $key
+
+        | (
+            if ($dispatcher | startswith("HL.Dispatcher("))
+            then (
+                $dispatcher
+                | sub("^HL\\.Dispatcher\\("; "")
+                | sub("\\)$"; "")
+            )
+            else $dispatcher
+            end
+          ) as $dispatch_name
+
+        | (
+            if ($dispatcher | startswith("HL.Dispatcher(") or ("function"))
+            then "lua"
+            else "dispatch"
+            end
+          ) as $kind
+
+        | (
+            if $description == ""
+            then $dispatch_name
+            else " - \($description) (\($dispatch_name))"
+            end
+          ) as $display
+
+        | {
+            kind: $kind,
+            dispatcher: $dispatcher,
+            arg: (if $arg == "" then "-" else $arg end),
+            label: "\($mods) \($key) \($display)"
+          }
+
+        | select(
+            if .kind == "lua"
+            then (.arg | test("^[0-9]+$"))
+            else .dispatcher != ""
+            end
+          )
+    ]
+    | sort_by(.label | ascii_downcase)
+    # | sort_by([].label | ascii_downcase)[]
+    # | [.]
+    # | [.kind, .dispatcher, .arg, .label]
+    # | @tsv
+' "$binds_file")
+
+jq <<<"$rows_output"
