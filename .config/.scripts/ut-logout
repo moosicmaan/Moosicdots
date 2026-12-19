@@ -140,14 +140,11 @@ get_choice() {
     # Leave if the user closed rofi without making a choice
     [[ "$selected_index" =~ ^[0-9]+$ ]] || exit 0
 
-    selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$json_in")
-    echo "Testing index: $selected_index"
-    echo "Testing row: $selected_row"
-
     # Prepare the variables needed
-    t_cmd=$(jq -r '.cmd' <<<"$selected_row")
-    t_session=$(jq -r '.session // empty' <<<"$selected_row")
-    t_user=$(jq -r '.user // empty' <<<"$selected_row")
+    IFS=: read -r t_cmd t_session t_user \
+        < <(jq -r '[.cmd, .session, .user] | join (":")' < <(
+            jq -c --argjson i "$selected_index" '.[$i]' <<<"$json_in"
+        ))
 }
 
 # -----------------------------------------------------

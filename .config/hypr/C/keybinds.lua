@@ -32,16 +32,16 @@ hl.bind(MOD .. " + CTRL + return", hl.dsp.exec_cmd(vars.my_email), { description
 hl.bind(MOD .. " + n", hl.dsp.exec_cmd(vars.edit_config), { description = "Edit .config" })
 hl.bind(MOD .. " + t", hl.dsp.exec_cmd(vars.my_term2), { description = "Open the alterate terminal emulator" })
 hl.bind(MOD .. " + b", hl.dsp.exec_cmd(vars.my_brows), { description = "Open internet browser" })
-hl.bind(MOD .. " + o", hl.dsp.exec_cmd(vars.my_browsv), { description = "Open vim-like internet browser" })
+hl.bind(MOD .. " + o", hl.dsp.exec_cmd(vars.my_browsv), { description = "Open vim like internet browser" })
 hl.bind(MOD .. " + i", hl.dsp.exec_cmd(vars.emojis), { description = "Toggle emojis browser" })
 hl.bind(MOD .. " + m", hl.dsp.exec_cmd(vars.my_music), { description = "Open music player" })
 hl.bind(MOD .. " + Print", hl.dsp.exec_cmd(vars.prntscrn), { description = "Take a screenshot" })
 hl.bind("Print", hl.dsp.exec_cmd(vars.prntscrn), { description = "Take a screenshot" })
 hl.bind("CTRL + ALT + a", hl.dsp.exec_cmd(vars.aiassist), { description = "Get AI help" })
-hl.bind("CTRL + ALT + m", hl.dsp.exec_cmd(vars.my_beats), { description = "Rofi Jams - play Music" })
+hl.bind("CTRL + ALT + m", hl.dsp.exec_cmd(vars.my_beats), { description = "Rofi Jams Play Music" })
 hl.bind(MOD .. " + SHIFT + m", hl.dsp.exec_cmd(vars.my_media), { description = "Open video player" })
 
-hl.bind("ALT + n", hl.dsp.submap("text-edit"), { description = "Start text-edit submap" })
+hl.bind("ALT + n", hl.dsp.submap("text/edit"), { description = "Start text/edit submap" })
 hl.define_submap("text-edit", "reset", function()
 	hl.bind("n", hl.dsp.exec_cmd("cd " .. vars.my_dots .. " && " .. vars.my_editc))
 	hl.bind("m", hl.dsp.exec_cmd(vars.my_editc .. " " .. vars.my_config))
@@ -54,7 +54,7 @@ hl.define_submap("text-edit", "reset", function()
 end)
 
 ---- APPLICATION LAUNCHERS & MENUS ----
-hl.bind(MOD .. " + p", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu-like app selector" })
+hl.bind(MOD .. " + p", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu app selector" })
 hl.bind(MOD .. " + SHIFT + p", hl.dsp.exec_cmd(vars.menu_drun), { description = "Rofi app selector" })
 hl.bind(MOD .. " + CTRL + p", hl.dsp.exec_cmd(vars.menu_files), { description = "Rofi file selector" })
 hl.bind(MOD .. " + ALT + p", hl.dsp.exec_cmd(vars.menu_win), { description = "Rofi current window selector" })
@@ -65,7 +65,7 @@ hl.bind(MOD .. " + ALT + n", hl.dsp.exec_cmd(vars.netwrk), { description = "Sele
 hl.bind("CTRL + ALT + delete", hl.dsp.exec_cmd(vars.logot), { description = "System menu" })
 hl.bind("CTRL + ALT + o", hl.dsp.exec_cmd(vars.bsearch), { description = "Online search" })
 hl.bind("CTRL + ALT + k", hl.dsp.exec_cmd(vars.keybs), { description = "Keybind search and execute" })
-hl.bind("CTRL + ALT + p", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple-like menu" })
+hl.bind("CTRL + ALT + p", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple menu" })
 hl.bind("CTRL + ALT + c", hl.dsp.exec_cmd(vars.walpic), { description = "Colortheme picker" })
 
 ---- FUNCTION KEYS/HOTLIST ----
@@ -78,9 +78,9 @@ hl.bind(MEH .. " + f6", hl.dsp.exec_cmd(vars.my_office), { description = "Open O
 hl.bind(MEH .. " + f7", hl.dsp.exec_cmd(vars.zoomclient), { description = "Open Zoom client" })
 hl.bind(MEH .. " + f8", hl.dsp.exec_cmd(vars.videdit), { description = "Open video editor" })
 hl.bind(MEH .. " + f9", hl.dsp.exec_cmd(vars.my_stream), { description = "Open streaming software" })
-hl.bind(MEH .. " + f10", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu-like app selector" })
+hl.bind(MEH .. " + f10", hl.dsp.exec_cmd(vars.menu_run), { description = "Dmenu like app selector" })
 hl.bind(MEH .. " + f11", hl.dsp.exec_cmd(vars.menu_drun), { description = "Rofi app selector" })
-hl.bind(MEH .. " + f12", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple-like app selector" })
+hl.bind(MEH .. " + f12", hl.dsp.exec_cmd(vars.menu_full), { description = "Apple app selector" })
 hl.bind(" + f11", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle fullscreen" })
 
 ---- ENVIRONMENT/THEME ACTIONS ----
@@ -95,8 +95,11 @@ hl.bind(MOD .. " + CTRL + g", hl.dsp.exec_cmd(vars.gamemode), { description = "T
 -- hl.bind(MOD .. " + CTRL + u", hl.dsp.exec_cmd(vars.keytog), { release = true, description = "Toggle USB keyboard" })
 
 ---- WINDOWS ----
-hl.bind("ALT + tab", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
-hl.bind(MOD .. " + tab", hl.dsp.window.swap({ direction = "left" }), { description = "Swap window left" })
+-- TODO
+-- hl.bind("ALT + tab", hl.dsp.window.swap({ direction = "right" }), { description = "Swap window right" })
+-- hl.bind(MOD .. " + tab", hl.dsp.window.swap({ direction = "left" }), { description = "Swap window left" })
+hl.bind("ALT + tab", hl.dsp.window.cycle_next(), { description = "Cycle to next window" })
+hl.bind(MOD .. " + tab", hl.dsp.window.cycle_next(), { description = "Swap window left" })
 hl.bind(MOD .. " + q", hl.dsp.window.close(), { description = "Close a window" })
 hl.bind(MOD .. " + c", hl.dsp.window.center(), { description = "Center a window" })
 hl.bind(MOD .. " + w", hl.dsp.window.pseudo(), { description = "Pseudo tile a window" })
@@ -171,7 +174,7 @@ hl.bind(MOD .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { description
 
 -- Switch workspaces with MOD + [0-9]
 -- Move active window to a workspace with MOD + SHIFT + [0-9]
-for i = 1, 10 do
+for i = 1, 9 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(MOD .. " + " .. key, hl.dsp.focus({ workspace = i }), { description = "Go to workspace" .. i })
 	hl.bind(

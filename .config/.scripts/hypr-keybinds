@@ -16,6 +16,7 @@ rofi_config="$HOME/.config/rofi/config-wide.rasi"
 # Check dependencies
 # -----------------------------------------------------
 
+echo "$0 >>>>>>>>>"
 for cmd in hyprctl jq rofi; do
     if ! command -v "$cmd" >/dev/null 2>&1; then
         echo "ERROR: Required command '$cmd' not found." >&2
@@ -29,7 +30,7 @@ mkdir -p "$(dirname "$binds_file")"
 # Get current bindings and convert modifier masks
 # -----------------------------------------------------
 
-if hyprctl binds -j | jq '
+if ! hyprctl binds -j | jq '
     map(
         .modmask |= (
             tostring as $m |
@@ -37,21 +38,19 @@ if hyprctl binds -j | jq '
                 "0":  "",
                 "1":  "S",
                 "4":  "C",
-                "5":  "C-S",
+                "5":  "C+S",
                 "8":  "A",
-                "12": "C-A",
-                "13": "MEH",
+                "12": "C+A",
+                "13": "C+A+S",
                 "64": "M",
-                "65": "M-S",
-                "68": "M-C",
-                "72": "M-A",
-                "77": "HYPER"
+                "65": "M+S",
+                "68": "M+C",
+                "72": "M+A",
+                "77": "M+C+A+S"
             }[$m] // ("Unknown: " + $m))
         )
     )
 ' >"$binds_file"; then
-    echo "Updated: $binds_file"
-else
     echo "ERROR: Unable to retrieve Hyprland bindings." >&2
     exit 1
 fi
@@ -74,7 +73,14 @@ rows_output=$(jq -r '
         | (.dispatcher // "" | tostring) as $dispatcher
         | (.arg // "" | tostring) as $arg
         | (.description // "" | tostring) as $description
-        | (.modmask // "Unknown" | tostring) as $mods
+
+        | (
+            .modmask //
+            (if (.modmask // "Unknown") != ""
+                then "mod:\(.modmask)"
+                else "catchall"
+            end)
+          ) as $mods
 
         | (
             .key //
@@ -113,7 +119,7 @@ rows_output=$(jq -r '
             kind: $kind,
             dispatcher: $dispatcher,
             arg: (if $arg == "" then "-" else $arg end),
-            label: "\($mods) \($key) \($display)"
+            label: "\($mods)(\($key))\($display)"
           }
 
         | select(
@@ -137,29 +143,29 @@ fi
 
 # Interact via Rofi menu and perform the action selected
 selected_index=$(
+    # jq -r '.[] | .label' <<<"$rows_output" | column -s "-" -t |
     jq -r '.[] | .label' <<<"$rows_output" |
+        awk -F"-" '{ printf "%-20s %-40s\n", $1, $2}' |
         rofi -dmenu \
             -i \
             -no-custom \
             -format i \
             -config "$rofi_config" \
             -p "> " \
-            -mesg " |MODS| |keys| - |description (dispatcher)|"
+            -mesg " |MODS|(|keys|)        |description| (|dispatcher|)"
 )
 
 # Leave if the user closed rofi without making a choice
 [[ "$selected_index" =~ ^[0-9]+$ ]] || exit 0
 
 # Prepare the variables needed
-selected_row=$(jq -c --argjson i "$selected_index" '.[$i]' <<<"$rows_output")
 IFS=: read -r label kind dispatcher arg \
-    < <(jq -r '[.label, .kind, .dispatcher, .arg] 
-           | join (":")' <<<"$selected_row")
+    < <(jq -r '[.label, .kind, .dispatcher, .arg] | join (":")' < <(
+        jq -c --argjson i "$selected_index" '.[$i]' <<<"$rows_output"
+    ))
 
-echo "Selected: $label"
-echo "Type: $kind"
-echo "Dispatcher: $dispatcher"
-echo "Argument: $arg"
+printf 'Selected: %s\nType: %s\nDispatcher: %s\nArgument: %s\n\n' \
+    "$label" "$kind" "$dispatcher" "$arg"
 
 # -----------------------------------------------------
 # Execute selected binding

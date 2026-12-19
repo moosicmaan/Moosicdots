@@ -29,15 +29,19 @@ while IFS= read -r file; do
     preview=$(
         python -c '
 import json, sys
+
 with open(sys.argv[1]) as f:
     data = json.load(f)
+
 colors = data["colors"]
+
 swatches = "".join(
     "<span foreground=\"{}\">██</span>".format(
         colors["color{}".format(i)]
     )
     for i in range(16)
 )
+
 print(swatches)
 ' "$file"
     )
@@ -50,13 +54,13 @@ done < <(find "$theme_dir/dark" "$theme_dir/light" \
 # Generate tab-separated menu entries.
 menu=$(
     for theme in "${choices[@]}"; do
-        printf '%s        \t%s\n' "$theme" "${themes[$theme]}"
+        printf '%s\t%s\n' "$theme" "${themes[$theme]}"
     done
 )
 
 # Search with Rofi.
 choice=$(
-    printf '%s\n' "$menu" |
+    printf '%s\n' "$menu" | column -t |
         rofi -dmenu \
             -i \
             -no-custom \
