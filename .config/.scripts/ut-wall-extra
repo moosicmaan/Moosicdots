@@ -57,8 +57,8 @@ main() {
     case "$cdesk" in
     hypr)
         echo "---special hypr processing---"
-        # start-notify
-        # start-wall
+        start-notify
+        start-wall
         echo "---        none           ---"
         ;;
     dwl)

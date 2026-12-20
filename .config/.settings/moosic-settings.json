@@ -61,6 +61,17 @@
             "cron-walls": true
         },
         {
+            "name": "mango",
+            "alias": [
+                "mango",
+                "Mango",
+                "/usr/bin/mango",
+                "/usr/share/wayland-sessions/mango.desktop"
+            ],
+            "wayland": true,
+            "cron-walls": true
+        },
+        {
             "name": "niri",
             "alias": [
                 "niri",
@@ -85,7 +96,14 @@
             {
                 "function": "notification",
                 "name": "dunst",
-                "command": "(dunst)"
+                "command": "(dunst)",
+                "startup": true
+            },
+            {
+                "function": "wallpaper",
+                "name": "awww",
+                "command": "(awww-daemon -q --no-cache)",
+                "startup": true
             }
         ]
     }

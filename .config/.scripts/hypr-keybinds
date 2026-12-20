@@ -133,8 +133,8 @@ rows_output=$(jq -r '
 ' "$binds_file")
 
 if [[ -z "$rows_output" ]]; then
-    echo "No usable keybindings found."
-    exit 0
+    echo "No usable keybindings found." >&2
+    exit 1
 fi
 
 # -----------------------------------------------------
