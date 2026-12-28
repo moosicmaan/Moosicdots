@@ -2696,7 +2696,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55a1a7ca4260",
+    "dispatcher": "function: 0x55a2bdb16fd0",
     "arg": "407"
   },
   {
@@ -2716,7 +2716,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55a1a5cc4f40",
+    "dispatcher": "function: 0x55a2bfa6c790",
     "arg": "408"
   },
   {
@@ -2736,7 +2736,7 @@
     "catch_all": false,
     "description": "Zoom in",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55a1a7bd1c50",
+    "dispatcher": "function: 0x55a2bed8e840",
     "arg": "409"
   },
   {
@@ -2756,7 +2756,7 @@
     "catch_all": false,
     "description": "Zoom out",
     "allow_input_capture": false,
-    "dispatcher": "function: 0x55a1a7bb5700",
+    "dispatcher": "function: 0x55a2bcb48790",
     "arg": "410"
   },
   {

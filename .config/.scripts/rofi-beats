@@ -62,7 +62,8 @@ populate_local_music() {
         local_music+=("$file")
         filenames+=("$(basename "$file")")
     done < <(find "$mdir" -type f \( -iname "*.mp3" -o -iname "*.m4a" -o \
-        -iname "*.flac" -o -iname "*.wav" -o -iname "*.ogg" -o -iname "*.mp4" \))
+        -iname "*.flac" -o -iname "*.wav" -o -iname \
+        "*.ogg" -o -iname "*.mp4" \))
 }
 
 # Main function for playing local music

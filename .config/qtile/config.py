@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 """
 Copyright (c) 2010 Aldo Cortesi
 Copyright (c) 2010, 2014 dequis
@@ -32,27 +33,28 @@ SOFTWARE.
 # IMPORT LIBS
 # -----------------------------------------------------------------
 # =================================================================
+import json
 import os
 
 # import sys
 import subprocess
-import json
-from libqtile import bar, layout, qtile, hook
+
+from libqtile import bar, hook, layout, qtile
+from libqtile.backend.wayland.inputs import InputConfig
 from libqtile.config import (
     Drag,
+    DropDown,
+    EzKey,
     Group,
     Key,
-    EzKey,
-    Match,
-    Screen,
-    ScratchPad,
-    DropDown,
     KeyChord,
+    Match,
+    ScratchPad,
+    # Screen,
 )
 from libqtile.lazy import lazy
 from libqtile.utils import guess_terminal
 from qtile_extras import widget
-from libqtile.backend.wayland.inputs import InputConfig
 from qtile_extras.widget.decorations import PowerLineDecoration
 
 # import importlib.util

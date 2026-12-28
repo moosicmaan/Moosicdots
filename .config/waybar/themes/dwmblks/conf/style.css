@@ -65,7 +65,10 @@ window#waybar {
 #workspaces button:hover {
 	box-shadow: inherit;
 	text-shadow: inherit;
+  background: @color11;
+	color: @color5;
 }
+#workspaces button.visible,
 #tags button.focused,
 #workspaces button.focused {
   background: @color5;
@@ -75,6 +78,13 @@ window#waybar {
 #workspaces button.urgent {
 	background: #af005f;
 	color: #1b1d1e;
+}
+#tags button:hover,
+#workspaces button:hover {
+	box-shadow: inherit;
+	text-shadow: inherit;
+  background: @color11;
+	color: @color5;
 }
 
 #scratchpad {

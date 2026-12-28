@@ -101,22 +101,22 @@ build_menu() {
 
     # Add options to close all user sessions or all users
     if ! json_in=$(
-        jq '. as $sessions 
-        | ([$sessions[].user] 
-        | unique 
-        | map({
-            cmd: "term_user",
-            label: "Terminate user:\t\t\(.)",
-            user: .
-          })
-        ) as $users 
+        jq '. as $sessions
+        |   ([$sessions[].user]
+        |   unique
+        |   map({
+              cmd: "term_user",
+              label: "Terminate user:\t\t\(.)",
+              user: .
+            })
+        ) as $users
         | $sessions +
           $users +
-          [{
-            cmd: "term_all",
-            label: "Terminate everything...",
-            user: "*"
-          }]
+            [{
+              cmd: "term_all",
+              label: "Terminate everything...",
+              user: "*"
+            }]
         ' <<<"$json_in"
     ); then
         echo "Unable to set menu options" >&2
