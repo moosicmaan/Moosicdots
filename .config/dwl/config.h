@@ -133,6 +133,7 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 
 /**** WINDOW RULES ****/
 static const Rule rules[] = {
+  /* default/example rule: can be changed but cannot be eliminated; at least one rule must exist */
   /* app_id     title           tags float mon skey   x     y    w     h
        Start on currently visible tags floating, not tiled
        Start on ONLY tag "9"
@@ -148,7 +149,6 @@ static const Rule rules[] = {
   { "vlc",      NULL,            0,   1,   -1,  0,    500,   90,  920, 518   },
   { NULL,      "galculator",     0,   1,   -1,  0,    750,   90,  420, 450   },
   { "spotube",  NULL,         1 << 0, 0,    1,  0,     -1,   -1,   -1,  -1   }, 
-  /* default/example rule: can be changed but cannot be eliminated; at least one rule must exist */
 };
 
 /* named scratchpads - First arg only serves to match against key in rules*/

@@ -353,6 +353,8 @@ alias nmtui='NEWT_COLORS_FILE="$HOME/.config/nmtui/palette" nmtui'
 alias renv='env | sort | rofi -dmenu -config ~/.config/rofi/config-wide.rasi -p "Search ENV"'
 # standard gcc compile command
 alias gccw="gcc -Wall -Wextra -Wpedantic -Werror -o "
+# connect to codeberg through ssh
+alias codeberg="ssh-add ~/.ssh/id_ed25519_codeberg"
 
 # -----------------------------------------------------
 # Helper Applications
@@ -407,6 +409,9 @@ eval "$(mcfly init zsh)"
 eval "$(mcfly-fzf init zsh)"
 
 # fastfetch
+
+# SSH agent managed by systemd
+# export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 # -----------------------------------------------------
 # <--- JDB
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<

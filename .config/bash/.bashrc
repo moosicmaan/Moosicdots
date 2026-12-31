@@ -240,6 +240,8 @@ alias lt='~/.config/.scripts/ut-filetypes'
 alias pipes='echo "${PIPESTATUS[*]}"'
 # open the network manager with the correct colortheme
 alias nmtui='NEWT_COLORS_FILE="$HOME/.config/nmtui/palette" nmtui'
+# connect to codeberg through ssh
+alias codeberg="ssh-add ~/.ssh/id_ed25519_codeberg"
 
 # -----------------------------------------------------
 # Functions
@@ -317,6 +319,9 @@ fi
 # source /usr/share/doc/mcfly/mcfly.bash
 eval "$(mcfly init bash)"
 eval "$(mcfly-fzf init bash)"
+
+# SSH agent managed by systemd
+# export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 # -----------------------------------------------------
 # <--- JDB
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<

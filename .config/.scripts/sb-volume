@@ -8,16 +8,16 @@
 # =====================================================
 
 wpctl() {
-  arg="$2"
+    arg="$2"
 
-  set -- "$1"
-  if [ "$1" = set-volume ]; then
-    set -- "$@" --limit=1.0
-  fi
+    set -- "$1"
+    if [ "$1" = set-volume ]; then
+        set -- "$@" --limit=1.0
+    fi
 
-  set -- "$@" @DEFAULT_AUDIO_SINK@ "$arg"
+    set -- "$@" @DEFAULT_AUDIO_SINK@ "$arg"
 
-  command wpctl "$@"
+    command wpctl "$@"
 }
 
 case "$BLOCK_BUTTON" in
@@ -29,23 +29,24 @@ esac
 
 . "$HOME"/.config/.scripts/sb-theme
 if wpctl get-volume | grep -q "[MUTED]"; then
-  display " 🔇 M " 9
-  exit
+    display " 🔇 M " 9
+    exit
 fi
 
 volume_frac="$(wpctl get-volume | cut -d' ' -f2)"
 volume="$(echo "$volume_frac * 100 / 1" | bc)"
 
 if [ -z "$volume" ]; then
-  exit 1
+    exit 1
 fi
 
 if [ "$volume" -gt 66 ]; then
-  icon="🔊"
+    icon="🔊"
 elif [ "$volume" -gt 33 ]; then
-  icon="🔉"
+    icon="🔉"
 else
-  icon="🔈️"
+    icon="🔉"
+    # icon="🔈️"
 fi
 
 display " $icon$volume%"
