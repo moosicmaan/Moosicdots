@@ -242,6 +242,8 @@ alias pipes='echo "${PIPESTATUS[*]}"'
 alias nmtui='NEWT_COLORS_FILE="$HOME/.config/nmtui/palette" nmtui'
 # connect to codeberg through ssh
 alias codeberg="ssh-add ~/.ssh/id_ed25519_codeberg"
+# connect to github through ssh
+alias github="ssh-add ~/.ssh/id_ed25519"
 
 # -----------------------------------------------------
 # Functions
@@ -320,8 +322,6 @@ fi
 eval "$(mcfly init bash)"
 eval "$(mcfly-fzf init bash)"
 
-# SSH agent managed by systemd
-# export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 # -----------------------------------------------------
 # <--- JDB
 # <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
